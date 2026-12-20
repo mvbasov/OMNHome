@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page library — OMN-Go</title>
-<meta name="description" content="Ready-made pages for OMN-Go: a color scheme editor, an adapter for pages made for an older OMN-Go, and a theme button for a page. Download a page and add it to your notes.">
+<meta name="description" content="Ready-made pages for OMN-Go: a color scheme editor, an adapter for older pages, a theme button and a color picker. Download a page and add it to your notes.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2a2d2f">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
@@ -233,6 +233,42 @@
               Then press <strong>Remove</strong> on the page.</p>
           </div>
         </div>
+      </div>
+    </article>
+
+    <!-- ===================== Color picker ===================== -->
+    <article class="omn-card omn-item" id="color-picker">
+      <div class="omn-item-head">
+        <span class="omn-icon" aria-hidden="true">&#xe40a;</span>
+        <h2>Color picker</h2>
+        <span class="omn-tag" title="Page version">v1.0.0</span>
+      </div>
+      <p>Add a color picker to any note. Adjust hue, saturation and lightness (HSL) or red, green and blue (RGB).
+        Compare the two colors side by side, undo a change or reset the sliders.</p>
+      <p>Try the picker on a sample of text and its background. The white balance example shows how to adjust
+        the original and corrected colors from WhatColorIsThis separately.</p>
+      <dl class="omn-facts">
+        <dt>File</dt><dd><code>ColorPicker.md</code>, 31 KB</dd>
+        <dt>Writes</dt><dd>One marked block in <code>css/omn-go-custom.css</code>. Your other rules stay in place.</dd>
+        <dt>Reads</dt><dd><code>js/omn-go-custom.js</code>. You add the JavaScript yourself.</dd>
+        <dt>Returns</dt><dd><code>omnGoPickColor()</code> gives your note a HEX color such as <code>#B4875A</code> or <code>null</code> if you cancel.</dd>
+      </dl>
+      <div class="omn-actions">
+        <a class="omn-btn omn-btn-primary" href="files/ColorPicker.md" download="ColorPicker.md"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download</a>
+        <button class="omn-btn" type="button" data-copy="files/ColorPicker.md"><span class="omn-icon" aria-hidden="true">&#xe14d;</span>Copy text</button>
+        <a class="omn-btn" href="https://github.com/mvbasov/OMNHome/blob/master/docs/pages/files/ColorPicker.md"><span class="omn-icon" aria-hidden="true">&#xe86f;</span>Read the source</a>
+        <span class="omn-copy-state" aria-live="polite"></span>
+      </div>
+      <div class="omn-sub">
+        <h3>Add the color picker</h3>
+        <ol class="omn-steps">
+          <li><a href="install.html">Add the page to OMN-Go</a> and open it.</li>
+          <li>Press <strong>Add CSS</strong> if the stylesheet is missing.</li>
+          <li>If the JavaScript is missing, press <strong>Copy JavaScript</strong>. Use the editor link to open <code>js/omn-go-custom.js</code> and paste the complete block at the end.</li>
+          <li>Save the file and reopen the page. Press <strong>Check both files</strong> and try the picker.</li>
+          <li>Press <strong>Copy button example</strong> and paste it into the source of your note. Save the note and press the new button.</li>
+        </ol>
+        <p>The example keeps your choice until you reload the note. Your own page decides how to save the color.</p>
       </div>
     </article>
 
