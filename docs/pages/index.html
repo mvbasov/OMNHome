@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page library — OMN-Go</title>
-<meta name="description" content="Ready-made pages for OMN-Go: a color scheme editor, an adapter for older pages, a theme button and a color picker. Download a page and add it to your notes.">
+<meta name="description" content="Ready-made pages for OMN-Go: a color scheme editor, an adapter for older pages, a theme button, a color picker and a color catalogue. Download a page and add it to your notes.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2a2d2f">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
@@ -269,6 +269,44 @@
           <li>Press <strong>Copy button example</strong> and paste it into the source of your note. Save the note and press the new button.</li>
         </ol>
         <p>The example keeps your choice until you reload the note. Your own page decides how to save the color.</p>
+      </div>
+    </article>
+
+    <!-- ===================== Color catalogue ===================== -->
+    <article class="omn-card omn-item" id="color-catalogue">
+      <div class="omn-item-head">
+        <span class="omn-icon" aria-hidden="true">&#xe40a;</span>
+        <h2>Color catalogue</h2>
+        <span class="omn-tag" title="Renderer version">v6</span>
+      </div>
+      <p>Keep a list of colors in one OMN-Go note. Record where you found a color, the paint code or the finish.
+        Expand a row to see the note, color values and available camera and white balance details.</p>
+      <p>Import measurements from <a href="https://github.com/mvbasov/WhatColorIsThis">WhatColorIsThis</a>
+        or create colors with the built-in editor. The catalogue works without the separate Color picker.</p>
+      <dl class="omn-facts">
+        <dt>File</dt><dd><code>WhatColorIsThisCatalog.md</code>, 34 KB</dd>
+        <dt>Writes</dt><dd>The current catalogue note. Saving requires admin access.</dd>
+        <dt>Clipboard</dt><dd>Pressing <strong>+</strong> requests clipboard text. If access fails, paste into the editor.</dd>
+      </dl>
+      <div class="omn-actions">
+        <a class="omn-btn omn-btn-primary" href="files/WhatColorIsThisCatalog.md" download="WhatColorIsThisCatalog.md"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download</a>
+        <button class="omn-btn" type="button" data-copy="files/WhatColorIsThisCatalog.md"><span class="omn-icon" aria-hidden="true">&#xe14d;</span>Copy text</button>
+        <a class="omn-btn" href="https://github.com/mvbasov/OMNHome/blob/master/docs/pages/files/WhatColorIsThisCatalog.md"><span class="omn-icon" aria-hidden="true">&#xe86f;</span>Read the source</a>
+        <span class="omn-copy-state" aria-live="polite"></span>
+      </div>
+      <div class="omn-sub">
+        <h3>Keep a note with a color</h3>
+        <ol class="omn-steps">
+          <li><a href="install.html">Add the catalogue to OMN-Go</a> and open it.</li>
+          <li>In WhatColorIsThis, hold a history entry and choose <strong>Export item</strong>.
+            Use version 2.17.0 or later to keep notes in the Android app.</li>
+          <li>Press <strong>+</strong> in the catalogue. Choose <strong>Import original</strong> to keep the measurement ID or <strong>Save</strong> to create a separate color.</li>
+          <li>Expand a color, choose <strong>Add note</strong> or <strong>Edit note</strong>, then press <strong>Save note</strong>.
+            Clear the text and save to remove the note.</li>
+        </ol>
+        <p><strong>Copy item</strong> includes the note. Import skips existing IDs, so editing a note on one device does not update an existing copy in Android history.</p>
+        <p>To update an existing catalogue, back it up. Replace only the section from the
+          <code>&lt;!-- WCIT renderer</code> marker to the end. Keep all your records above the marker.</p>
       </div>
     </article>
 
