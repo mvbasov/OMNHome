@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print the HTML preview of a color scheme for docs/pages/index.html.
+"""Print the HTML preview of a color scheme for docs/themes/index.html.
 
 Usage:
   python3 tools/scheme-preview.py docs/pages/files/schemes/<scheme>.json

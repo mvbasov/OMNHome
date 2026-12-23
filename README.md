@@ -22,6 +22,7 @@ custom domain.
 | --- | --- |
 | `index.html` | The home page. |
 | `pages/index.html` | The page library: ready-made OMN-Go pages to download. |
+| `themes/index.html` | Light and dark previews, JSON downloads and import instructions for OMN-Go themes. |
 | `pages/install.html` | How to add a page to OMN-Go on Android and on the desktop. |
 | `doc/index.html` | The documentation index: one card for each document, with its summary. |
 | `doc/view.html` | Shows one document: `view.html?d=CODE_MAP`. |
@@ -44,13 +45,16 @@ custom domain.
 3. Add a card to the "Page library" section of `docs/index.html` if the page
    should show on the home page.
 
-## Add a color scheme
+## Add a theme
 
 1. On the Color schemes page in OMN-Go, export the schemes, and keep only the
    scheme that you want in the `schemes` list. Remove `"active"`.
 2. Save it as `docs/pages/files/schemes/<name>.json`.
-3. Make the preview, and paste it into a new `omn-sub` block of the Color
-   schemes card in `docs/pages/index.html`:
+3. Copy a theme article in `docs/themes/index.html`. Update the id, title,
+   description, download, copy button and accessible labels. Add a link to
+   the article in the theme navigation.
+4. Replace the preview in the new article with the output of this command.
+   Keep the JSON files in their existing directory so download links stay valid.
 
    ```
    python3 tools/scheme-preview.py docs/pages/files/schemes/<name>.json

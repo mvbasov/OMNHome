@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes — OMN-Go</title>
+<meta name="description" content="Compare light and dark previews of three Hercules themes for OMN-Go. Copy or download a theme and import it in Color schemes.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2a2d2f">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OMN-Go themes">
+<meta property="og:description" content="Compare light and dark previews of three Hercules themes for OMN-Go. Copy or download a theme and import it in Color schemes.">
+<meta property="og:url" content="https://mvbasov.github.io/OMNHome/themes/">
+<meta property="og:image" content="https://mvbasov.github.io/OMNHome/img/og-image.png">
+<script>
+  /* Apply the saved theme before the first paint. */
+  try {
+    var t = localStorage.getItem('omn-home-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="../css/omn-home.css">
+</head>
+<body>
+
+<header class="omn-topbar">
+  <div class="omn-wrap">
+    <a class="omn-brand" href="../"><img src="../img/icon-192.png" alt="" width="32" height="32">OMN-Go</a>
+    <nav class="omn-nav" aria-label="Sections">
+      <a class="omn-nav-opt" href="../#features">Features</a>
+      <a href="../pages/">Pages</a>
+      <a class="omn-nav-on" href="./" aria-current="page">Themes</a>
+      <a href="../doc/">Docs</a>
+      <a class="omn-nav-opt" href="../pages/#color-schemes">Color schemes</a>
+      <a href="https://github.com/mvbasov/OMN-Go">GitHub</a>
+      <button class="omn-theme-btn" id="omn-theme-btn" type="button" title="Theme: system" aria-label="Theme: system"><span class="omn-icon" aria-hidden="true">&#xe1ab;</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="omn-pagehead">
+  <div class="omn-wrap">
+    <div class="omn-crumbs"><a href="../">Home</a> / Themes</div>
+    <h1>Themes</h1>
+    <p>Each download includes light and dark palettes, 14px monospace text and 16px code.</p>
+  </div>
+</section>
+
+<section class="omn-section omn-themes" aria-label="OMN-Go themes">
+  <div class="omn-wrap">
+    <nav class="omn-theme-links" aria-label="Jump to a theme">
+      <a href="#hercules-mono-graphite">Graphite</a>
+      <a href="#hercules-mono-36">Amber 36°</a>
+      <a href="#pastel-amber-hercules">Pastel Amber</a>
+      <a href="#import">How to import</a>
+    </nav>
+
+    <article class="omn-card omn-item" id="hercules-mono-graphite">
+      <div class="omn-item-head">
+        <span class="omn-icon" aria-hidden="true">&#xe40a;</span>
+        <h2>Hercules Mono Graphite</h2>
+      </div>
+      <p>Charcoal text on pale gray paper in light mode. Soft white text on dark gray in dark mode.</p>
+      <div class="omn-scheme">
+      <div class="omn-mini" style="background:#dedede;color:#383838;border-color:#707070;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#x27;Courier New&#x27;, monospace">
+        <div class="omn-mini-head" style="background:#d0d0d0;color:#212121;border-bottom:1px solid #5c5c5c">Weekly plan <small>light</small></div>
+        <div class="omn-mini-body">
+          <div class="omn-mini-card" style="background:#e7e7e7;border-color:#b1b1b1">
+            <p style="color:#2c2c2c;font-weight:700">Monday</p>
+            <p>Read the <span style="color:#2b2b2b;text-decoration:underline">manual</span>, then <span style="background:#505050;color:#ededed;padding:0 2px;border-radius:3px">sync</span>.</p>
+            <p style="color:#4b4b4b">Tags: work, notes</p>
+            <div class="omn-mini-code" style="background:#d1d1d1;color:#303030;font-family:Consolas, &#x27;Courier New&#x27;, monospace"><span style="color:#505050">// a note script</span>
+<span style="color:#4c4c4c">const</span> <span style="color:#2a2a2a">msg</span> = <span style="color:#464646">'Hello'</span>;</div>
+            <span class="omn-mini-btn" style="background:#424242;color:#f0f0f0">Save</span>
+            <div class="omn-mini-dots"><span style="background:#424242"></span><span style="background:#323232"></span><span style="background:#141414"></span><span style="background:#424242"></span><span style="background:#d0d0d0"></span><span style="background:#cacaca"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="omn-mini" style="background:#242424;color:#d0d0d0;border-color:#808080;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#x27;Courier New&#x27;, monospace">
+        <div class="omn-mini-head" style="background:#323232;color:#e7e7e7;border-bottom:1px solid #9a9a9a">Weekly plan <small>dark</small></div>
+        <div class="omn-mini-body">
+          <div class="omn-mini-card" style="background:#2b2b2b;border-color:#4d4d4d">
+            <p style="color:#dedede;font-weight:700">Monday</p>
+            <p>Read the <span style="color:#e6e6e6;text-decoration:underline">manual</span>, then <span style="background:#c4c4c4;color:#1e1e1e;padding:0 2px;border-radius:3px">sync</span>.</p>
+            <p style="color:#bbbbbb">Tags: work, notes</p>
+            <div class="omn-mini-code" style="background:#1e1e1e;color:#d4d4d4;font-family:Consolas, &#x27;Courier New&#x27;, monospace"><span style="color:#9e9e9e">// a note script</span>
+<span style="color:#b4b4b4">const</span> <span style="color:#d9d9d9">msg</span> = <span style="color:#bfbfbf">'Hello'</span>;</div>
+            <span class="omn-mini-btn" style="background:#c1c1c1;color:#1d1d1d">Save</span>
+            <div class="omn-mini-dots"><span style="background:#c1c1c1"></span><span style="background:#d4d4d4"></span><span style="background:#efefef"></span><span style="background:#c0c0c0"></span><span style="background:#343434"></span><span style="background:#383838"></span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="omn-actions">
+        <a class="omn-btn omn-btn-primary" href="../pages/files/schemes/hercules-mono-graphite.json" download="hercules-mono-graphite.json" aria-label="Download JSON for Hercules Mono Graphite"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download JSON</a>
+        <button class="omn-btn" type="button" data-copy="../pages/files/schemes/hercules-mono-graphite.json" aria-label="Copy JSON for Hercules Mono Graphite"><span class="omn-icon" aria-hidden="true">&#xe14d;</span>Copy JSON</button>
+        <span class="omn-copy-state" aria-live="polite"></span>
+      </div>
+    </article>
+
+    <article class="omn-card omn-item" id="hercules-mono-36">
+      <div class="omn-item-head">
+        <span class="omn-icon" aria-hidden="true">&#xe40a;</span>
+        <h2>Hercules Mono (H 36°)</h2>
+      </div>
+      <p>One amber hue for both palettes, inspired by the glow of a Hercules monitor.
+        To choose another hue, open the <a href="../pages/#hercules-mono-generator">Hercules Mono Generator</a>.</p>
+      <div class="omn-scheme">
+      <div class="omn-mini" style="background:hsl(36, 40.67797%, 76.60859%);color:hsl(36, 37.5%, 12.45358%);border-color:hsl(36, 26.66667%, 35.09514%);font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#x27;Courier New&#x27;, monospace">
+        <div class="omn-mini-head" style="background:hsl(36, 32.87671%, 71.12553%);color:hsl(36, 66.66667%, 6.97443%);border-bottom:1px solid hsl(36, 32.43243%, 28.82607%)">Weekly plan <small>light</small></div>
+        <div class="omn-mini-body">
+          <div class="omn-mini-card" style="background:hsl(36, 53.33333%, 82.08649%);border-color:hsl(36, 21.81818%, 56.62558%)">
+            <p style="color:hsl(36, 70.58824%, 13.17179%);font-weight:700">Monday</p>
+            <p>Read the <span style="color:hsl(36, 100%, 18.55085%);text-decoration:underline">manual</span>, then <span style="background:hsl(36, 95.3271%, 56.51047%);color:hsl(36, 60%, 3.87719%);padding:0 2px;border-radius:3px">sync</span>.</p>
+            <p style="color:hsl(36, 32.72727%, 21.42322%)">Tags: work, notes</p>
+            <div class="omn-mini-code" style="background:hsl(36, 31.57895%, 69.95022%);color:hsl(36, 50%, 9.32119%);font-family:Consolas, &#x27;Courier New&#x27;, monospace"><span style="color:hsl(36, 28.125%, 24.94953%)">// a note script</span>
+<span style="color:hsl(36, 45.28302%, 20.60235%)">const</span> <span style="color:hsl(36, 36.36364%, 12.84525%)">msg</span> = <span style="color:hsl(36, 100%, 18.55085%)">'Hello'</span>;</div>
+            <span class="omn-mini-btn" style="background:hsl(36, 100%, 20.87133%);color:hsl(36, 85.71429%, 91.53845%)">Save</span>
+            <div class="omn-mini-dots"><span style="background:hsl(36, 100%, 20.87133%)"></span><span style="background:hsl(36, 81.81818%, 17.02878%)"></span><span style="background:hsl(36, 80%, 5.80223%)"></span><span style="background:hsl(36, 76.36364%, 21.29915%)"></span><span style="background:hsl(36, 31.57895%, 69.95022%)"></span><span style="background:hsl(36, 38.96104%, 69.48822%)"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="omn-mini" style="background:hsl(36, 26.08696%, 8.96909%);color:hsl(36, 67.92453%, 78.78911%);border-color:hsl(36, 26.54867%, 44.06521%);font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#x27;Courier New&#x27;, monospace">
+        <div class="omn-mini-head" style="background:hsl(36, 17.14286%, 13.67314%);color:hsl(36, 82.75862%, 88.32767%);border-bottom:1px solid hsl(36, 29.5082%, 51.7926%)">Weekly plan <small>dark</small></div>
+        <div class="omn-mini-body">
+          <div class="omn-mini-card" style="background:hsl(36, 20.68966%, 11.32095%);border-color:hsl(36, 27.69231%, 25.34139%)">
+            <p style="color:hsl(36, 97.95918%, 80.11997%);font-weight:700">Monday</p>
+            <p>Read the <span style="color:hsl(36, 76.59574%, 62.2184%);text-decoration:underline">manual</span>, then <span style="background:hsl(36, 93.57798%, 55.7452%);color:hsl(36, 60%, 3.87719%);padding:0 2px;border-radius:3px">sync</span>.</p>
+            <p style="color:hsl(36, 58.33333%, 71.28532%)">Tags: work, notes</p>
+            <div class="omn-mini-code" style="background:hsl(36, 37.5%, 6.22613%);color:hsl(36, 87.80488%, 83.45554%);font-family:Consolas, &#x27;Courier New&#x27;, monospace"><span style="color:hsl(36, 42.42424%, 60.72834%)">// a note script</span>
+<span style="color:hsl(36, 80%, 75.86334%)">const</span> <span style="color:hsl(36, 85.71429%, 85.89251%)">msg</span> = <span style="color:hsl(36, 89.10891%, 59.12535%)">'Hello'</span>;</div>
+            <span class="omn-mini-btn" style="background:hsl(36, 73.68421%, 54.2268%);color:hsl(36, 37.5%, 6.22613%)">Save</span>
+            <div class="omn-mini-dots"><span style="background:hsl(36, 73.68421%, 54.2268%)"></span><span style="background:hsl(36, 88%, 69.69831%)"></span><span style="background:hsl(36, 96%, 89.87844%)"></span><span style="background:hsl(36, 62.68657%, 73.23701%)"></span><span style="background:hsl(36, 30.76923%, 15.19582%)"></span><span style="background:hsl(36, 28.57143%, 16.37137%)"></span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="omn-actions">
+        <a class="omn-btn omn-btn-primary" href="../pages/files/schemes/hercules-mono-36.json" download="hercules-mono-36.json" aria-label="Download JSON for Hercules Mono (H 36°)"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download JSON</a>
+        <button class="omn-btn" type="button" data-copy="../pages/files/schemes/hercules-mono-36.json" aria-label="Copy JSON for Hercules Mono (H 36°)"><span class="omn-icon" aria-hidden="true">&#xe14d;</span>Copy JSON</button>
+        <span class="omn-copy-state" aria-live="polite"></span>
+      </div>
+    </article>
+
+    <article class="omn-card omn-item" id="pastel-amber-hercules">
+      <div class="omn-item-head">
+        <span class="omn-icon" aria-hidden="true">&#xe40a;</span>
+        <h2>Pastel Amber Hercules</h2>
+      </div>
+      <p>Warm paper in light mode and amber text on dark brown in dark mode. Red marks danger in both palettes.</p>
+      <div class="omn-scheme">
+      <div class="omn-mini" style="background:#dfd2bc;color:#342617;border-color:#beae94;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#x27;Courier New&#x27;, monospace">
+        <div class="omn-mini-head" style="background:#d5c6ad;color:#20160b;border-bottom:1px solid #a69377">Weekly plan <small>light</small></div>
+        <div class="omn-mini-body">
+          <div class="omn-mini-card" style="background:#e7dcce;border-color:#beae94">
+            <p style="color:#3b2a18;font-weight:700">Monday</p>
+            <p>Read the <span style="color:#8a4808;text-decoration:underline">manual</span>, then <span style="background:#dfb157;color:#20160b;padding:0 2px;border-radius:3px">sync</span>.</p>
+            <p style="color:#63503d">Tags: work, notes</p>
+            <div class="omn-mini-code" style="background:#d2c2a7;color:#2e1e10;font-family:Consolas, &#x27;Courier New&#x27;, monospace"><span style="color:#786552">// a note script</span>
+<span style="color:#804a08">const</span> <span style="color:#2e1e10">msg</span> = <span style="color:#7a4608">'Hello'</span>;</div>
+            <span class="omn-mini-btn" style="background:#ab6216;color:#ffffff">Save</span>
+            <div class="omn-mini-dots"><span style="background:#ab6216"></span><span style="background:#9a651f"></span><span style="background:#b54439"></span><span style="background:#965e1b"></span><span style="background:#d5c6ad"></span><span style="background:#d5c6ad"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="omn-mini" style="background:#1c1712;color:#e9ceaa;border-color:#4a3d2f;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#x27;Courier New&#x27;, monospace">
+        <div class="omn-mini-head" style="background:#2d251d;color:#f5deb8;border-bottom:1px solid #63523f">Weekly plan <small>dark</small></div>
+        <div class="omn-mini-body">
+          <div class="omn-mini-card" style="background:#241e17;border-color:#362a1e">
+            <p style="color:#f2d3a2;font-weight:700">Monday</p>
+            <p>Read the <span style="color:#e2aa62;text-decoration:underline">manual</span>, then <span style="background:#6b4d1b;color:#fdf0d5;padding:0 2px;border-radius:3px">sync</span>.</p>
+            <p style="color:#b59b7b">Tags: work, notes</p>
+            <div class="omn-mini-code" style="background:#140f0b;color:#fcecd2;font-family:Consolas, &#x27;Courier New&#x27;, monospace"><span style="color:#9b8268">// a note script</span>
+<span style="color:#ffd58a">const</span> <span style="color:#fcecd2">msg</span> = <span style="color:#ffd58a">'Hello'</span>;</div>
+            <span class="omn-mini-btn" style="background:#e59e38;color:#1c1712">Save</span>
+            <div class="omn-mini-dots"><span style="background:#e59e38"></span><span style="background:#be8333"></span><span style="background:#c75a4d"></span><span style="background:#e59e38"></span><span style="background:#2d241c"></span><span style="background:#2d251d"></span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="omn-actions">
+        <a class="omn-btn omn-btn-primary" href="../pages/files/schemes/pastel-amber-hercules.json" download="pastel-amber-hercules.json" aria-label="Download JSON for Pastel Amber Hercules"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download JSON</a>
+        <button class="omn-btn" type="button" data-copy="../pages/files/schemes/pastel-amber-hercules.json" aria-label="Copy JSON for Pastel Amber Hercules"><span class="omn-icon" aria-hidden="true">&#xe14d;</span>Copy JSON</button>
+        <span class="omn-copy-state" aria-live="polite"></span>
+      </div>
+    </article>
+
+    <section id="import">
+      <h2>How to import a theme</h2>
+      <ol class="omn-steps">
+        <li><a href="../pages/install.html">Add</a> the <a href="../pages/#color-schemes">Color schemes</a> page to OMN-Go and open it.</li>
+        <li>Press <span class="omn-icon" aria-hidden="true">&#xe2c6;</span> <strong>Import schemes</strong>.</li>
+        <li>Press <strong>Copy JSON</strong> under the theme you want. Paste the text into the import panel and press
+          <span class="omn-icon" aria-hidden="true">&#xe03b;</span> <strong>Import the pasted JSON</strong>.
+          On a desktop, you can also use <strong>Download JSON</strong> and select the file in the import panel.</li>
+        <li>Confirm the import. A theme with the same name replaces the saved copy.</li>
+        <li>Find the theme by name and press <span class="omn-icon" aria-hidden="true">&#xe5ca;</span> <strong>Apply</strong>.</li>
+      </ol>
+      <div class="omn-callout">
+        <span class="omn-icon" aria-hidden="true">&#xe88e;</span>
+        <div>
+          <p>To restore the default colors, press <strong>Remove the applied scheme</strong> on the Color schemes page.</p>
+          <p>The OMN-Go note editor always uses the default colors.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+</main>
+
+<footer class="omn-footer">
+  <div class="omn-wrap">
+    <div>
+      <p>OMN-Go and OMN by Mikhail Basov. <a href="https://github.com/mvbasov/OMN-Go/blob/master/LICENSE">MIT License</a>.</p>
+      <p>AI coding assistants did much of the development work. A human reviewed and directed it.</p>
+    </div>
+    <div>
+      <p>Icons: Material Icons, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+      <p><a href="https://github.com/mvbasov/OMNHome">Source of this site</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/omn-home.js"></script>
+</body>
+</html>
