@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page library — OMN-Go</title>
-<meta name="description" content="Ready-made pages for OMN-Go: a color scheme editor, an adapter for older pages, a theme button, a color picker and a color catalogue. Download a page and add it to your notes.">
+<meta name="description" content="Ready-made pages for OMN-Go: a color scheme editor, a monochrome scheme generator, an adapter for older pages, a theme button, a color picker and a color catalogue. Download a page and add it to your notes.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2a2d2f">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
@@ -144,6 +144,35 @@
             <p>To go back to the OMN-Go colors, press <strong>Remove the applied scheme</strong> on the Color schemes page.</p>
           </div>
         </div>
+      </div>
+    </article>
+
+    <!-- ===================== Hercules Mono Generator ===================== -->
+    <article class="omn-card omn-item" id="hercules-mono-generator">
+      <div class="omn-item-head">
+        <span class="omn-icon" aria-hidden="true">&#xe40a;</span>
+        <h2>Hercules Mono Generator</h2>
+        <span class="omn-tag" title="Page version">v2</span>
+      </div>
+      <p>Make a monochrome scheme inspired by the amber glow of a Hercules monitor.
+        Start with amber (36°) or choose another hue. Both the light and dark palettes use the same hue.</p>
+      <p>Compare the two palettes side by side on a note, the start page, a code sample or a dialog.
+        The generator checks 53 text and background pairs per palette and shows the lowest contrast ratio.</p>
+      <dl class="omn-facts">
+        <dt>File</dt><dd><code>HerculesMonoGenerator.md</code>, 25 KB</dd>
+        <dt>Output</dt><dd>One JSON scheme with 89 colors per palette and monospace fonts.</dd>
+      </dl>
+      <div class="omn-actions">
+        <a class="omn-btn omn-btn-primary" href="files/HerculesMonoGenerator.md" download="HerculesMonoGenerator.md"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download</a>
+        <button class="omn-btn" type="button" data-copy="files/HerculesMonoGenerator.md"><span class="omn-icon" aria-hidden="true">&#xe14d;</span>Copy text</button>
+        <a class="omn-btn" href="https://github.com/mvbasov/OMNHome/blob/master/docs/pages/files/HerculesMonoGenerator.md"><span class="omn-icon" aria-hidden="true">&#xe86f;</span>Read the source</a>
+        <span class="omn-copy-state" aria-live="polite"></span>
+      </div>
+      <div class="omn-sub">
+        <h3>Apply your scheme</h3>
+        <p>In the generator, press <strong>Copy JSON</strong>. Open <a href="#color-schemes">Color schemes</a>,
+          press <strong>Import schemes</strong> and paste the JSON. Press <span class="omn-icon" aria-hidden="true">&#xe03b;</span>
+          <strong>Import the pasted JSON</strong> and confirm. Press <strong>Apply</strong> on the new scheme. Importing replaces any saved scheme with the same name.</p>
       </div>
     </article>
 
