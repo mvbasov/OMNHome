@@ -6,6 +6,13 @@ The site is static HTML in `docs/`. It has no build step and no external
 dependency: the pages, the styles, the images and a subset of the Material
 Icons font are all in that directory.
 
+## Contributing
+
+[AGENTS.md](AGENTS.md) is the source of truth for this site and for
+creating OMN-Go pages and add-ons. Start there when changing a rule.
+The guides and downloadable skills are based on that file. Installed
+skills do not update automatically.
+
 ## Publish with GitHub Pages
 
 1. Open **Settings → Pages** of this repository.
@@ -121,7 +128,5 @@ uses this same file. The ZIP contains a skill folder with `SKILL.md` and
 the local tools and assets it references. These ZIP files are for authors.
 OMN-Go users import the resulting Markdown note.
 
-For a revision, update the Markdown and the static HTML together. Keep the
-example code inside escaped code blocks on the site. Check the local links,
-compare copied text with the Markdown file, and run the tool from a fresh
-extraction of each ZIP before publishing.
+For revisions, follow the [guide maintenance steps](AGENTS.md#authoring-guides)
+and [verification checklist](AGENTS.md#verify-the-change).
