@@ -1,78 +1,138 @@
-Title: Theme button for a page
-Date: 2026-11-21 20:10:00
-Category: Notes
-Tags: Theme, OMN-Go user
+Title: Theme button
+Category: Tools
+Tags: OMN-Addon, Theme
+FileName: Tools/OMN-Go/add-ons/ThemeButton
 
 <!--- DESCRIPTION:
-v26.11.3
-Add a theme button to any OMN-Go page. Press the button to change the theme of that page only. The order is auto, dark, light. The browser keeps the choice for each page. This page adds the CSS of the button to css/omn-go-custom.css, checks the CSS, and removes it. You copy the JS into js/omn-go-custom.js, and this page checks it. You copy the button code into a page.
+v26.12.2
+Switch the color scheme of one page. OMN-Go remembers the choice for that page.
 --->
 
-<details class="thb-about">
-<summary><i class="material-icons">info</i> How this theme button works <span class="thb-version" title="Page version">v26.11.3</span></summary>
+<!-- OMN-ADDON
+{
+  "format": 2,
+  "id": "theme-button",
+  "name": "Theme button",
+  "version": "26.12.2",
+  "filename": "ThemeButton",
+  "description": "Switch the color scheme of one page. OMN-Go remembers the choice for that page.",
+  "resources": {
+    "css": {},
+    "js": {}
+  },
+  "dependencies": []
+}
+-->
 
-The theme button changes the theme of one page. Each press selects the next theme: auto, dark, light, and then auto again. The browser keeps the choice for each page.
+<style>
+#oa {margin:0 auto;max-width:42em;padding:0 4px;line-height:1.45;overflow-wrap:anywhere;color:var(--omn-text)}
+#oa [hidden]{display:none!important}
+#oa .oa-bar,#oa .oa-state,#oa .oa-state span,#oa .oa-actions,#oa .oa-action,#oa .oa-example {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#oa .oa-bar,#oa .oa-state {justify-content:center}
+#oa .oa-bar button {display:grid;place-items:center;min-height:42px;width:clamp(39px,14vw,51px);border:1px solid var(--omn-border-strong);color:var(--omn-text-strong);background:var(--omn-bg-surface);border-radius:5px;padding:0}
+#oa .oa-bar button.oa-main {background:var(--omn-accent);color:var(--omn-on-accent);border-color:var(--omn-accent)}
+#oa .oa-bar button[data-do=remove]:enabled {color:var(--omn-danger)}
+#oa button:disabled {opacity:.34;cursor:default}
+#oa button:enabled,#oa summary {cursor:pointer}
+#oa button:enabled:hover {background:var(--omn-bg-hover);color:var(--omn-text-strong)}
+#oa :focus-visible {outline:2px solid var(--omn-accent);outline-offset:2px}
+#oa .oa-state {gap:12px;padding:11px 0;font-size:.875em;border-bottom:1px solid var(--omn-border)}
+#oa .oa-state span {gap:4px}
+#oa .oa-state i,#oa .oa-action i {font-size:19px}
+#oa .oa-good {color:var(--omn-success)}
+#oa .oa-attention {color:var(--omn-accent)}
+#oa .oa-none {color:var(--omn-text-faint)}
+#oa .oa-alert {color:var(--omn-danger)}
+#oa .oa-desc {margin:13px 0}
+#oa details {border-top:1px solid var(--omn-border-soft)}
+#oa summary {font-weight:bold;color:var(--omn-text-heading);padding:10px 0;list-style:none}
+#oa summary::-webkit-details-marker {display:none}
+#oa summary::before {font:20px/1 'Material Icons';content:"chevron_right";vertical-align:middle;margin-right:6px;color:var(--omn-text-muted)}
+#oa details[open] summary::before {content:"expand_more"}
+#oa .oa-label,#oa .oa-report,#oa .oa-info {font-size:.9em;margin:0 0 10px}
+#oa .oa-label {color:var(--omn-text-muted)}
+#oa .oa-report div {display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+#oa .oa-report b {text-align:right}
+#oa .oa-action {display:inline-flex;font:inherit;font-size:.92em;font-weight:bold;border:0;border-radius:4px;text-decoration:none;background:transparent;color:var(--omn-accent);padding:8px 3px;box-shadow:none}
+#oa .oa-actions {margin:0 0 8px;gap:4px 14px}
+#oa pre,#oa .oa-example,#oa pre code {font-family:var(--omn-code-font,monospace);font-size:var(--omn-code-size,.875rem);line-height:1.4;background:var(--omn-code-bg);color:var(--omn-code-text);white-space:pre-wrap;overflow-wrap:anywhere}
+#oa pre,#oa .oa-example,#oa input[type=text] {width:100%;margin:0 0 10px;padding:11px;border:0;box-sizing:border-box;border-radius:4px}
+#oa pre code,#oa .oa-example code {padding:0;background:transparent;color:inherit;font:inherit}
+#oa .oa-example {display:block;text-align:left}
+#oa input[type=text] {background:var(--omn-bg-surface);border:1px solid var(--omn-border-strong);font:inherit;color:var(--omn-text);caret-color:var(--omn-accent)}
+#oa input[type=text]::placeholder {color:var(--omn-text-muted);opacity:1}
+#oa .oa-msg:not(:empty) {padding:5px 8px;margin:6px 0 10px;border-left:3px solid var(--omn-accent);background:var(--omn-bg-inset)}
+#oa ol {padding-left:1.5em;margin-top:0}
+#oa li {margin-bottom:5px}
+#oa .oa-row {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+</style>
 
-The theme button has three parts:
+<div id="oa">
+<div class="oa-bar" role="group" aria-label="Add-on actions"></div>
+<div class="oa-state"><b>v26.12.2</b><span id="oa-page">Checking…</span><span id="oa-css"></span><span id="oa-js"></span></div>
+<div id="oa-message" role="status" class="oa-msg"></div>
+<a id="oa-installed" class="oa-action" hidden>Open installed page</a>
+<div class="oa-desc">Switch the color scheme of one page. OMN-Go remembers the choice for that page.</div>
+<details id="oa-status"><summary>Status details</summary>
+<div class="oa-report" id="oa-report"></div>
+<div class="oa-info" id="oa-next"></div>
+<div class="oa-actions">
+<button type="button" class="oa-action" data-do="compare" hidden>Show differences</button>
+<button type="button" class="oa-action" data-do="reload" hidden>Reload page</button>
+</div>
+<pre id="oa-diff" hidden></pre>
+</details>
+<details id="oa-test"><summary>Test</summary>
+<div class="oa-label">Press the button to cycle through Auto, Dark and Light.</div>
+<div class="oa-row"><button type="button" class="omn-theme-cycle" data-action="theme-cycle" title="Color scheme"><i class="material-icons">brightness_auto</i></button><output id="oa-mode"></output></div>
+</details>
+<details id="oa-usage"><summary>Usage</summary>
+<div class="oa-info">Paste this button on its own line in a note. Auto follows the system setting.</div>
+<pre><code class="nohighlight" id="oa-example">&lt;button type="button" class="omn-theme-cycle" data-action="theme-cycle" title="Color scheme"&gt;&lt;i class="material-icons"&gt;brightness_auto&lt;/i&gt;&lt;/button&gt;</code></pre>
+<div class="oa-actions"><button type="button" class="oa-action" data-do="example"><i class="material-icons" aria-hidden="true">content_copy</i>Copy example</button></div>
+</details>
+<details><summary>Installation instructions</summary>
+<ol>
+<li>Open the received page in Incoming notes. Press Install to save a permanent copy.</li>
+<li>Open the installed page. Press Install and select Install CSS. Confirm the change.</li>
+<li>Press Install again. Press Copy JS, then Edit JS. Paste at the cursor on a new line. Save the file.</li>
+<li>Press Check and try the test.</li>
+</ol>
+<div class="oa-info">If a block already matches, skip that step. To change a block, review any differences and press Update. Remove deletes only the selected block. This affects all pages that use it.</div>
+<div class="oa-info">For an update or removal, press Edit JS in the dialog. The internal editor selects the block with both marker lines. Check the selection before you paste or delete. Press Save to return. In an external editor, select the block manually.</div>
+</details>
+<details id="oa-source-css"><summary>CSS source</summary>
+<div class="oa-actions"><button type="button" id="oa-copy-css" class="oa-action" data-do="copy-css"><i class="material-icons" aria-hidden="true">content_copy</i>Copy CSS</button><a class="oa-action" id="oa-edit-css" href="/css/omn-go-custom.css?edit=true" hidden>Edit CSS</a></div>
 
-- **CSS** in `css/omn-go-custom.css`. Step 1 adds it.
-- **JS** in `js/omn-go-custom.js`. You copy it in step 2. This page checks it.
-- **Button code** in a page. You copy it in step 3.
-
-The CSS is one marked block in `css/omn-go-custom.css`. Do not edit the block. Put your own rules outside the block. Only the admin can write the file. On another device, copy the CSS text and add it to the file yourself.
-
-The JS is one marked block in `js/omn-go-custom.js`. The block starts at the line `====THEME-CYCLE-JS-BEGIN====` and stops at the line `====THEME-CYCLE-JS-END====`. This page reads the file and compares the block with the JS of this page. This page does not write `js/omn-go-custom.js`.
-
-- The browser keeps the choice of a page under the key `omn-theme:<page name>`. Each device has its own choices.
-- When you select "auto", the JS deletes the choice of the page. The next time the page opens, it uses the theme from **Settings**.
-- The JS sets the theme after the page loads. Thus a page can show the theme from **Settings** for a short time.
-- The editor does not load `omn-go-custom.js`. Thus an error in the JS cannot stop the editor.
-- You can put more than one button on a page. All the buttons of a page show the same icon.
-
-**To remove the theme button**
-
-1. Delete the button code from each page.
-2. Delete the JS block from `js/omn-go-custom.js`, from the begin line to the end line.
-3. Press **Remove** in step 1.
-
-**Button icons**
-
-- <i class="material-icons">save</i> Add the CSS to omn-go-custom.css
-- <i class="material-icons">fact_check</i> Check the CSS or the JS
-- <i class="material-icons">delete</i> Remove the CSS from omn-go-custom.css
-- <i class="material-icons">content_copy</i> Copy the text
+```css
+/* ====OMN-THEME-BUTTON-CSS-BEGIN==== */
+/* The CSS of the theme button. The ThemeButton page put this block
+   into the file. Do not edit the block. Remove it with the ThemeButton page. */
+/* Theme button: a square, 44 by 44 pixels. */
+.omn-theme-cycle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--omn-text);
+    border-radius: 6px;
+    background: var(--omn-bg-surface);
+    color: var(--omn-text);
+    cursor: pointer;
+}
+.omn-theme-cycle:hover { background: var(--omn-bg-hover); }
+/* ====OMN-THEME-BUTTON-CSS-END==== */
+```
 
 </details>
-
-**Try the button:** <button type="button" class="omn-theme-cycle" data-action="theme-cycle" title="Color scheme"><i class="material-icons">brightness_auto</i></button>
-
-<div id="thb-js-status" class="thb-js-status"></div>
-
-## 1. Add the CSS to omn-go-custom.css
-
-Press **Add** to put the CSS into `css/omn-go-custom.css`. If the file has a different version of the CSS, **Add** replaces it. Press **Check** to read the file again. Press **Remove** to delete the CSS from the file.
-
-<div id="thbRoot" class="thb-root">Loading…</div>
-<div id="thbStatus" class="thb-status"></div>
-
-## 2. Add the JS to omn-go-custom.js
-
-If the file has an old version of the JS, delete the old block first. The old block starts at the begin line and stops at the end line.
-
-1. Press **Copy** above the code.
-2. Open [omn-go-custom.js in the editor](/js/omn-go-custom.js?edit=true).
-3. Paste the code at the end of the file, with the begin line and the end line.
-4. Save the file.
-5. Open this page again.
-6. Make sure that the JS state below shows "The JS is in js/omn-go-custom.js".
-
-<div id="thbJsRoot" class="thb-root">Loading…</div>
-<div id="thbJsStatus" class="thb-status"></div>
-
-<div class="thb-code" data-thb-label="JS for omn-go-custom.js" data-thb-edit="/js/omn-go-custom.js?edit=true">
+<details id="oa-source-js"><summary>JavaScript source</summary>
+<div class="oa-actions"><button type="button" id="oa-copy-js" class="oa-action" data-do="copy-js"><i class="material-icons" aria-hidden="true">content_copy</i>Copy JS</button><a class="oa-action" id="oa-edit-js" href="/js/omn-go-custom.js?edit=true" hidden>Edit JS</a></div>
 
 ```js
-/* ====THEME-CYCLE-JS-BEGIN==== */
+/* ====OMN-THEME-BUTTON-JS-BEGIN==== */
 /* The ThemeButton page checks this block. Do not edit the block. */
 // Theme button: auto -> dark -> light -> auto. Each page keeps its own choice.
 (function () {
@@ -104,427 +164,593 @@ If the file has an old version of the JS, delete the old block first. The old bl
     });
     paint();
 })();
-/* ====THEME-CYCLE-JS-END==== */
+/* ====OMN-THEME-BUTTON-JS-END==== */
 ```
 
+</details>
+<details><summary>Changelog</summary>
+<div class="oa-info"><b>26.12.2</b> · Format 2 derives the block names from the add-on ID and resource type.</div>
+<div class="oa-info"><b>26.12.1</b> · This page now works as an OMN-Go add-on. The CSS and JavaScript blocks use standard add-on markers.</div>
+</details>
+<details><summary>About</summary>
+<div class="oa-info">Theme button · theme-button · Format 2</div>
+<div class="oa-info">Tools/OMN-Go/add-ons/ThemeButton.md<br>CSS · css/omn-go-custom.css<br>JS · js/omn-go-custom.js</div>
+<div class="oa-info">The five buttons, from left to right, are Install, Check, Update, Remove and Share. Share sends the permanent page.</div>
+</details>
 </div>
 
-## 3. Add the button to a page
-
-1. Press **Copy** above the code.
-2. Open the page in the editor.
-3. Paste the code on a line of its own, at the position of the button.
-4. Save the page.
-
-<div class="thb-code" data-thb-label="Button code for a page">
-
-```html
-<button type="button" class="omn-theme-cycle" data-action="theme-cycle" title="Color scheme"><i class="material-icons">brightness_auto</i></button>
-```
-
-</div>
-
-<style>
-.thb-about { margin:0 0 1rem; padding:.6rem .8rem; border:1px solid var(--omn-border); border-radius:8px; background:var(--omn-bg-surface); }
-.thb-about summary { cursor:pointer; font-weight:600; display:flex; align-items:center; gap:.4rem; }
-.thb-version { margin-left:auto; font-weight:400; font-size:.8rem; color:var(--omn-text-faint); }
-.thb-js-status { margin:.5em 0; color:var(--omn-text-muted); }
-.thb-js-status .material-icons { vertical-align:middle; margin-right:.3em; }
-.thb-js-status.thb-ok .material-icons { color:var(--omn-success); }
-.thb-js-status.thb-info .material-icons { color:var(--omn-info); }
-.thb-root { display:flex; flex-direction:column; gap:.8rem; }
-.thb-state { padding:.7rem .9rem; border:1px solid var(--omn-border-card); border-radius:8px; background:var(--omn-bg-surface); display:flex; align-items:center; gap:.6rem; }
-.thb-state .material-icons { font-size:1.6rem; }
-.thb-state--on .material-icons { color:var(--omn-success); }
-.thb-state--old .material-icons, .thb-state--broken .material-icons, .thb-state--twice .material-icons { color:var(--omn-danger); }
-.thb-state--off .material-icons { color:var(--omn-text-faint); }
-.thb-state small { display:block; color:var(--omn-text-muted); }
-.thb-checks { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.3rem; }
-.thb-checks li { display:flex; gap:.4rem; align-items:flex-start; }
-.thb-checks li span { color:var(--omn-text); }
-.thb-checks .material-icons { font-size:1.15rem; }
-.thb-ok { color:var(--omn-success); }
-.thb-bad { color:var(--omn-danger); }
-.thb-info { color:var(--omn-text-faint); }
-.thb-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
-.thb-bar-label { font-weight:bold; margin-right:auto; }
-.thb-code .thb-bar { margin:.5em 0 .25em; }
-.thb-root button, .thb-root .thb-bar a, .thb-code button, .thb-code .thb-bar a { display:inline-flex; align-items:center; gap:.35rem; min-height:2.5rem; padding:0 .9rem; box-sizing:border-box; border:1px solid var(--omn-border); border-radius:6px; background:var(--omn-bg-surface); color:var(--omn-text); font:inherit; text-decoration:none; cursor:pointer; }
-.thb-root button:hover, .thb-root .thb-bar a:hover, .thb-code button:hover, .thb-code .thb-bar a:hover { background:var(--omn-bg-hover); }
-.thb-root button.thb-primary { background:var(--omn-accent); border-color:var(--omn-accent); color:var(--omn-on-accent); }
-.thb-root button.thb-primary:hover { background:var(--omn-accent-hover); }
-.thb-root button.thb-danger { color:var(--omn-danger); }
-.thb-root button:disabled { opacity:.5; cursor:default; }
-.thb-text { width:100%; box-sizing:border-box; min-height:12rem; padding:.5rem; border:1px solid var(--omn-border); border-radius:6px; background:var(--omn-bg-inset); color:var(--omn-text); font:12px/1.4 ui-monospace, Menlo, Consolas, monospace; white-space:pre; overflow-x:auto; }
-.thb-meta { font-size:.85rem; color:var(--omn-text-muted); }
-.thb-status { min-height:1.4em; font-size:.9rem; }
-.thb-status--ok { color:var(--omn-success); }
-.thb-status--err { color:var(--omn-danger); }
-@media (max-width: 640px) {
-  .thb-root button { flex:1 1 auto; justify-content:center; }
+<script type="module">
+const root = document.getElementById('oa');
+const get = id => root.querySelector('#oa-' + id);
+const action = id => root.querySelector('[data-do="' + id + '"]');
+const files = {css:'css/omn-go-custom.css',js:'js/omn-go-custom.js'};
+const here = window.omnGoCurrentNoteName();
+const index = 'incoming/incoming.md';
+const spec = {"id":"theme-button","filename":"ThemeButton","name":"Theme button","resources":{"css":{},"js":{}}};
+const markerFor = kind => 'OMN-' + spec.id.toUpperCase() + '-' + kind.toUpperCase();
+const dest = 'Tools/OMN-Go/add-ons/'+spec.filename+'.md';
+const live = here === dest;
+const incoming = here.startsWith('incoming/') && here !== index && here.endsWith('.md');
+const version = root.querySelector('.oa-state b').textContent.slice(1);
+const processed = 'OMN-Addon-Processed';
+const openLink = get('installed');
+openLink.href = '/' + dest.slice(0,-3) + '.html';
+const bar = root.querySelector('.oa-bar');
+function icon(name, cls = '') {
+  const i = document.createElement('i');
+  i.className = 'material-icons ' + cls;
+  i.setAttribute('aria-hidden','true');
+  i.textContent = name;
+  return i;
 }
-</style>
-
-<script type="module">{
-  'use strict';
-  const CUSTOM_CSS = '/css/omn-go-custom.css';
-  const CSS_NAME = 'css/omn-go-custom.css';
-  const BLOCK_START = '/* ====THEME-CYCLE-BEGIN==== */';
-  const BLOCK_END = '/* ====THEME-CYCLE-END==== */';
-  const BLOCK_RE = /\/\* ====THEME-CYCLE-BEGIN==== \*\/[\s\S]*?\/\* ====THEME-CYCLE-END==== \*\//;
-  /* The CSS of the button. Add puts this block into omn-go-custom.css. */
-  const BLOCK = [
-    BLOCK_START,
-    '/* The CSS of the theme button. The ThemeButton page put this block',
-    '   into the file. Do not edit the block. Remove it with the ThemeButton page. */',
-    '/* Theme button: a square, 44 by 44 pixels. */',
-    '.omn-theme-cycle {',
-    '    display: inline-flex;',
-    '    align-items: center;',
-    '    justify-content: center;',
-    '    box-sizing: border-box;',
-    '    width: 44px;',
-    '    height: 44px;',
-    '    padding: 0;',
-    '    border: 2px solid var(--omn-text);',
-    '    border-radius: 6px;',
-    '    background: var(--omn-bg-surface);',
-    '    color: var(--omn-text);',
-    '    cursor: pointer;',
-    '}',
-    '.omn-theme-cycle:hover { background: var(--omn-bg-hover); }',
-    BLOCK_END
-  ].join('\n');
-
-  const root = document.getElementById('thbRoot');
-  let checks = [];
-  let state = null;   // 'on', 'old', 'off', 'broken' or null
-
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
-
-  /* say writes a message into the status line of a panel. */
-  function say(msg, ok, id) {
-    const s = document.getElementById(id || 'thbStatus');
-    if (!s) return;
-    s.textContent = msg;
-    s.className = 'thb-status' + (msg ? (ok ? ' thb-status--ok' : ' thb-status--err') : '');
-  }
-
-  /* copyText copies a text. The older method is for an http page on the LAN. */
-  async function copyText(text) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch (_) { /* Use the older copy method. */ }
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
-    ta.remove();
-    return ok;
-  }
-
-  /* ---- The code blocks of step 2 and step 3 ---- */
-  /* makeBar makes a bar with a Copy button, and an edit link if the block
-     has one. */
-  function makeBar(label, getText, editHref) {
-    const bar = document.createElement('div');
-    bar.className = 'thb-bar';
-    bar.innerHTML = '<span class="thb-bar-label">' + esc(label) + '</span>' +
-      '<button type="button" class="thb-copy"><i class="material-icons">content_copy</i><span>Copy</span></button>';
-    /* This page sets the link address with setAttribute. The server changes
-       each literal href="..." in the page, also in a script. */
-    if (editHref) {
-      const a = document.createElement('a');
-      a.setAttribute('href', editHref);
-      a.innerHTML = '<i class="material-icons">edit</i><span>Edit the file</span>';
-      bar.appendChild(a);
-    }
-    const btn = bar.querySelector('.thb-copy');
-    const span = btn.querySelector('span');
-    btn.addEventListener('click', async () => {
-      const ok = await copyText(getText());
-      span.textContent = ok ? 'Copied' : 'Copy failed';
-      setTimeout(() => { span.textContent = 'Copy'; }, 1500);
+for (const [label, symbol] of [['Install','file_download'],['Check','fact_check'],['Update','update'],['Remove','delete'],['Share','share']]) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.title = label;
+  b.setAttribute('aria-label',label);
+  b.disabled = true;
+  b.dataset.do = label.toLowerCase();
+  b.append(icon(symbol));
+  bar.append(b);
+}
+const message = text => { get('message').textContent = text; };
+function requireOk(ok, reason) {
+  if (!ok) throw Error(reason);
+}
+function header(text) {
+  const pos = text.indexOf('\n\n');
+  requireOk(pos > 0, 'Check the note header block.');
+  return [text.slice(0,pos).split('\n'),text.slice(pos)];
+}
+function tagsOf(lines) {
+  const tags = lines.filter(l => /^Tags:/i.test(l));
+  requireOk(tags.length === 1,'Check the Tags line.');
+  return tags[0].slice(5).split(',').map(t => t.trim()).filter(Boolean);
+}
+function manifest(text) {
+  const found = Array.from(text.matchAll(/\x3c!-- OMN-ADDON\s+([\s\S]*?)-->/g));
+  requireOk(found.length===1,'The page must contain one add-on manifest.');
+  const m=JSON.parse(found[0][1]);
+  requireOk(m && m.format===2 && m.id===spec.id && m.filename===spec.filename &&
+    typeof m.version==='string' && /^\d{1,8}\.\d{1,8}\.\d{1,8}$/.test(m.version) &&
+    tagsOf(header(text)[0]).includes('OMN-Addon'),'Check the page ID, version and tags.');
+  return m;
+}
+function sourcesMatch(text) {
+  const m=manifest(text);
+  return m.version===version && Object.keys(m.resources).length===Object.keys(spec.resources).length &&
+    Object.entries(spec.resources).every(([k,r])=>{
+      const v=m.resources[k];
+      if (!v || typeof v!=='object' || Array.isArray(v) || 'marker' in v || 'function' in v || v.generated!==r.generated) return false;
+      if (r.generated) return true;
+      const block=sourceOf(k);
+      const marker=markerFor(k);
+      return block && text.includes(block) && block.startsWith('/* ===='+marker+'-BEGIN==== */') &&
+        block.endsWith('/* ===='+marker+'-END==== */') && ['BEGIN','END'].every(tag=>text.split(marker+'-'+tag).length===2);
     });
-    return bar;
+}
+function sourceOf(k) { return get('source-'+k).querySelector('pre code').textContent.trim(); }
+function compare(a,b) {
+  const x = a.split('.').map(Number), y = b.split('.').map(Number);
+  return x[0]-y[0] || x[1]-y[1] || x[2]-y[2];
+}
+function canonical(text, mode) {
+  const [lines,body] = header(text);
+  const tags = tagsOf(lines).filter(t => t !== processed);
+  if (mode === 'tag') tags.push(processed);
+  const out = [];
+  for (const line of lines) {
+    if (mode !== 'tag' && /^(Imported|Modified|FileName):/i.test(line)) continue;
+    out.push(/^Tags:/i.test(line) ? 'Tags: ' + tags.join(', ') : line);
   }
-
-  /* Put a bar above each code block. A second run adds no second bar. */
-  document.querySelectorAll('.thb-code').forEach((box) => {
-    if (box.querySelector('.thb-bar')) return;
-    const code = box.querySelector('pre code') || box.querySelector('pre');
-    if (!code) return;
-    box.insertBefore(makeBar(box.getAttribute('data-thb-label') || 'Code',
-      () => code.textContent.replace(/\n$/, ''),
-      box.getAttribute('data-thb-edit')), box.firstChild);
+  if (mode === 'install') out.push('FileName: ' + dest.slice(0,-3));
+  return out.join('\n') + body;
+}
+function withoutStamp(text) {
+  const [lines,body] = header(text);
+  return lines.filter(l => !/^Modified:/i.test(l)).join('\n') + body;
+}
+async function request(path, options = {}) {
+  const res = await fetch(path,{cache:'no-store', redirect:'error', ...options});
+  if (res.status === 403 || res.status === 401) throw Error('This operation needs admin access.');
+  return res;
+}
+async function readNote(name) {
+  const q = '?name=' + encodeURIComponent(name);
+  // A read through /api/note can create an empty note. Check that the note exists first.
+  const test = await request('/api/export/note' + q);
+  if (test.status === 404) return null;
+  requireOk(test.ok && /^text\/markdown/i.test(test.headers.get('content-type') || ''),'Cannot check ' + name);
+  await test.text();
+  const res = await request('/api/note' + q);
+  requireOk(res.ok && !/text\/html/i.test(res.headers.get('content-type') || ''),'Cannot read ' + name);
+  return (await res.text()).replace(/\r\n?/g,'\n');
+}
+async function saveNote(name,before,after) {
+  requireOk([dest,here,index].includes(name) && incoming, 'Invalid page location.');
+  requireOk(await readNote(name) === before, name + ' changed. Press Check and try again.');
+  if (before === after) return;
+  const res = await request('/api/save',{method:'POST',body:new URLSearchParams({name,content:after})});
+  requireOk(res.ok && (await res.text()).trim() === 'Saved','Cannot confirm the save of ' + name);
+  const saved = await readNote(name);
+  requireOk(saved && withoutStamp(saved) === withoutStamp(after),'Cannot verify ' + name + '. Press Check.');
+}
+function markIndex(text) {
+  requireOk(text,'Cannot find the Incoming notes page.');
+  const lines = text.split('\n');
+  const target = here.slice('incoming/'.length,-3);
+  const matches = [];
+  lines.forEach((line,i) => {
+    const m = line.match(/^\s*[*+-]\s+.*?\]\(([^)]+)\)/);
+    if (!m) return;
+    let name;
+    try { name = decodeURIComponent(m[1]); } catch (_) { return; }
+    if (name === target || name === target+'.html' || name === target+'.md') matches.push(i);
   });
-
-  /* The JS of step 2 registers the action "theme-cycle". */
-  const jsStatus = document.getElementById('thb-js-status');
-  const jsOn = window.OMN && OMN.action && typeof OMN.action('theme-cycle') === 'function';
-  jsStatus.className = 'thb-js-status ' + (jsOn ? 'thb-ok' : 'thb-info');
-  jsStatus.innerHTML = jsOn
-    ? '<i class="material-icons">check_circle</i>The JS works on this page. Press the button to change the theme of this page.'
-    : '<i class="material-icons">info</i>The JS does not work on this page. Do step 2 first.';
-
-  /* ---- The file ---- */
-  async function fetchText(url) {
-    const res = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' });
-    if (res.status === 404) return '';
-    if (!res.ok) throw new Error('the server answered ' + res.status + ' for ' + url);
-    return res.text();
+  requireOk(matches.length === 1,'Check the link to this copy on the Incoming notes page. Then press Check and retry.');
+  const i = matches[0], suffix = ' · [✓ Installed ' + version + '](/' + dest.slice(0,-3) + '.html)';
+  if (!lines[i].includes(suffix)) {
+    requireOk(!lines[i].includes(' · [✓ '),'The incoming link already has a different mark. Review it first.');
+    lines[i] += suffix;
+  }
+  return lines.join('\n');
+}
+async function inspectPage() {
+  requireOk(live || incoming,'Receive this note through Incoming notes, or save it as ' + dest);
+  const source = await readNote(here);
+  requireOk(source && sourcesMatch(source),'The page changed. Reload it before you continue.');
+  if (live) return {state:'Installed',source};
+  const old = await readNote(dest);
+  const done = tagsOf(header(source)[0]).includes(processed);
+  if (old === null) return {state:'Incoming',source,old,op:'install',label:'Install page'};
+  const previous = manifest(old).version;
+  const order = compare(version,previous);
+  const same = canonical(source) === canonical(old);
+  const base = {source,old,previous};
+  if (done) {
+    const idx = await readNote(index);
+    const lineOk = idx && markIndex(idx) === idx;
+    if (lineOk) return {...base,state:'Processed'};
+    return {...base,state:'Index incomplete',op:'install',label:'Repair index',repair:true};
+  }
+  if (same) return {...base,state:'Already installed',op:'install',label:'Mark as processed',same};
+  if (order === 0) return {...base,state:'Version conflict'};
+  if (order < 0) return {...base,state:'Older copy'};
+  return {...base,state:'Update available',op:'update',label:'Update page'};
+}
+async function processPage(p) {
+  const explanation = p.repair ? 'Restore the installation mark on the Incoming notes page.' :
+    p.same ? 'The permanent page already matches this copy. Mark the received copy as processed.' :
+    (p.old ? 'Replace v' + p.previous + ' and its local edits with v' + version + '?' : 'Save a permanent copy in Tools/OMN-Go/add-ons/?') +
+    '\n\nThe received note stays in Incoming notes. This step leaves the custom files unchanged.';
+  const choice = await window.omnDialog({title:p.label,text:explanation,buttons:[
+    {label:p.label,value:'yes',danger:!!p.old && !p.same && !p.repair},{label:'Cancel',value:'no',cancel:true,default:true}]});
+  if (choice.value !== 'yes') return;
+  requireOk(await readNote(here) === p.source,'The incoming note changed. Reload this page.');
+  const idx = await readNote(index);
+  const next = markIndex(idx);
+  requireOk(await readNote(dest) === p.old,'The permanent page changed. Press Check.');
+  if (!p.repair) {
+    if (!p.same) await saveNote(dest,p.old,canonical(p.source,'install'));
+    const verified = await readNote(dest);
+    requireOk(verified && canonical(verified) === canonical(p.source),'The permanent page differs. Press Check.');
+    await saveNote(here,p.source,canonical(p.source,'tag'));
+  }
+  await saveNote(index,idx,next);
+  await check(false);
+  message(p.repair ? 'The index link is correct.' : 'Page installed. Open the installed page to check the resources.');
+}
+let snapshot, busy = false, first = true;
+function badge(where,symbol,cls,text) {
+  const box = get(where);
+  box.textContent = '';
+  box.append(icon(symbol,cls),document.createTextNode(text));
+}
+function report(key,value) {
+  const row = document.createElement('div'), label = document.createElement('b');
+  label.textContent = value;
+  row.append(document.createTextNode(key), label);
+  get('report').append(row);
+}
+function controls(enabled,primary) {
+  for (const b of bar.children) {
+    b.disabled = !enabled.includes(b.dataset.do);
+    b.classList.toggle('oa-main',b.dataset.do === primary && !b.disabled);
+  }
+}
+async function copy(text) {
+  await window.omnGoCopyText(text);
+  window.omnNotice('Copied');
+}
+async function confirmAction(title,text,label,danger=false) {
+  const choice = await window.omnDialog({title,text,buttons:[
+    {label,value:'yes',danger},{label:'Cancel',value:'no',cancel:true,default:true}]});
+  return choice.value === 'yes';
+}
+async function custom(k) {
+  const res = await request('/'+files[k]+'?t='+Date.now());
+  requireOk(res.ok && !/text\/html/i.test(res.headers.get('content-type')||''),'Cannot read '+files[k]);
+  const text = (await res.text()).replace(/\r\n?/g,'\n');
+  requireOk(!/^\s*</.test(text),'Unexpected content in '+files[k]);
+  return text;
+}
+function inspect(r,text) {
+  const {start,end,marker,block} = r;
+  const i=text.indexOf(start), j=text.indexOf(end);
+  const hits=text.split(marker+'-BEGIN').length+text.split(marker+'-END').length-2;
+  const issue = state=>({state,tone:'error'});
+  if (hits>2) return issue('Duplicate markers');
+  if (hits!==text.split(marker+'-').length-1) return issue('Damaged markers');
+  if (hits && (hits!==2 || i<0 || j<=i)) return issue('Damaged markers');
+  const stop = j+end.length;
+  if (i>=0 && (text.slice(text.lastIndexOf('\n',i-1)+1,i).trim() || text.slice(stop).split('\n',1)[0].trim())) return issue('Check marker lines');
+  const outside = i<0 ? text : text.slice(0,i)+text.slice(stop);
+  if (r.kind==='css' ? /\.omn-theme-cycle\s*\{/.test(outside) :
+      /\.action\(\s*['"]theme-cycle['"]\s*,|['"]omn-theme:/.test(outside)) return issue('Unmarked code');
+  if (i>=0 && /[\w-]+-(?:BEGIN|END)\b/.test(text.slice(i+start.length,j))) return issue('Nested markers');
+  if (!block) return i<0 ? {state:'Missing',tone:'muted'} : {state:'Present',tone:'present'};
+  if (i<0) {
+    if (outside.includes(block.slice(start.length,-end.length).trim()) && block.slice(start.length,-end.length).trim()) return issue('Unmarked code');
+    return {state:'Missing',tone:'muted',op:'Add'};
   }
 
-  async function saveCustomCss(content) {
-    const body = new URLSearchParams({ name: CSS_NAME, content: content });
-    const res = await fetch('/api/save', { method: 'POST', body: body });
-    if (!res.ok) throw new Error('the server answered ' + res.status + '. Only the admin can save this file');
+  const actual=text.slice(i,stop);
+  if (actual!==block && !r.same?.(actual,block)) return {state:'Different',tone:'warn',op:'Update',actual,i,stop};
+  if (r.kind==='js' && typeof window.OMN?.action?.('theme-cycle')!=='function') return {state:'Reload to check',tone:'warn',actual,i,stop};
+  return {state:'Installed',tone:'good',actual,i,stop};
+}
+async function cssChange(item,r,remove) {
+  const file=files.css;
+  const before=await custom('css');
+  const info=inspect(r,before);
+  requireOk(info.state===r.info.state && info.actual===r.info.actual && (remove ? info.actual : info.op),'The CSS changed.');
+  const label=remove?'Remove CSS':info.op+' CSS';
+  const after = info.actual ? before.slice(0,info.i)+(remove?'':r.block)+before.slice(info.stop) :
+    before+(before && !before.endsWith('\n')?'\n':'')+r.block+'\n';
+  const text=item.m.name+'\n\n'+(remove?'Remove this marked block from all pages?':info.actual?'Replace this marked block and its local edits?':'Add this marked block to the custom CSS file?')+'\n\n'+r.marker;
+  if (!await confirmAction(label,text,label,!!info.actual)) return;
+  requireOk(await readNote(item.path)===item.text && await custom('css')===before,'The page or CSS changed.');
+  const res=await request('/api/save',{method:'POST',body:new URLSearchParams({name:file,content:after})});
+  requireOk(res.ok && (await res.text()).trim()==='Saved' && await custom('css')===after,'Cannot verify the CSS. Inspect the file in the editor.');
+  const sheet=document.querySelector('link[href*="omn-go-custom.css"]');
+  if (sheet) sheet.href='/'+file+'?t='+Date.now();
+  await check(false);
+  message('CSS saved and verified.');
+}
+// Treat the internal editor as a separate page. Only the editor can save the file.
+async function openJSEditor(marker, before, block) {
+  const name = 'js/omn-go-custom.js';
+  const base = '/' + name + '?edit=true';
+  const url = base + (block ? '&find=' + encodeURIComponent(marker + '-BEGIN') : '');
+  const changed = 'The JavaScript file changed. Check it again before editing.';
+  const invalid = 'Cannot select one complete block. Check the markers in the editor.';
+  const start = block ? before.indexOf(block) : before.length;
+  const end = block ? start + block.length : start;
+  if (block) {
+    requireOk(start >= 0 && start === before.lastIndexOf(block) &&
+      before.split(marker).length === 3 &&
+      !before.slice(before.lastIndexOf('\n',start-1)+1,start).trim() &&
+      !before.slice(end).split('\n',1)[0].trim() &&
+      !/[\w-]+-(?:BEGIN|END)\b/.test(block.slice(block.indexOf('\n')+1,block.lastIndexOf('\n'))),invalid);
+  } else {
+    requireOk(!before.includes(marker),invalid);
   }
-
-  /* reloadCustomCss loads the file again on this page, and waits for it. */
-  function reloadCustomCss() {
-    return new Promise((resolve) => {
-      const link = document.querySelector('link[href*="omn-go-custom.css"]');
-      if (!link) { resolve(false); return; }
-      const done = () => resolve(true);
-      link.addEventListener('load', done, { once: true });
-      link.addEventListener('error', done, { once: true });
-      link.href = CUSTOM_CSS + '?v=' + Date.now();
-      setTimeout(done, 3000);
-    });
+  // An external editor receives a redirect. Do not start it in a hidden frame.
+  const probe = await fetch(base,{method:'HEAD',redirect:'manual',cache:'no-store'});
+  if (probe.type === 'opaqueredirect' || (probe.status >= 300 && probe.status < 400)) {
+    if (await window.omnConfirm('Automatic selection needs the internal editor. Open the external editor for manual editing?', 'Open', 'Cancel')) location.href = base;
+    return;
   }
-
-  async function addCss() {
-    const current = await fetchText(CUSTOM_CSS);
-    const has = BLOCK_RE.test(current);
-    if (!has && current.indexOf(BLOCK_START) >= 0) {
-      say('css/omn-go-custom.css has the begin line of the block, but no end line. Repair the file first.');
-      return;
+  requireOk(probe.ok,'Cannot open the internal editor. Check admin access.');
+  const frame = document.createElement('iframe');
+  frame.title = 'Edit ' + name;
+  frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483646;background:var(--omn-bg);visibility:hidden';
+  const prior = window.omnCloseTopLayer;
+  const previous = document.activeElement;
+  const waiting = document.createElement('div');
+  waiting.className = 'omn-overlay';
+  const box = document.createElement('div');
+  box.className = 'omn-modal';
+  box.textContent = 'Opening the JavaScript editor…';
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.className = 'omn-btn-cancel';
+  cancel.style.marginTop = '1em';
+  cancel.textContent = 'Cancel';
+  box.append(cancel);
+  waiting.append(box);
+  const completed = await new Promise((resolve,reject) => {
+    let editor, observer, closed = false;
+    const timeout = setTimeout(()=>finish(Error('The editor did not finish loading.')),15000);
+    function finish(error) {
+      if (closed) return;
+      closed = true;
+      clearTimeout(timeout);
+      observer?.disconnect();
+      if (window.omnCloseTopLayer === back) window.omnCloseTopLayer = prior;
+      document.removeEventListener('keydown',escape,true);
+      frame.remove();
+      waiting.remove();
+      previous?.focus({preventScroll:true});
+      if (error) reject(error);
+      else resolve(!!editor);
     }
-    const next = has
-      ? current.replace(BLOCK_RE, () => BLOCK)
-      : (current.replace(/\s+$/, '') ? current.replace(/\s+$/, '') + '\n\n' : '') + BLOCK + '\n';
-    if (next === current) {
-      await runChecks();
-      say('The CSS is already in css/omn-go-custom.css.', true);
-      return;
+    function back() {
+      if (!editor) finish();
+      else if (!frame.contentWindow.omnCloseDialog?.()) editor.getElementById('omn-editor-cancel')?.click();
+      return true;
     }
-    await saveCustomCss(next);
-    await runChecks();
-    say(has ? 'This page replaced the CSS in css/omn-go-custom.css.' : 'This page added the CSS to css/omn-go-custom.css.', true);
-  }
-
-  async function removeCss() {
-    const current = await fetchText(CUSTOM_CSS);
-    const m = current.match(BLOCK_RE);
-    if (!m) {
-      say('css/omn-go-custom.css has no CSS of the theme button.', true);
-      return;
-    }
-    if (!window.confirm('Remove the CSS of the theme button from css/omn-go-custom.css? The theme buttons then have no CSS.')) return;
-    /* Only the space around the block changes. The rest of the file stays. */
-    const before = current.slice(0, m.index).replace(/\s+$/, '');
-    const after = current.slice(m.index + m[0].length).replace(/^\s+/, '');
-    const next = before && after ? before + '\n\n' + after : before + after;
-    await saveCustomCss(next ? next.replace(/\s*$/, '\n') : '');
-    await runChecks();
-    say('This page removed the CSS from css/omn-go-custom.css.', true);
-  }
-
-  /* ---- Check ---- */
-  /* probe puts a test button into the page, reads its width, and removes it. */
-  function probe() {
-    const el = document.createElement('button');
-    el.className = 'omn-theme-cycle';
-    el.style.position = 'absolute';
-    el.style.left = '-9999px';
-    root.appendChild(el);
-    const w = getComputedStyle(el).width;
-    el.remove();
-    return w;
-  }
-
-  async function runChecks() {
-    checks = [];
-    const add = (kind, text) => checks.push({ kind: kind, text: text });
-    const current = await fetchText(CUSTOM_CSS);
-    const m = current.match(BLOCK_RE);
-    if (m) {
-      state = m[0] === BLOCK ? 'on' : 'old';
-      add('ok', 'css/omn-go-custom.css has the CSS of the theme button.');
-      if (state === 'on') add('ok', 'The CSS is the same as the CSS of this page.');
-      else add('bad', 'The CSS is different from the CSS of this page. Press Add to replace it.');
-    } else if (current.indexOf(BLOCK_START) >= 0) {
-      state = 'broken';
-      add('bad', 'css/omn-go-custom.css has the begin line of the block, but no end line.');
-    } else {
-      state = 'off';
-      add('info', 'css/omn-go-custom.css has no CSS of the theme button.');
-    }
-    const outside = m ? current.replace(BLOCK_RE, '') : current;
-    if (/\.omn-theme-cycle\b/.test(outside)) {
-      add('info', 'css/omn-go-custom.css has a .omn-theme-cycle rule outside the block. That rule also changes the button.');
-    }
-    await reloadCustomCss();
-    const w = probe();
-    if (w === '44px') add('ok', 'On this page, the theme button has the CSS: a square, 44 by 44 pixels.');
-    else add(state === 'off' ? 'info' : 'bad', 'On this page, the theme button does not have the CSS. Its width is ' + Math.round(parseFloat(w) || 0) + ' pixels.');
-    render();
-  }
-
-  /* ---- View ---- */
-  function stateHtml() {
-    if (state === 'on') return '<div class="thb-state thb-state--on"><i class="material-icons">check_circle</i><span>The CSS is in css/omn-go-custom.css.<small>It is the same as the CSS of this page.</small></span></div>';
-    if (state === 'old') return '<div class="thb-state thb-state--old"><i class="material-icons">error</i><span>The CSS is in css/omn-go-custom.css, but it is different.<small>Press Add to replace it.</small></span></div>';
-    if (state === 'broken') return '<div class="thb-state thb-state--broken"><i class="material-icons">error</i><span>The CSS block in css/omn-go-custom.css has no end line.<small>Repair the block in the file, or delete the block.</small></span></div>';
-    if (state === 'off') return '<div class="thb-state thb-state--off"><i class="material-icons">radio_button_unchecked</i><span>The CSS is not in css/omn-go-custom.css.<small>Press Add to put the CSS into the file.</small></span></div>';
-    return '';
-  }
-
-  function checksHtml(list) {
-    list = list || checks;
-    if (!list.length) return '';
-    const icon = { ok: 'check', bad: 'close', info: 'remove' };
-    return '<ul class="thb-checks">' + list.map((c) =>
-      '<li class="thb-' + c.kind + '"><i class="material-icons">' + icon[c.kind] + '</i><span>' + esc(c.text) + '</span></li>').join('') + '</ul>';
-  }
-
-  function render() {
-    root.innerHTML =
-      stateHtml() +
-      checksHtml() +
-      '<div class="thb-bar">' +
-      '<button type="button" class="thb-primary" data-act="add" title="Add the CSS to omn-go-custom.css"' + (state === 'on' || state === 'broken' ? ' disabled' : '') + '><i class="material-icons">save</i>Add</button>' +
-      '<button type="button" data-act="check" title="Check the CSS"><i class="material-icons">fact_check</i>Check</button>' +
-      '<button type="button" class="thb-danger" data-act="remove" title="Remove the CSS from omn-go-custom.css"' + (state === 'on' || state === 'old' ? '' : ' disabled') + '><i class="material-icons">delete</i>Remove</button>' +
-      '</div>' +
-      '<textarea id="thbText" class="thb-text" readonly wrap="off" spellcheck="false">' + esc(BLOCK) + '</textarea' + '>' +
-      '<div class="thb-bar"><button type="button" data-act="copy" title="Copy the CSS text"><i class="material-icons">content_copy</i>Copy</button>' +
-      '<span class="thb-meta">' + BLOCK.split('\n').length + ' lines.</span></div>' +
-      '<p class="thb-meta">File: <a href="/css/omn-go-custom.css?edit=true">omn-go-custom.css</a></p>';
-  }
-
-  root.addEventListener('click', async (e) => {
-    const btn = e.target.closest('[data-act]');
-    if (!btn) return;
-    const act = btn.dataset.act;
-    say('');
-    try {
-      if (act === 'add') {
-        await addCss();
-      } else if (act === 'check') {
-        await runChecks();
-        say('The check is complete.', true);
-      } else if (act === 'remove') {
-        await removeCss();
-      } else if (act === 'copy') {
-        const ok = await copyText(BLOCK);
-        say(ok ? 'The CSS text is in the clipboard.' : 'This page cannot copy the text. Select the text and copy it.', ok);
+    function escape(e) {
+      if (e.key === 'Escape' && !e.defaultPrevented) {
+        e.preventDefault();
+        e.stopPropagation();
+        back();
       }
-    } catch (err) {
-      say('An error occurred: ' + err.message + '.');
-      console.error(err);
     }
-  });
-
-  /* ---- The JS in js/omn-go-custom.js ---- */
-  /* This page reads the file and compares the marked block with the code
-     block of step 2. This page does not write the file. */
-  const CUSTOM_JS = '/js/omn-go-custom.js';
-  const JS_START = '/* ====THEME-CYCLE-JS-BEGIN==== */';
-  const JS_END = '/* ====THEME-CYCLE-JS-END==== */';
-  const JS_RE = /\/\* ====THEME-CYCLE-JS-BEGIN==== \*\/[\s\S]*?\/\* ====THEME-CYCLE-JS-END==== \*\//;
-  const jsRoot = document.getElementById('thbJsRoot');
-  const jsCode = document.querySelector('.thb-code[data-thb-edit] pre code') || document.querySelector('.thb-code[data-thb-edit] pre');
-  /* norm removes the spaces at the end of each line, and the empty lines at
-     the end. An editor can add or remove these spaces. */
-  const norm = (t) => t.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').replace(/\s+$/, '');
-  const pageJs = () => norm(jsCode ? jsCode.textContent : '');
-  const count = (text, part) => text.split(part).length - 1;
-  let jsState = null;   // 'on', 'old', 'off', 'broken', 'twice' or null
-
-  async function runJsChecks() {
-    const list = [];
-    const add = (kind, text) => list.push({ kind: kind, text: text });
-    const current = await fetchText(CUSTOM_JS);
-    const begins = count(current, JS_START);
-    const ends = count(current, JS_END);
-    const m = current.match(JS_RE);
-    if (begins > 1 || ends > 1) {
-      jsState = 'twice';
-      add('bad', 'js/omn-go-custom.js has ' + Math.max(begins, ends) + ' JS blocks of the theme button. Delete the extra blocks.');
-    } else if (m) {
-      jsState = norm(m[0]) === pageJs() ? 'on' : 'old';
-      add('ok', 'js/omn-go-custom.js has the JS of the theme button.');
-      if (jsState === 'on') add('ok', 'The JS is the same as the JS of this page.');
-      else add('bad', 'The JS is different from the JS of this page. Delete the old block. Then paste the JS of this page.');
-    } else if (begins || ends) {
-      jsState = 'broken';
-      add('bad', 'js/omn-go-custom.js has ' + (begins ? 'the begin line' : 'the end line') + ' of the JS block, but not ' + (begins ? 'the end line.' : 'the begin line.'));
-    } else {
-      jsState = 'off';
-      add('info', 'js/omn-go-custom.js has no JS of the theme button.');
-      if (current.indexOf('theme-cycle') >= 0) {
-        add('info', 'js/omn-go-custom.js has theme-cycle code without the begin line and the end line. Replace that code with the JS of this page.');
-      }
+    cancel.onclick = ()=>finish();
+    document.addEventListener('keydown',escape,true);
+    window.omnCloseTopLayer = back;
+    function select(doc,ta,dot) {
+      if (closed || editor || dot.classList.contains('omn-loading')) return;
+      try {
+        observer.disconnect();
+        requireOk(dot.classList.contains('omn-clean') && !doc.getElementById('omn-editor-save').disabled,'The editor could not read the file.');
+        requireOk(ta.value === before,changed);
+        // Keep the frame hidden until the editor has the exact range.
+        if (block) {
+          ta.setSelectionRange(start,start);
+          const toggle = doc.getElementById('omn-tool-selection');
+          const marked = doc.querySelector('#omn-selection [title="Select the marked block"]');
+          if (toggle && marked) {
+            toggle.click();
+            requireOk(!marked.disabled,invalid);
+            marked.click();
+            requireOk(ta.value.slice(ta.selectionStart,ta.selectionEnd).trim()===block,invalid);
+          }
+        }
+        ta.setSelectionRange(start,end,'backward');
+        requireOk(ta.selectionStart===start && ta.selectionEnd===end && ta.value===before,invalid);
+        const colors = getComputedStyle(document.documentElement);
+        for (let i=0;i<colors.length;i++) {
+          const key = colors[i];
+          if (key.startsWith('--omn-')) doc.documentElement.style.setProperty(key,colors.getPropertyValue(key));
+        }
+        frame.style.visibility = 'visible';
+        waiting.remove();
+        frame.contentWindow.focus();
+        ta.focus();
+        ta.setSelectionRange(start,end,'backward');
+        // A temporary mirror measures wrapped lines above the selection.
+        if (block) {
+          const mirror = doc.createElement('div');
+          const style = frame.contentWindow.getComputedStyle(ta);
+          for (const key of ['font','whiteSpace','overflowWrap','wordBreak','tabSize','lineHeight','padding','letterSpacing']) mirror.style[key] = style[key];
+          Object.assign(mirror.style,{position:'fixed',visibility:'hidden',boxSizing:'border-box',width:ta.clientWidth+'px',height:'auto'});
+          mirror.textContent = before.slice(0,start);
+          const mark = doc.createElement('span');
+          mark.textContent = 'x';
+          mirror.append(mark);
+          doc.body.append(mirror);
+          ta.scrollTop = Math.max(0,mark.offsetTop - 2*parseFloat(style.lineHeight));
+          mirror.remove();
+        } else ta.scrollTop = ta.scrollHeight;
+        ta.scrollLeft = 0;
+        editor = doc;
+        clearTimeout(timeout);
+        doc.addEventListener('keydown',escape);
+      } catch (e) { finish(e); }
     }
-    const works = !!(window.OMN && OMN.action && typeof OMN.action('theme-cycle') === 'function');
-    if (works) add('ok', 'The JS works on this page. It registered the action theme-cycle.');
-    else if (jsState === 'off') add('info', 'On this page, no script registered the action theme-cycle.');
-    else add('bad', 'On this page, no script registered the action theme-cycle. After you save the file, open this page again. If the problem stays, look in the JS console.');
-    renderJs(list);
+    frame.onload = () => {
+      if (closed) return;
+      try {
+        const doc = frame.contentDocument;
+        requireOk(doc,'Cannot access the internal editor.');
+        if (editor) {
+          finish();
+          return;
+        }
+        if (doc.URL === 'about:blank') return;
+        const ta = doc.getElementById('omn-editor-text'), dot = doc.getElementById('omn-editor-dot');
+        requireOk(frame.contentWindow.OMN_EDIT_NAME===name && ta && dot && doc.getElementById('omn-editor-cancel'),'The internal editor is unavailable.');
+        observer = new MutationObserver(()=>select(doc,ta,dot));
+        observer.observe(dot,{attributes:true,attributeFilter:['class']});
+        select(doc,ta,dot);
+      } catch (e) { finish(e); }
+    };
+    frame.src = url;
+    document.body.append(waiting,frame);
+    cancel.focus();
+  });
+  if (completed) {
+    const res = await request('/'+name+'?t='+Date.now());
+    requireOk(res.ok && !/text\/html/i.test(res.headers.get('content-type')||''),'Cannot verify the JavaScript file. Reload the page.');
+    if ((await res.text()).replace(/\r\n?/g,'\n')!==before) location.reload();
   }
-
-  function jsStateHtml() {
-    if (jsState === 'on') return '<div class="thb-state thb-state--on"><i class="material-icons">check_circle</i><span>The JS is in js/omn-go-custom.js.<small>It is the same as the JS of this page.</small></span></div>';
-    if (jsState === 'old') return '<div class="thb-state thb-state--old"><i class="material-icons">error</i><span>The JS is in js/omn-go-custom.js, but it is different.<small>Delete the old block. Then paste the JS of this page.</small></span></div>';
-    if (jsState === 'twice') return '<div class="thb-state thb-state--twice"><i class="material-icons">error</i><span>The JS is in js/omn-go-custom.js more than one time.<small>Delete the extra blocks.</small></span></div>';
-    if (jsState === 'broken') return '<div class="thb-state thb-state--broken"><i class="material-icons">error</i><span>The JS block in js/omn-go-custom.js is not complete.<small>Repair the block in the file, or delete the block.</small></span></div>';
-    if (jsState === 'off') return '<div class="thb-state thb-state--off"><i class="material-icons">radio_button_unchecked</i><span>The JS is not in js/omn-go-custom.js.<small>Copy the JS below and paste it at the end of the file.</small></span></div>';
-    return '';
-  }
-
-  function renderJs(list) {
-    jsRoot.innerHTML =
-      jsStateHtml() +
-      checksHtml(list) +
-      '<div class="thb-bar">' +
-      '<button type="button" data-act="check" title="Check the JS"><i class="material-icons">fact_check</i>Check</button>' +
-      '<a href="/js/omn-go-custom.js?edit=true" title="Open js/omn-go-custom.js in the editor"><i class="material-icons">edit</i>Edit the file</a>' +
-      '</div>';
-  }
-
-  jsRoot.addEventListener('click', async (e) => {
-    const btn = e.target.closest('[data-act]');
-    if (!btn) return;
-    say('', true, 'thbJsStatus');
-    try {
-      await runJsChecks();
-      say('The check is complete.', true, 'thbJsStatus');
-    } catch (err) {
-      say('An error occurred: ' + err.message + '.', false, 'thbJsStatus');
-      console.error(err);
+}
+async function jsSteps(r,remove,source) {
+  const title=remove?'Remove JavaScript':r.info.actual?'Update JavaScript':'Install JavaScript';
+  const text=remove?'This affects each note that uses the add-on. Press Edit JS. Check the selected block, then delete it.' :
+    'Press Copy JS, then Edit JS. '+(r.info.actual?'Check the selected block before you paste over it.':'Paste at the end of the file. The editor puts the cursor there.');
+  const payload=!r.info.actual && source && !source.endsWith('\n') ? '\n'+r.block : r.block;
+  let copied=false;
+  for (;;) {
+    const buttons=[{label:'Edit JS',value:'edit'},{label:'Close',cancel:true,value:'close'}];
+    if (!remove) buttons.unshift({label:'Copy JS',value:'copy'});
+    const answer=await window.omnDialog({title,text:(copied?'Copied.\n\n':'')+text+'\n\n'+r.marker+'\n\nPress Save to return.',buttons});
+    if (answer.value==='copy') {
+      await window.omnGoCopyText(payload);
+      copied=true;
+      continue;
     }
-  });
-
-  runJsChecks().catch((err) => {
-    jsRoot.innerHTML = '<p class="thb-bad">This page cannot read js/omn-go-custom.js: ' + esc(err.message) + '.</p>';
-    console.error(err);
-  });
-
-  runChecks().catch((err) => {
-    root.innerHTML = '<p class="thb-bad">This page cannot read css/omn-go-custom.css: ' + esc(err.message) + '. Copy the CSS text below and add it to the file yourself.</p>' +
-      '<textarea class="thb-text" readonly wrap="off" spellcheck="false">' + esc(BLOCK) + '</textarea' + '>';
-    console.error(err);
-  });
-}</script>
+    if (answer.value==='edit') await openJSEditor(r.marker,source,r.info.actual);
+    return;
+  }
+}
+function showMode() {
+  const mode=document.documentElement.dataset.theme || 'auto';
+  get('mode').textContent=mode[0].toUpperCase()+mode.slice(1);
+}
+new MutationObserver(showMode).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+showMode();
+let previousCSS;
+async function check(expand) {
+  snapshot=null;
+  controls([],null);
+  message('');
+  get('report').replaceChildren();
+  get('next').textContent='';
+  get('diff').hidden=true;
+  action('compare').hidden=true;
+  action('reload').hidden=true;
+  const page=await inspectPage();
+  const ok=live || page.state==='Processed';
+  badge('page',ok?'check_circle':page.op?'download':'warning',ok?'oa-good':'oa-attention','Page');
+  report('Page',page.state);
+  openLink.hidden=!page.old;
+  const enabled=['check'];
+  if (page.op) enabled.push(page.op);
+  if (live) enabled.push('share');
+  const list=[], diffs=[];
+  for (const [kind,v] of Object.entries(spec.resources)) {
+    const marker=markerFor(kind);
+    const r={kind,marker,start:'/* ===='+marker+'-BEGIN==== */',end:'/* ===='+marker+'-END==== */'};
+    list.push(r);
+    const key=kind.toUpperCase();
+    const text=await custom(kind);
+    r.block=sourceOf(kind);
+    const info=r.info=inspect(r,text);
+    if (r.empty && info.tone!=='error') {
+      delete info.op;
+      info.state='Select at least one group';
+      info.tone='warn';
+    }
+    const installed=info.state==='Installed';
+    const missing=info.state==='Missing';
+    badge(kind,installed?'check_circle':missing?'radio_button_unchecked':info.op?'update':'warning',
+      installed?'oa-good':missing?'oa-none':info.op?'oa-attention':'oa-alert',key);
+    report(key,info.state);
+    get('edit-'+kind).hidden=!live;
+    get('copy-'+kind).disabled=!!r.empty;
+    if (info.op==='Update') diffs.push('Current '+key+'\n'+info.actual+'\n\nPage '+key+'\n'+r.block);
+    if (info.state==='Reload to check') action('reload').hidden=false;
+    if (live && info.op) enabled.push(missing?'install':'update');
+    if (live && info.actual) enabled.push('remove');
+  }
+  snapshot={page,list};
+  const ready=list.every(r=>r.info.state==='Installed');
+  const attention=list.some(r=>r.info.tone==='error'||r.info.tone==='warn');
+  const primary=enabled.includes('update')?'update':enabled.includes('install')?'install':'';
+  controls(enabled,primary);
+  get('diff').textContent=diffs.join('\n\n');
+  action('compare').hidden=!diffs.length;
+  action('compare').textContent='Show differences';
+  get('next').textContent=!live ? (page.op ? page.label+' to continue.' : page.old?'Open the installed page to manage its resources.':'Check the destination.') :
+    ready?'The installed blocks match this page.':
+    list.some(r=>r.info.tone==='error')?'Check the file in the editor. Resolve any code or marker conflicts first.':
+    !action('reload').hidden?'Reload this page to load the saved script.':
+    list.some(r=>r.empty)?'Select one or both options. Use Remove to delete the adapter.':
+    diffs.length?'Review the differences before you replace local changes.':
+    'Press Install to add the missing resources.';
+  if (first || expand || attention || !ready) get('status').open=expand || attention || !ready || !ok;
+  get('test').open=ready;
+  get('usage').open=ready;
+  get('test').querySelectorAll('button').forEach(b=>b.disabled=!ready);
+  first=false;
+  get('test').dispatchEvent(new Event('checked'));
+}
+async function run(op) {
+  if (op==='start-check'||op==='check'||op==='settings') return check(op==='check');
+  if (op==='reload') return location.reload();
+  if (op==='compare') {
+    get('diff').hidden=!get('diff').hidden;
+    action('compare').textContent=get('diff').hidden?'Show differences':'Hide differences';
+    return;
+  }
+  if (op.startsWith('example')) return copy(get(op).textContent);
+  requireOk(snapshot,'Press Check and try again.');
+  const {page,list}=snapshot;
+  if (op.startsWith('copy-')) return copy(list.find(r=>r.kind===op.slice(5)).block);
+  if (!live) {
+    requireOk(page.op===op,'Open the installed page.');
+    return processPage(page);
+  }
+  requireOk(await readNote(here)===page.source,'The page changed. Reload this page.');
+  if (op==='share') return window.omnGoSendNote(dest);
+  const remove=op==='remove';
+  const choices=list.filter(r=>remove?r.info.actual:op==='install'?r.info.op==='Add':op==='update'?r.info.op==='Update':op==='edit' && r.kind==='js');
+  requireOk(choices.length,'Press Check and try again.');
+  let r=choices[0];
+  if (choices.length>1) {
+    const label=op==='install'?'Install':remove?'Remove':'Update';
+    const buttons=choices.map(r=>({label:label+' '+r.kind.toUpperCase(),value:r.kind}));
+    buttons.push({label:'Cancel',value:'cancel',cancel:true,default:true});
+    const answer=await window.omnDialog({title:label+' resources',text:'Choose one file. Repeat for the other file.',buttons});
+    r=choices.find(t=>t.kind===answer.value);
+    if (!r) return;
+  }
+  if (r.kind==='css') return cssChange({m:spec,path:here,text:page.source},r,remove);
+  const source=await custom('js');
+  const now=inspect(r,source);
+  requireOk(now.state===r.info.state && now.actual===r.info.actual,'The JavaScript changed. Press Check.');
+  if (op==='edit') return openJSEditor(r.marker,source,now.actual);
+  return jsSteps(r,remove,source);
+}
+async function dispatch(op) {
+  if (busy) return;
+  busy=true;
+  bar.setAttribute('aria-busy','true');
+  const settings=get('settings');
+  if (settings) settings.disabled=true;
+  try {
+    await run(op);
+  } catch (e) {
+    if (!snapshot) {
+      controls(['check'],'check');
+      badge('page','error','oa-alert','Check failed');
+      get('status').open=true;
+    }
+    if (op==='install'||op==='update'||op==='remove') {
+      try { await check(true); } catch (_) { controls(['check'],'check'); }
+    }
+    message(e.message || String(e));
+    get('message').scrollIntoView({block:'nearest'});
+  } finally {
+    busy=false;
+    if (settings) settings.disabled=false;
+    bar.removeAttribute('aria-busy');
+  }
+}
+root.addEventListener('click',e=>{
+  if (live && e.target.closest('#oa-edit-js') && snapshot?.list.some(r=>r.kind==='js' && (r.info.actual||r.info.op))) {
+    e.preventDefault();
+    e.stopPropagation();
+    dispatch('edit');
+    return;
+  }
+  const b=e.target.closest('button[data-do]');
+  if (b && !b.disabled) dispatch(b.dataset.do);
+});
+get('settings')?.addEventListener('change',()=>dispatch('settings'));
+window.addEventListener('pageshow',e=>{ if (e.persisted) dispatch('check'); });
+dispatch('start-check');
+</script>

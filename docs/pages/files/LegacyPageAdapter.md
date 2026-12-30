@@ -1,104 +1,399 @@
-Title: Adapter for old pages
-Date: 2026-11-06 20:30:00
-Category: Notes
-Tags: CSS, Theme, OMN-Go user
+Title: Legacy page adapter
+Category: Tools
+Tags: OMN-Addon, CSS, Theme
+FileName: Tools/OMN-Go/add-ons/LegacyPageAdapter
 
 <!--- DESCRIPTION:
-v26.11.10
-OMN-Go 26.11.7 gives each color token, class and id of the application the prefix "omn-". A page made before this version can use an old name, for example var(--bg) or the class bg-yellow. OMN-Go 26.11.10 also renames the panel classes, for example omn-config-panel to omn-card. This page makes an adapter for these old names. It puts the adapter into css/omn-go-custom.css, checks it, and removes it.
+v26.12.2
+Restore colors and styles in older notes. Select the old CSS names that your notes use.
 --->
 
-<details class="pa-about">
-<summary><i class="material-icons">info</i> How this page works <span class="pa-version" title="Page version">v26.11.10</span></summary>
-
-OMN-Go 26.11.7 gives each color token, class and id of the application the prefix `omn-`. For example, `--bg` is now `--omn-bg`, and the class `bg-yellow` is now `omn-bg-yellow`. A page made before this version can use an old name. Then that page loses some of its colors and styles.
-
-The adapter is one marked block in `css/omn-go-custom.css`. Each page loads this file last. The adapter has these parts:
-
-- **Tokens.** For each token, the adapter sets the old name to the new token, for example `--bg: var(--omn-bg)`. The old name follows the theme and the color scheme.
-- **Classes for notes.** The adapter copies the OMN-Go rules of the classes that a note can use, with the old names:
-    - `hidden`, `title-arrow` and `tagmarkselected`
-    - the table of contents: `id="TOC"`, `TOCEntry` and `TOCLevel1` to `TOCLevel6`
-    - the color marks: `bg-yellow`, `bg-aqua`, `fg-red` and `fg-green`
-    - the panel classes: `config-panel` and the other `config-` classes
-- **Panel classes of OMN-Go 26.11.7 to 26.11.9.** OMN-Go 26.11.10 renames `omn-config-panel` to `omn-card`, and `omn-config-title`, `omn-config-field`, `omn-config-hint`, `omn-config-link-row` and `omn-config-link-btn` to `omn-card-` names. The adapter also copies the rules for these names. The rules of `omn-config-label`, `omn-config-input`, `omn-config-checkbox-row`, `omn-config-save-row` and `omn-config-save-btn` are now in `omn-go-config.css`, which loads only on the Config page. The adapter copies these rules too, so they work on each page.
-
-The page makes the adapter from `css/OMN-Go/omn-go-core.css` and `css/OMN-Go/omn-go-config.css` of the installed version. After an update of OMN-Go, check the adapter. If the check finds a difference, put the adapter into the file again.
-
-The adapter cannot change a script or an id. These old names need an edit in the page:
-
-- `#preview` is now `#omn-preview`.
-- `#content` is now `#omn-content`.
-- `#status` is now `#omn-page-footer`.
-- `document.getElementById('quickPanel')` is now `document.getElementById('omn-quick-panel')`.
-- `classList.remove('hidden')` on an OMN-Go element is now `classList.remove('omn-hidden')`.
-
-When no page uses the old names, remove the adapter. Only the admin can write `css/omn-go-custom.css`. On another device, copy the adapter text and add it to the file yourself.
-
-**Button icons**
-
-- <i class="material-icons">build</i> Make the adapter
-- <i class="material-icons">save</i> Put the adapter into omn-go-custom.css
-- <i class="material-icons">fact_check</i> Check the adapter
-- <i class="material-icons">delete</i> Remove the adapter from omn-go-custom.css
-- <i class="material-icons">content_copy</i> Copy the adapter text
-
-</details>
+<!-- OMN-ADDON
+{
+  "format": 2,
+  "id": "legacy-adapter",
+  "name": "Legacy page adapter",
+  "version": "26.12.2",
+  "filename": "LegacyPageAdapter",
+  "description": "Restore colors and styles in older notes. Select the old CSS names that your notes use.",
+  "resources": {
+    "css": {
+      "generated": true
+    }
+  },
+  "dependencies": []
+}
+-->
 
 <style>
-.pa-about { margin:0 0 1rem; padding:.6rem .8rem; border:1px solid var(--omn-border); border-radius:8px; background:var(--omn-bg-surface); }
-.pa-about summary { cursor:pointer; font-weight:600; display:flex; align-items:center; gap:.4rem; }
-.pa-version { margin-left:auto; font-weight:400; font-size:.8rem; color:var(--omn-text-faint); }
-.pa-root { display:flex; flex-direction:column; gap:.8rem; }
-.pa-state { padding:.7rem .9rem; border:1px solid var(--omn-border-card); border-radius:8px; background:var(--omn-bg-surface); display:flex; align-items:center; gap:.6rem; }
-.pa-state .material-icons { font-size:1.6rem; }
-.pa-state--on .material-icons { color:var(--omn-success); }
-.pa-state--old .material-icons { color:var(--omn-danger); }
-.pa-state--off .material-icons { color:var(--omn-text-faint); }
-.pa-state small { display:block; color:var(--omn-text-muted); }
-.pa-parts { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; }
-.pa-parts label { display:flex; align-items:center; gap:.4rem; cursor:pointer; }
-.pa-bar { display:flex; flex-wrap:wrap; gap:.5rem; }
-.pa-root button { display:inline-flex; align-items:center; gap:.35rem; min-height:2.5rem; padding:0 .9rem; border:1px solid var(--omn-border); border-radius:6px; background:var(--omn-bg-surface); color:var(--omn-text); font:inherit; cursor:pointer; }
-.pa-root button:hover { background:var(--omn-bg-hover); }
-.pa-root button.pa-primary { background:var(--omn-accent); border-color:var(--omn-accent); color:var(--omn-on-accent); }
-.pa-root button.pa-primary:hover { background:var(--omn-accent-hover); }
-.pa-root button.pa-danger { color:var(--omn-danger); }
-.pa-root button:disabled { opacity:.5; cursor:default; }
-.pa-text { width:100%; box-sizing:border-box; min-height:12rem; padding:.5rem; border:1px solid var(--omn-border); border-radius:6px; background:var(--omn-bg-inset); color:var(--omn-text); font:12px/1.4 ui-monospace, Menlo, Consolas, monospace; white-space:pre; overflow-x:auto; }
-.pa-meta { font-size:.85rem; color:var(--omn-text-muted); }
-.pa-checks { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.3rem; }
-.pa-checks li { display:flex; gap:.4rem; align-items:flex-start; }
-.pa-checks li span { color:var(--omn-text); }
-.pa-checks .material-icons { font-size:1.15rem; }
-.pa-ok { color:var(--omn-success); }
-.pa-bad { color:var(--omn-danger); }
-.pa-info { color:var(--omn-text-faint); }
-.pa-status { min-height:1.4em; font-size:.9rem; }
-.pa-status--ok { color:var(--omn-success); }
-.pa-status--err { color:var(--omn-danger); }
-@media (max-width: 640px) {
-  .pa-root button { flex:1 1 auto; justify-content:center; }
-}
+#oa {margin:0 auto;max-width:42em;padding:0 4px;line-height:1.45;overflow-wrap:anywhere;color:var(--omn-text)}
+#oa [hidden]{display:none!important}
+#oa .oa-bar,#oa .oa-state,#oa .oa-state span,#oa .oa-actions,#oa .oa-action,#oa .oa-example {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#oa .oa-bar,#oa .oa-state {justify-content:center}
+#oa .oa-bar button {display:grid;place-items:center;min-height:42px;width:clamp(39px,14vw,51px);border:1px solid var(--omn-border-strong);color:var(--omn-text-strong);background:var(--omn-bg-surface);border-radius:5px;padding:0}
+#oa .oa-bar button.oa-main {background:var(--omn-accent);color:var(--omn-on-accent);border-color:var(--omn-accent)}
+#oa .oa-bar button[data-do=remove]:enabled {color:var(--omn-danger)}
+#oa button:disabled {opacity:.34;cursor:default}
+#oa button:enabled,#oa summary {cursor:pointer}
+#oa button:enabled:hover {background:var(--omn-bg-hover);color:var(--omn-text-strong)}
+#oa :focus-visible {outline:2px solid var(--omn-accent);outline-offset:2px}
+#oa .oa-state {gap:12px;padding:11px 0;font-size:.875em;border-bottom:1px solid var(--omn-border)}
+#oa .oa-state span {gap:4px}
+#oa .oa-state i,#oa .oa-action i {font-size:19px}
+#oa .oa-good {color:var(--omn-success)}
+#oa .oa-attention {color:var(--omn-accent)}
+#oa .oa-none {color:var(--omn-text-faint)}
+#oa .oa-alert {color:var(--omn-danger)}
+#oa .oa-desc {margin:13px 0}
+#oa details {border-top:1px solid var(--omn-border-soft)}
+#oa summary {font-weight:bold;color:var(--omn-text-heading);padding:10px 0;list-style:none}
+#oa summary::-webkit-details-marker {display:none}
+#oa summary::before {font:20px/1 'Material Icons';content:"chevron_right";vertical-align:middle;margin-right:6px;color:var(--omn-text-muted)}
+#oa details[open] summary::before {content:"expand_more"}
+#oa .oa-label,#oa .oa-report,#oa .oa-info {font-size:.9em;margin:0 0 10px}
+#oa .oa-label {color:var(--omn-text-muted)}
+#oa .oa-report div {display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+#oa .oa-report b {text-align:right}
+#oa .oa-action {display:inline-flex;font:inherit;font-size:.92em;font-weight:bold;border:0;border-radius:4px;text-decoration:none;background:transparent;color:var(--omn-accent);padding:8px 3px;box-shadow:none}
+#oa .oa-actions {margin:0 0 8px;gap:4px 14px}
+#oa pre,#oa .oa-example,#oa pre code {font-family:var(--omn-code-font,monospace);font-size:var(--omn-code-size,.875rem);line-height:1.4;background:var(--omn-code-bg);color:var(--omn-code-text);white-space:pre-wrap;overflow-wrap:anywhere}
+#oa pre,#oa .oa-example,#oa input[type=text] {width:100%;margin:0 0 10px;padding:11px;border:0;box-sizing:border-box;border-radius:4px}
+#oa pre code,#oa .oa-example code {padding:0;background:transparent;color:inherit;font:inherit}
+#oa .oa-example {display:block;text-align:left}
+#oa input[type=text] {background:var(--omn-bg-surface);border:1px solid var(--omn-border-strong);font:inherit;color:var(--omn-text);caret-color:var(--omn-accent)}
+#oa input[type=text]::placeholder {color:var(--omn-text-muted);opacity:1}
+#oa .oa-msg:not(:empty) {padding:5px 8px;margin:6px 0 10px;border-left:3px solid var(--omn-accent);background:var(--omn-bg-inset)}
+#oa ol {padding-left:1.5em;margin-top:0}
+#oa li {margin-bottom:5px}
+#oa fieldset {border:1px solid var(--omn-border);margin:8px 0;padding:6px 12px}
+#oa fieldset label {display:block;padding:7px 0}
+#oa fieldset input {accent-color:var(--omn-accent);margin-right:8px}
 </style>
 
-<div id="paRoot" class="pa-root">Loading…</div>
-<div id="paStatus" class="pa-status"></div>
+<div id="oa">
+<div class="oa-bar" role="group" aria-label="Add-on actions"></div>
+<div class="oa-state"><b>v26.12.2</b><span id="oa-page">Checking…</span><span id="oa-css"></span></div>
+<div id="oa-message" role="status" class="oa-msg"></div>
+<a id="oa-installed" class="oa-action" hidden>Open installed page</a>
+<div class="oa-desc">Restore colors and styles in older notes. Select the old CSS names that your notes use.</div>
+<fieldset id="oa-settings"><legend>CSS groups</legend>
+<label><input type="checkbox" id="oa-tokens" checked>Variables</label>
+<label><input type="checkbox" id="oa-classes" checked>Classes</label>
+</fieldset>
+<details id="oa-status"><summary>Status details</summary>
+<div class="oa-report" id="oa-report"></div>
+<div class="oa-info" id="oa-next"></div>
+<div class="oa-actions">
+<button type="button" class="oa-action" data-do="compare" hidden>Show differences</button>
+<button type="button" class="oa-action" data-do="reload" hidden>Reload page</button>
+</div>
+<pre id="oa-diff" hidden></pre>
+</details>
+<details id="oa-test"><summary>Test</summary>
+<div class="oa-info" id="oa-probe" role="status"></div>
+<div class="oa-row"><span class="bg-yellow">Old class</span><span class="omn-bg-yellow">Current class</span></div>
+<div class="oa-label">With the class rules active, both samples have the same background.</div>
+</details>
+<details id="oa-usage"><summary>Usage</summary>
+<div class="oa-info">Select Variables for notes that use names such as <code>var(--bg)</code>. Select Classes for color marks, the table of contents and configuration panels, including the panel names from OMN-Go 26.11.7 to 26.11.9.</div>
+<div class="oa-info">After an OMN-Go update, press Check. The adapter compares the selected rules with the current core and configuration stylesheets. Review differences before you press Update.</div>
+<div class="oa-info">The adapter supplies CSS only. In older scripts, change IDs such as <code>preview</code>, <code>content</code>, <code>status</code> and <code>quickPanel</code> to <code>omn-preview</code>, <code>omn-content</code>, <code>omn-page-footer</code> and <code>omn-quick-panel</code>. Use <code>omn-hidden</code> for OMN-Go elements.</div>
+</details>
+<details><summary>Installation instructions</summary>
+<ol>
+<li>Open the received page in Incoming notes. Press Install to save a permanent copy.</li>
+<li>Open the installed page. Select the groups you need. Press Install and confirm the CSS change.</li>
+<li>Press Check and try the test.</li>
+</ol>
+<div class="oa-info">Review any differences before you press Update. Remove deletes the adapter block. This affects all pages that use it.</div>
+</details>
+<details id="oa-source-css"><summary>Generated CSS source</summary>
+<div class="oa-actions"><button type="button" id="oa-copy-css" class="oa-action" data-do="copy-css"><i class="material-icons" aria-hidden="true">content_copy</i>Copy CSS</button><a class="oa-action" id="oa-edit-css" href="/css/omn-go-custom.css?edit=true" hidden>Edit CSS</a></div>
+<pre><code class="nohighlight" id="oa-generated"></code></pre>
+</details>
+<details><summary>Changelog</summary>
+<div class="oa-info"><b>26.12.2</b> · Format 2 derives the block names from the add-on ID and resource type.</div>
+<div class="oa-info"><b>26.12.1</b> · This page now works as an OMN-Go add-on. The generated CSS uses standard add-on markers.</div>
+</details>
+<details><summary>About</summary>
+<div class="oa-info">Legacy page adapter · legacy-adapter · Format 2</div>
+<div class="oa-info">Tools/OMN-Go/add-ons/LegacyPageAdapter.md<br>CSS · css/omn-go-custom.css</div>
+<div class="oa-info">The five buttons, from left to right, are Install, Check, Update, Remove and Share. Share sends the permanent page.</div>
+</details>
+</div>
 
-<script type="module">{
-  'use strict';
-  const CORE_CSS = '/css/OMN-Go/omn-go-core.css';
-  const CUSTOM_CSS = '/css/omn-go-custom.css';
-  const BLOCK_START = '/* ====OMN-GO-ADAPTER-BEGIN==== */';
-  const BLOCK_END = '/* ====OMN-GO-ADAPTER-END==== */';
-  const BLOCK_RE = /\/\* ====OMN-GO-ADAPTER-BEGIN==== \*\/[\s\S]*?\/\* ====OMN-GO-ADAPTER-END==== \*\//;
-  const CONFIG_CSS = '/css/OMN-Go/omn-go-config.css';
-  /* The classes and the ids that a note can use, in two sets of old names:
-     the names before OMN-Go 26.11.7, then the names of OMN-Go 26.11.7 to
-     26.11.9. Each entry is the old name, then the names of that class in the
-     installed version. The adapter copies the rules of the new names with the
-     old name. A name that is the same in the two columns gets a copy of its
-     rule. Thus a rule of omn-go-config.css also works on a note page. */
+<script type="module">
+const root = document.getElementById('oa');
+const get = id => root.querySelector('#oa-' + id);
+const action = id => root.querySelector('[data-do="' + id + '"]');
+const files = {css:'css/omn-go-custom.css',js:'js/omn-go-custom.js'};
+const here = window.omnGoCurrentNoteName();
+const index = 'incoming/incoming.md';
+const spec = {"id":"legacy-adapter","filename":"LegacyPageAdapter","name":"Legacy page adapter","resources":{"css":{"generated":true}}};
+const markerFor = kind => 'OMN-' + spec.id.toUpperCase() + '-' + kind.toUpperCase();
+const dest = 'Tools/OMN-Go/add-ons/'+spec.filename+'.md';
+const live = here === dest;
+const incoming = here.startsWith('incoming/') && here !== index && here.endsWith('.md');
+const version = root.querySelector('.oa-state b').textContent.slice(1);
+const processed = 'OMN-Addon-Processed';
+const openLink = get('installed');
+openLink.href = '/' + dest.slice(0,-3) + '.html';
+const bar = root.querySelector('.oa-bar');
+function icon(name, cls = '') {
+  const i = document.createElement('i');
+  i.className = 'material-icons ' + cls;
+  i.setAttribute('aria-hidden','true');
+  i.textContent = name;
+  return i;
+}
+for (const [label, symbol] of [['Install','file_download'],['Check','fact_check'],['Update','update'],['Remove','delete'],['Share','share']]) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.title = label;
+  b.setAttribute('aria-label',label);
+  b.disabled = true;
+  b.dataset.do = label.toLowerCase();
+  b.append(icon(symbol));
+  bar.append(b);
+}
+const message = text => { get('message').textContent = text; };
+function requireOk(ok, reason) {
+  if (!ok) throw Error(reason);
+}
+function header(text) {
+  const pos = text.indexOf('\n\n');
+  requireOk(pos > 0, 'Check the note header block.');
+  return [text.slice(0,pos).split('\n'),text.slice(pos)];
+}
+function tagsOf(lines) {
+  const tags = lines.filter(l => /^Tags:/i.test(l));
+  requireOk(tags.length === 1,'Check the Tags line.');
+  return tags[0].slice(5).split(',').map(t => t.trim()).filter(Boolean);
+}
+function manifest(text) {
+  const found = Array.from(text.matchAll(/\x3c!-- OMN-ADDON\s+([\s\S]*?)-->/g));
+  requireOk(found.length===1,'The page must contain one add-on manifest.');
+  const m=JSON.parse(found[0][1]);
+  requireOk(m && m.format===2 && m.id===spec.id && m.filename===spec.filename &&
+    typeof m.version==='string' && /^\d{1,8}\.\d{1,8}\.\d{1,8}$/.test(m.version) &&
+    tagsOf(header(text)[0]).includes('OMN-Addon'),'Check the page ID, version and tags.');
+  return m;
+}
+function sourcesMatch(text) {
+  const m=manifest(text);
+  return m.version===version && Object.keys(m.resources).length===Object.keys(spec.resources).length &&
+    Object.entries(spec.resources).every(([k,r])=>{
+      const v=m.resources[k];
+      if (!v || typeof v!=='object' || Array.isArray(v) || 'marker' in v || 'function' in v || v.generated!==r.generated) return false;
+      if (r.generated) return true;
+      const block=sourceOf(k);
+      const marker=markerFor(k);
+      return block && text.includes(block) && block.startsWith('/* ===='+marker+'-BEGIN==== */') &&
+        block.endsWith('/* ===='+marker+'-END==== */') && ['BEGIN','END'].every(tag=>text.split(marker+'-'+tag).length===2);
+    });
+}
+function sourceOf(k) { return get('source-'+k).querySelector('pre code').textContent.trim(); }
+function compare(a,b) {
+  const x = a.split('.').map(Number), y = b.split('.').map(Number);
+  return x[0]-y[0] || x[1]-y[1] || x[2]-y[2];
+}
+function canonical(text, mode) {
+  const [lines,body] = header(text);
+  const tags = tagsOf(lines).filter(t => t !== processed);
+  if (mode === 'tag') tags.push(processed);
+  const out = [];
+  for (const line of lines) {
+    if (mode !== 'tag' && /^(Imported|Modified|FileName):/i.test(line)) continue;
+    out.push(/^Tags:/i.test(line) ? 'Tags: ' + tags.join(', ') : line);
+  }
+  if (mode === 'install') out.push('FileName: ' + dest.slice(0,-3));
+  return out.join('\n') + body;
+}
+function withoutStamp(text) {
+  const [lines,body] = header(text);
+  return lines.filter(l => !/^Modified:/i.test(l)).join('\n') + body;
+}
+async function request(path, options = {}) {
+  const res = await fetch(path,{cache:'no-store', redirect:'error', ...options});
+  if (res.status === 403 || res.status === 401) throw Error('This operation needs admin access.');
+  return res;
+}
+async function readNote(name) {
+  const q = '?name=' + encodeURIComponent(name);
+  // A read through /api/note can create an empty note. Check that the note exists first.
+  const test = await request('/api/export/note' + q);
+  if (test.status === 404) return null;
+  requireOk(test.ok && /^text\/markdown/i.test(test.headers.get('content-type') || ''),'Cannot check ' + name);
+  await test.text();
+  const res = await request('/api/note' + q);
+  requireOk(res.ok && !/text\/html/i.test(res.headers.get('content-type') || ''),'Cannot read ' + name);
+  return (await res.text()).replace(/\r\n?/g,'\n');
+}
+async function saveNote(name,before,after) {
+  requireOk([dest,here,index].includes(name) && incoming, 'Invalid page location.');
+  requireOk(await readNote(name) === before, name + ' changed. Press Check and try again.');
+  if (before === after) return;
+  const res = await request('/api/save',{method:'POST',body:new URLSearchParams({name,content:after})});
+  requireOk(res.ok && (await res.text()).trim() === 'Saved','Cannot confirm the save of ' + name);
+  const saved = await readNote(name);
+  requireOk(saved && withoutStamp(saved) === withoutStamp(after),'Cannot verify ' + name + '. Press Check.');
+}
+function markIndex(text) {
+  requireOk(text,'Cannot find the Incoming notes page.');
+  const lines = text.split('\n');
+  const target = here.slice('incoming/'.length,-3);
+  const matches = [];
+  lines.forEach((line,i) => {
+    const m = line.match(/^\s*[*+-]\s+.*?\]\(([^)]+)\)/);
+    if (!m) return;
+    let name;
+    try { name = decodeURIComponent(m[1]); } catch (_) { return; }
+    if (name === target || name === target+'.html' || name === target+'.md') matches.push(i);
+  });
+  requireOk(matches.length === 1,'Check the link to this copy on the Incoming notes page. Then press Check and retry.');
+  const i = matches[0], suffix = ' · [✓ Installed ' + version + '](/' + dest.slice(0,-3) + '.html)';
+  if (!lines[i].includes(suffix)) {
+    requireOk(!lines[i].includes(' · [✓ '),'The incoming link already has a different mark. Review it first.');
+    lines[i] += suffix;
+  }
+  return lines.join('\n');
+}
+async function inspectPage() {
+  requireOk(live || incoming,'Receive this note through Incoming notes, or save it as ' + dest);
+  const source = await readNote(here);
+  requireOk(source && sourcesMatch(source),'The page changed. Reload it before you continue.');
+  if (live) return {state:'Installed',source};
+  const old = await readNote(dest);
+  const done = tagsOf(header(source)[0]).includes(processed);
+  if (old === null) return {state:'Incoming',source,old,op:'install',label:'Install page'};
+  const previous = manifest(old).version;
+  const order = compare(version,previous);
+  const same = canonical(source) === canonical(old);
+  const base = {source,old,previous};
+  if (done) {
+    const idx = await readNote(index);
+    const lineOk = idx && markIndex(idx) === idx;
+    if (lineOk) return {...base,state:'Processed'};
+    return {...base,state:'Index incomplete',op:'install',label:'Repair index',repair:true};
+  }
+  if (same) return {...base,state:'Already installed',op:'install',label:'Mark as processed',same};
+  if (order === 0) return {...base,state:'Version conflict'};
+  if (order < 0) return {...base,state:'Older copy'};
+  return {...base,state:'Update available',op:'update',label:'Update page'};
+}
+async function processPage(p) {
+  const explanation = p.repair ? 'Restore the installation mark on the Incoming notes page.' :
+    p.same ? 'The permanent page already matches this copy. Mark the received copy as processed.' :
+    (p.old ? 'Replace v' + p.previous + ' and its local edits with v' + version + '?' : 'Save a permanent copy in Tools/OMN-Go/add-ons/?') +
+    '\n\nThe received note stays in Incoming notes. This step leaves the custom files unchanged.';
+  const choice = await window.omnDialog({title:p.label,text:explanation,buttons:[
+    {label:p.label,value:'yes',danger:!!p.old && !p.same && !p.repair},{label:'Cancel',value:'no',cancel:true,default:true}]});
+  if (choice.value !== 'yes') return;
+  requireOk(await readNote(here) === p.source,'The incoming note changed. Reload this page.');
+  const idx = await readNote(index);
+  const next = markIndex(idx);
+  requireOk(await readNote(dest) === p.old,'The permanent page changed. Press Check.');
+  if (!p.repair) {
+    if (!p.same) await saveNote(dest,p.old,canonical(p.source,'install'));
+    const verified = await readNote(dest);
+    requireOk(verified && canonical(verified) === canonical(p.source),'The permanent page differs. Press Check.');
+    await saveNote(here,p.source,canonical(p.source,'tag'));
+  }
+  await saveNote(index,idx,next);
+  await check(false);
+  message(p.repair ? 'The index link is correct.' : 'Page installed. Open the installed page to check the resources.');
+}
+let snapshot, busy = false, first = true;
+function badge(where,symbol,cls,text) {
+  const box = get(where);
+  box.textContent = '';
+  box.append(icon(symbol,cls),document.createTextNode(text));
+}
+function report(key,value) {
+  const row = document.createElement('div'), label = document.createElement('b');
+  label.textContent = value;
+  row.append(document.createTextNode(key), label);
+  get('report').append(row);
+}
+function controls(enabled,primary) {
+  for (const b of bar.children) {
+    b.disabled = !enabled.includes(b.dataset.do);
+    b.classList.toggle('oa-main',b.dataset.do === primary && !b.disabled);
+  }
+}
+async function copy(text) {
+  await window.omnGoCopyText(text);
+  window.omnNotice('Copied');
+}
+async function confirmAction(title,text,label,danger=false) {
+  const choice = await window.omnDialog({title,text,buttons:[
+    {label,value:'yes',danger},{label:'Cancel',value:'no',cancel:true,default:true}]});
+  return choice.value === 'yes';
+}
+async function custom(k) {
+  const res = await request('/'+files[k]+'?t='+Date.now());
+  requireOk(res.ok && !/text\/html/i.test(res.headers.get('content-type')||''),'Cannot read '+files[k]);
+  const text = (await res.text()).replace(/\r\n?/g,'\n');
+  requireOk(!/^\s*</.test(text),'Unexpected content in '+files[k]);
+  return text;
+}
+function inspect(r,text) {
+  const {start,end,marker,block} = r;
+  const i=text.indexOf(start), j=text.indexOf(end);
+  const hits=text.split(marker+'-BEGIN').length+text.split(marker+'-END').length-2;
+  const issue = state=>({state,tone:'error'});
+  if (hits>2) return issue('Duplicate markers');
+  if (hits!==text.split(marker+'-').length-1) return issue('Damaged markers');
+  if (hits && (hits!==2 || i<0 || j<=i)) return issue('Damaged markers');
+  const stop = j+end.length;
+  if (i>=0 && (text.slice(text.lastIndexOf('\n',i-1)+1,i).trim() || text.slice(stop).split('\n',1)[0].trim())) return issue('Check marker lines');
+  const outside = i<0 ? text : text.slice(0,i)+text.slice(stop);
+  if (/--bg\s*:\s*var\(--omn-bg\)|\.bg-yellow\s*\{[^}]*--omn-mark-yellow/.test(outside)) return issue('Unmarked code');
+  if (i>=0 && /[\w-]+-(?:BEGIN|END)\b/.test(text.slice(i+start.length,j))) return issue('Nested markers');
+  if (!block) return i<0 ? {state:'Missing',tone:'muted'} : {state:'Present',tone:'present'};
+  if (i<0) {
+    if (outside.includes(block.slice(start.length,-end.length).trim()) && block.slice(start.length,-end.length).trim()) return issue('Unmarked code');
+    return {state:'Missing',tone:'muted',op:'Add'};
+  }
+
+  const actual=text.slice(i,stop);
+  if (actual!==block && !r.same?.(actual,block)) return {state:'Different',tone:'warn',op:'Update',actual,i,stop};
+  return {state:'Installed',tone:'good',actual,i,stop};
+}
+async function cssChange(item,r,remove) {
+  const file=files.css;
+  const before=await custom('css');
+  const info=inspect(r,before);
+  requireOk(info.state===r.info.state && info.actual===r.info.actual && (remove ? info.actual : info.op),'The CSS changed.');
+  const label=remove?'Remove CSS':info.op+' CSS';
+  const after = info.actual ? before.slice(0,info.i)+(remove?'':r.block)+before.slice(info.stop) :
+    before+(before && !before.endsWith('\n')?'\n':'')+r.block+'\n';
+  const text=item.m.name+'\n\n'+(remove?'Remove this marked block from all pages?':info.actual?'Replace this marked block and its local edits?':'Add this marked block to the custom CSS file?')+'\n\n'+r.marker;
+  if (!await confirmAction(label,text,label,!!info.actual)) return;
+  requireOk(await readNote(item.path)===item.text && await custom('css')===before,'The page or CSS changed.');
+  const res=await request('/api/save',{method:'POST',body:new URLSearchParams({name:file,content:after})});
+  requireOk(res.ok && (await res.text()).trim()==='Saved' && await custom('css')===after,'Cannot verify the CSS. Inspect the file in the editor.');
+  const sheet=document.querySelector('link[href*="omn-go-custom.css"]');
+  if (sheet) sheet.href='/'+file+'?t='+Date.now();
+  await check(false);
+  message('CSS saved and verified.');
+}
+async function generate(r,text,reset) {
+  const BLOCK_START=r.start, BLOCK_END=r.end;
+  const a=text.indexOf(BLOCK_START), b=text.indexOf(BLOCK_END);
+  if (reset && a>=0 && b>a) {
+    const body=text.slice(a,b).replace(/\/\*[\s\S]*?\*\//g,'');
+    const tokens=/:root\s*\{/.test(body);
+    get('tokens').checked=tokens;
+    get('classes').checked=(body.match(/\{/g)||[]).length>Number(tokens);
+  }
+  const useTokens=get('tokens').checked, useClasses=get('classes').checked;
+  const [coreCss,configCss]=await Promise.all(['core','config'].map(async name=>{
+    const url='/css/OMN-Go/omn-go-'+name+'.css';
+    const res=await request(url);
+    requireOk(res.ok && /text\/css/i.test(res.headers.get('content-type')||''),'Cannot read '+url);
+    return res.text();
+  }));
   const SETS = [
     {
       '.hidden': ['.omn-hidden'],
@@ -150,23 +445,6 @@ When no page uses the old names, remove the adapter. Only the admin can write `c
     for (const old of Object.keys(set)) for (const n of set[old]) out[n] = old;
     return out;
   });
-  const root = document.getElementById('paRoot');
-  let useTokens = true;
-  let useClasses = true;
-  let coreCss = '';
-  let configCss = '';
-  let made = '';
-  let checks = [];
-  let state = null;   // 'on', 'old', 'off' or null
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
-  function say(msg, ok) {
-    const s = document.getElementById('paStatus');
-    if (!s) return;
-    s.textContent = msg;
-    s.className = 'pa-status' + (msg ? (ok ? ' pa-status--ok' : ' pa-status--err') : '');
-  }
   const version = () => (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'unknown';
   /* ---- Make the adapter ---- */
   /* tokenNames answers the name of each token of the theme maps. */
@@ -253,206 +531,155 @@ When no page uses the old names, remove the adapter. Only the admin can write `c
   /* The part of a block after its head comment. Two blocks with the same
      body give the same result in each OMN-Go version. */
   const bodyOf = (block) => block.replace(BLOCK_START, '').replace(/^\s*\/\*[\s\S]*?\*\//, '').trim();
-  /* ---- The file ---- */
-  async function fetchText(url) {
-    const res = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' });
-    if (res.status === 404) return '';
-    if (!res.ok) throw new Error('the server answered ' + res.status + ' for ' + url);
-    return res.text();
-  }
-  async function saveCustomCss(content) {
-    const fd = new FormData();
-    fd.append('name', 'css/omn-go-custom.css');
-    fd.append('content', content);
-    const res = await fetch('/api/save', { method: 'POST', body: fd });
-    if (!res.ok) throw new Error('the server answered ' + res.status + '. Only the admin can save this file');
-  }
-  /* reloadCustomCss loads the file again on this page, and waits for it. */
-  function reloadCustomCss() {
-    return new Promise((resolve) => {
-      const link = document.querySelector('link[href*="omn-go-custom.css"]');
-      if (!link) { resolve(false); return; }
-      const done = () => resolve(true);
-      link.addEventListener('load', done, { once: true });
-      link.addEventListener('error', done, { once: true });
-      link.href = CUSTOM_CSS + '?v=' + Date.now();
-      setTimeout(done, 3000);
-    });
-  }
-  async function placeAdapter() {
-    made = makeAdapter();
-    const current = await fetchText(CUSTOM_CSS);
-    const next = BLOCK_RE.test(current)
-      ? current.replace(BLOCK_RE, () => made)
-      : (current.trim() ? current.trim() + '\n\n' : '') + made + '\n';
-    await saveCustomCss(next);
-    await reloadCustomCss();
-    await runChecks();
-    say('The adapter is in css/omn-go-custom.css.', true);
-  }
-  async function removeAdapter() {
-    const current = await fetchText(CUSTOM_CSS);
-    if (!BLOCK_RE.test(current)) {
-      say('css/omn-go-custom.css has no adapter.', true);
-      return;
+  requireOk(!useTokens || tokenNames(coreCss).length,'Cannot find the theme variables.');
+  requireOk(!useClasses || classRules(coreCss+'\n'+configCss).length,'Cannot find the style rules.');
+  r.same=(a,b)=>bodyOf(a)===bodyOf(b);
+  r.empty=!useTokens && !useClasses;
+  r.block=makeAdapter();
+  get('generated').textContent=r.empty?'Select at least one group.':r.block;
+}
+function testAdapter() {
+  const styles=getComputedStyle(document.documentElement);
+  const tokens=styles.getPropertyValue('--bg').trim();
+  const classes=getComputedStyle(get('test').querySelector('.bg-yellow')).backgroundColor;
+  const current=getComputedStyle(get('test').querySelector('.omn-bg-yellow')).backgroundColor;
+  const result=[];
+  if (get('tokens').checked) result.push(tokens && tokens===styles.getPropertyValue('--omn-bg').trim()?'Variables match':'Check the variables');
+  if (get('classes').checked) result.push(classes===current && current!=='rgba(0, 0, 0, 0)'?'Classes match':'Check the classes');
+  get('probe').textContent=result.join(' · ');
+}
+get('test').addEventListener('checked',testAdapter);
+document.querySelector('link[href*="omn-go-custom.css"]')?.addEventListener('load',testAdapter);
+let previousCSS;
+async function check(expand) {
+  snapshot=null;
+  controls([],null);
+  message('');
+  get('report').replaceChildren();
+  get('next').textContent='';
+  get('diff').hidden=true;
+  action('compare').hidden=true;
+  action('reload').hidden=true;
+  const page=await inspectPage();
+  const ok=live || page.state==='Processed';
+  badge('page',ok?'check_circle':page.op?'download':'warning',ok?'oa-good':'oa-attention','Page');
+  report('Page',page.state);
+  openLink.hidden=!page.old;
+  const enabled=['check'];
+  if (page.op) enabled.push(page.op);
+  if (live) enabled.push('share');
+  const list=[], diffs=[];
+  for (const [kind,v] of Object.entries(spec.resources)) {
+    const marker=markerFor(kind);
+    const r={kind,marker,start:'/* ===='+marker+'-BEGIN==== */',end:'/* ===='+marker+'-END==== */'};
+    list.push(r);
+    const key=kind.toUpperCase();
+    const text=await custom(kind);
+    if (v.generated) {
+      await generate(r,text,previousCSS!==text);
+      previousCSS=text;
+    } else r.block=sourceOf(kind);
+    const info=r.info=inspect(r,text);
+    if (r.empty && info.tone!=='error') {
+      delete info.op;
+      info.state='Select at least one group';
+      info.tone='warn';
     }
-    if (!window.confirm('Remove the adapter from css/omn-go-custom.css? A page with old names loses some of its styles.')) return;
-    const next = current.replace(BLOCK_RE, '').replace(/\n{3,}/g, '\n\n').trim();
-    await saveCustomCss(next ? next + '\n' : '');
-    await reloadCustomCss();
-    await runChecks();
-    say('The page removed the adapter from css/omn-go-custom.css.', true);
+    const installed=info.state==='Installed';
+    const missing=info.state==='Missing';
+    badge(kind,installed?'check_circle':missing?'radio_button_unchecked':info.op?'update':'warning',
+      installed?'oa-good':missing?'oa-none':info.op?'oa-attention':'oa-alert',key);
+    report(key,info.state);
+    get('edit-'+kind).hidden=!live;
+    get('copy-'+kind).disabled=!!r.empty;
+    if (info.op==='Update') diffs.push('Current '+key+'\n'+info.actual+'\n\nPage '+key+'\n'+r.block);
+    if (info.state==='Reload to check') action('reload').hidden=false;
+    if (live && info.op) enabled.push(missing?'install':'update');
+    if (live && info.actual) enabled.push('remove');
   }
-  /* ---- Check ---- */
-  /* probe puts a test element into the page, reads one style value, and
-     removes the element. */
-  function probe(cls, id, prop) {
-    const el = document.createElement('span');
-    if (cls) el.className = cls;
-    if (id) el.id = id;
-    el.style.position = 'absolute';
-    el.style.left = '-9999px';
-    el.textContent = 'x';
-    root.appendChild(el);
-    const v = getComputedStyle(el)[prop];
-    el.remove();
-    return v;
+  snapshot={page,list};
+  const ready=list.every(r=>r.info.state==='Installed');
+  const attention=list.some(r=>r.info.tone==='error'||r.info.tone==='warn');
+  const primary=enabled.includes('update')?'update':enabled.includes('install')?'install':'';
+  controls(enabled,primary);
+  get('diff').textContent=diffs.join('\n\n');
+  action('compare').hidden=!diffs.length;
+  action('compare').textContent='Show differences';
+  get('next').textContent=!live ? (page.op ? page.label+' to continue.' : page.old?'Open the installed page to manage its resources.':'Check the destination.') :
+    ready?'The installed blocks match this page.':
+    list.some(r=>r.info.tone==='error')?'Check the file in the editor. Resolve any code or marker conflicts first.':
+    !action('reload').hidden?'Reload this page to load the saved script.':
+    list.some(r=>r.empty)?'Select one or both options. Use Remove to delete the adapter.':
+    diffs.length?'Review the differences before you replace local changes.':
+    'Press Install to add the missing resources.';
+  if (first || expand || attention || !ready) get('status').open=expand || attention || !ready || !ok;
+  get('test').open=ready;
+  get('usage').open=ready;
+  get('test').querySelectorAll('button').forEach(b=>b.disabled=!ready);
+  first=false;
+  get('test').dispatchEvent(new Event('checked'));
+}
+async function run(op) {
+  if (op==='start-check'||op==='check'||op==='settings') return check(op==='check');
+  if (op==='reload') return location.reload();
+  if (op==='compare') {
+    get('diff').hidden=!get('diff').hidden;
+    action('compare').textContent=get('diff').hidden?'Show differences':'Hide differences';
+    return;
   }
-  async function runChecks() {
-    checks = [];
-    const add = (kind, text) => checks.push({ kind: kind, text: text });
-    const current = await fetchText(CUSTOM_CSS);
-    const m = current.match(BLOCK_RE);
-    let wantTokens = false, wantClasses = false;
-    if (!m) {
-      state = 'off';
-      add('info', 'css/omn-go-custom.css has no adapter.');
-    } else {
-      /* The check compares the placed parts with the same parts made now. */
-      const placedTokens = /:root\s*\{/.test(m[0]);
-      useTokens = placedTokens;
-      useClasses = (bodyOf(m[0]).match(/\{/g) || []).length > (placedTokens ? 1 : 0);
-      wantTokens = useTokens;
-      wantClasses = useClasses;
-      const fresh = makeAdapter();
-      const sameBody = bodyOf(m[0]) === bodyOf(fresh);
-      state = sameBody ? 'on' : 'old';
-      const ver = (m[0].match(/for OMN-Go ([^\s.]+(?:\.[^\s.]+)*)\./) || [])[1];
-      add('ok', 'css/omn-go-custom.css has the adapter' + (ver ? ' for OMN-Go ' + ver : '') + '.');
-      if (sameBody) {
-        add('ok', 'The adapter is the same as an adapter that this page makes now.');
-      } else {
-        add('bad', 'The adapter is different from an adapter that this page makes now. Put the adapter into the file again.');
-      }
-      if (!placedTokens) add('info', 'The adapter has no token part.');
-      if (!useClasses) add('info', 'The adapter has no class part.');
+  requireOk(snapshot,'Press Check and try again.');
+  const {page,list}=snapshot;
+  if (op.startsWith('copy-')) return copy(list.find(r=>r.kind===op.slice(5)).block);
+  if (!live) {
+    requireOk(page.op===op,'Open the installed page.');
+    return processPage(page);
+  }
+  requireOk(await readNote(here)===page.source,'The page changed. Reload this page.');
+  if (op==='share') return window.omnGoSendNote(dest);
+  const remove=op==='remove';
+  const choices=list.filter(r=>remove?r.info.actual:op==='install'?r.info.op==='Add':op==='update'?r.info.op==='Update':op==='edit' && r.kind==='js');
+  requireOk(choices.length,'Press Check and try again.');
+  let r=choices[0];
+  if (choices.length>1) {
+    const label=op==='install'?'Install':remove?'Remove':'Update';
+    const buttons=choices.map(r=>({label:label+' '+r.kind.toUpperCase(),value:r.kind}));
+    buttons.push({label:'Cancel',value:'cancel',cancel:true,default:true});
+    const answer=await window.omnDialog({title:label+' resources',text:'Choose one file. Repeat for the other file.',buttons});
+    r=choices.find(t=>t.kind===answer.value);
+    if (!r) return;
+  }
+  if (r.kind==='css') return cssChange({m:spec,path:here,text:page.source},r,remove);
+}
+async function dispatch(op) {
+  if (busy) return;
+  busy=true;
+  bar.setAttribute('aria-busy','true');
+  const settings=get('settings');
+  if (settings) settings.disabled=true;
+  try {
+    await run(op);
+  } catch (e) {
+    if (!snapshot) {
+      controls(['check'],'check');
+      badge('page','error','oa-alert','Check failed');
+      get('status').open=true;
     }
-    await reloadCustomCss();
-    const rs = getComputedStyle(document.documentElement);
-    const pairs = ['bg', 'text', 'accent', 'code-bg'];
-    const bad = pairs.filter((n) => rs.getPropertyValue('--' + n).trim() !== rs.getPropertyValue('--omn-' + n).trim() || !rs.getPropertyValue('--' + n).trim());
-    if (!bad.length) add('ok', 'On this page, var(--bg), var(--text), var(--accent) and var(--code-bg) give the new colors.');
-    else add(wantTokens ? 'bad' : 'info', 'On this page, these old tokens give no color: ' + bad.map((n) => '--' + n).join(', ') + '.');
-    const hidden = probe('hidden', null, 'display') === 'none';
-    const mark = probe('bg-yellow', null, 'backgroundColor') === probe('omn-bg-yellow', null, 'backgroundColor');
-    const toc = probe(null, 'TOC', 'borderTopStyle') === probe(null, 'omn-toc', 'borderTopStyle');
-    const cls = hidden && mark && toc;
-    if (cls) add('ok', 'On this page, the classes hidden and bg-yellow, and the id TOC, have the OMN-Go styles.');
-    else add(wantClasses ? 'bad' : 'info', 'On this page, these old names have no OMN-Go style: ' +
-      [hidden ? '' : 'hidden', mark ? '' : 'bg-yellow', toc ? '' : 'TOC'].filter(Boolean).join(', ') + '.');
-    render();
-  }
-  /* ---- View ---- */
-  function stateHtml() {
-    if (state === 'on') return '<div class="pa-state pa-state--on"><i class="material-icons">check_circle</i><span>The adapter is in css/omn-go-custom.css.<small>It is the same as an adapter that this page makes now.</small></span></div>';
-    if (state === 'old') return '<div class="pa-state pa-state--old"><i class="material-icons">error</i><span>The adapter is in css/omn-go-custom.css, but it is different.<small>Make the adapter again and put it into the file.</small></span></div>';
-    if (state === 'off') return '<div class="pa-state pa-state--off"><i class="material-icons">radio_button_unchecked</i><span>The adapter is not in css/omn-go-custom.css.<small>A page with old names loses some of its styles.</small></span></div>';
-    return '';
-  }
-  function checksHtml() {
-    if (!checks.length) return '';
-    const icon = { ok: 'check', bad: 'close', info: 'remove' };
-    return '<ul class="pa-checks">' + checks.map((c) =>
-      '<li class="pa-' + c.kind + '"><i class="material-icons">' + icon[c.kind] + '</i><span>' + esc(c.text) + '</span></li>').join('') + '</ul>';
-  }
-  function render() {
-    const lines = made ? made.split('\n').length : 0;
-    root.innerHTML =
-      stateHtml() +
-      checksHtml() +
-      '<div class="pa-parts">' +
-      '<label><input type="checkbox" data-part="tokens"' + (useTokens ? ' checked' : '') + '> Tokens</label>' +
-      '<label><input type="checkbox" data-part="classes"' + (useClasses ? ' checked' : '') + '> Classes for notes</label>' +
-      '</div>' +
-      '<div class="pa-bar">' +
-      '<button type="button" data-act="make" title="Make the adapter"><i class="material-icons">build</i>Make</button>' +
-      '<button type="button" class="pa-primary" data-act="place" title="Put the adapter into omn-go-custom.css"><i class="material-icons">save</i>Put</button>' +
-      '<button type="button" data-act="check" title="Check the adapter"><i class="material-icons">fact_check</i>Check</button>' +
-      '<button type="button" class="pa-danger" data-act="remove" title="Remove the adapter from omn-go-custom.css"' + (state === 'off' ? ' disabled' : '') + '><i class="material-icons">delete</i>Remove</button>' +
-      '</div>' +
-      (made
-        ? '<textarea id="paText" class="pa-text" readonly wrap="off" spellcheck="false">' + esc(made) + '</textarea' + '>' +
-          '<div class="pa-bar"><button type="button" data-act="copy" title="Copy the adapter text"><i class="material-icons">content_copy</i>Copy</button>' +
-          '<span class="pa-meta">' + lines + ' lines.</span></div>'
-        : '<p class="pa-meta">Make the adapter to see its text before you put it into the file.</p>') +
-      '<p class="pa-meta">Files: <a href="/css/omn-go-custom.css?edit=true">omn-go-custom.css</a> &middot; <a href="/css/OMN-Go/omn-go-core.css">omn-go-core.css</a></p>';
-  }
-  async function copyText() {
-    const ta = document.getElementById('paText');
-    if (!ta) return;
-    ta.focus();
-    ta.select();
-    let ok = false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(ta.value);
-        ok = true;
-      }
-    } catch (_) { /* Use the older copy method. */ }
-    if (!ok) {
-      try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    if (op==='install'||op==='update'||op==='remove') {
+      try { await check(true); } catch (_) { controls(['check'],'check'); }
     }
-    say(ok ? 'The adapter text is in the clipboard.' : 'The page cannot copy. Select the text and copy it.', ok);
+    message(e.message || String(e));
+    get('message').scrollIntoView({block:'nearest'});
+  } finally {
+    busy=false;
+    if (settings) settings.disabled=false;
+    bar.removeAttribute('aria-busy');
   }
-  root.addEventListener('click', async (e) => {
-    const btn = e.target.closest('[data-act]');
-    if (!btn) return;
-    const act = btn.dataset.act;
-    say('');
-    try {
-      if (act === 'make') {
-        made = makeAdapter();
-        render();
-        say('The page made the adapter. Read it, then put it into the file.', true);
-      } else if (act === 'place') {
-        if (!useTokens && !useClasses) { say('Select one part or two parts of the adapter.'); return; }
-        await placeAdapter();
-      } else if (act === 'check') {
-        await runChecks();
-        say('The check is complete.', true);
-      } else if (act === 'remove') {
-        await removeAdapter();
-      } else if (act === 'copy') {
-        await copyText();
-      }
-    } catch (err) {
-      say('An error occurred: ' + err.message + '.');
-      console.error(err);
-    }
-  });
-  root.addEventListener('change', (e) => {
-    const part = e.target.dataset && e.target.dataset.part;
-    if (!part) return;
-    if (part === 'tokens') useTokens = e.target.checked; else useClasses = e.target.checked;
-    if (made) { made = makeAdapter(); render(); }
-  });
-  (async () => {
-    coreCss = await fetchText(CORE_CSS);
-    configCss = await fetchText(CONFIG_CSS);
-    if (!tokenNames(coreCss).length) throw new Error(CORE_CSS + ' has no theme map');
-    await runChecks();
-  })().catch((err) => {
-    root.innerHTML = '<p class="pa-bad">The page cannot start: ' + esc(err.message) + '. Look in the JS console.</p>';
-    console.error(err);
-  });
-}</script>
+}
+root.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-do]');
+  if (b && !b.disabled) dispatch(b.dataset.do);
+});
+get('settings')?.addEventListener('change',()=>dispatch('settings'));
+window.addEventListener('pageshow',e=>{ if (e.persisted) dispatch('check'); });
+dispatch('start-check');
+</script>

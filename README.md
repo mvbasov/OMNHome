@@ -22,6 +22,8 @@ custom domain.
 | --- | --- |
 | `index.html` | The home page. |
 | `pages/index.html` | The page library: ready-made OMN-Go pages to download. |
+| `add-ons/index.html` | Add-on Manager, the Format 2 catalogue and shared installation steps. |
+| `add-ons/files/` | Canonical add-on downloads, including the manager. |
 | `themes/index.html` | Light and dark previews, JSON downloads and import instructions for OMN-Go themes. |
 | `pages/install.html` | How to add a page to OMN-Go on Android and on the desktop. |
 | `doc/index.html` | The documentation index: one card for each document, with its summary. |
@@ -44,6 +46,16 @@ custom domain.
    file size and the two file links (download, and "Read the source").
 3. Add a card to the "Page library" section of `docs/index.html` if the page
    should show on the home page.
+
+## Publish an add-on
+
+Keep the distribution name stable in `docs/add-ons/files/`. Update the version,
+size, resource description and source links in `docs/add-ons/index.html`.
+Use the same article ID for links from the home page. Keep the three original
+download URLs working by copying ThemeButton.md, ColorPicker.md and
+LegacyPageAdapter.md to `docs/pages/files/` after each change. These copies
+must match the canonical files byte for byte. The old page anchors forward
+to the corresponding add-ons and also work as links without JavaScript.
 
 ## Add a theme
 
