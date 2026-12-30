@@ -447,3 +447,15 @@ code {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.omn-author { padding: 1.75rem 0 0; border-top: 1px solid var(--omn-border); }
+.omn-author p { max-width: 46rem; margin: .6rem 0; }
+.omn-author-guide .omn-actions { margin: 0 0 2rem; }
+.omn-author-guide .omn-doc { max-width: 45rem; }
+.omn-author-guide .omn-doc pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.omn-author-guide .omn-doc pre code { word-break: normal; }
+.omn-author-guide .omn-doc h2 { scroll-margin-top: .5rem; }
+@media (max-width: 540px) {
+  .omn-author-guide .omn-actions { margin-bottom: 1.25rem; }
+  .omn-author-guide .omn-btn { width: 100%; justify-content: center; }
+}

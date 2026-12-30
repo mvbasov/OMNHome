@@ -63,7 +63,7 @@
         return fallbackCopy(text);
       })
       .then(function (ok) {
-        show(ok ? 'Copied. Paste it in OMN-Go.' : 'The browser cannot copy. Use Download.', ok);
+        show(ok ? (btn.getAttribute('data-copied') || 'Copied. Paste it in OMN-Go.') : 'The browser cannot copy. Use Download.', ok);
       })
       .catch(function () {
         show('The page cannot read the file. Use Download.', false);
