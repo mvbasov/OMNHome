@@ -7,6 +7,12 @@
     return document.documentElement.getAttribute('data-theme') || 'system';
   }
   function show(mode) {
+    // Let the browser track system changes unless the visitor chose a theme.
+    var media = mode === 'system' ? '(prefers-color-scheme: dark)' :
+                mode === 'dark' ? 'all' : 'not all';
+    document.querySelectorAll('picture.omn-phone source').forEach(function (source) {
+      source.media = media;
+    });
     btn.title = 'Theme: ' + mode;
     btn.setAttribute('aria-label', 'Theme: ' + mode + '. Press to change.');
     btn.firstChild.textContent = glyph[mode];

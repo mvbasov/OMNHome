@@ -40,9 +40,21 @@ custom domain.
 | `js/omn-home.js` | The theme button and the copy buttons. |
 | `js/omn-docs.js` | Reads the documents from the OMN-Go repository and shows them. The list of the documents is at the top of this file. |
 | `js/marked.umd.js` | marked 18.2.0 (MIT License), the Markdown parser of the documentation pages. |
-| `img/` | Icon, favicon, link preview image and the phone screenshots, from `fastlane/metadata` of OMN-Go. |
+| `img/` | Site icons, link preview, paired OMN-Go screenshots and original Android JPEGs. |
 | `fonts/material-icons-subset.woff2` | Material Icons (Apache License 2.0), subset to the icons that the site uses. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
+
+## Refresh the screenshots
+
+Capture the same view in both themes with a clean OMN-Go profile and sample
+data. The home page uses lossless `-light.webp` and `-dark.webp` pairs in
+`docs/img/`. The current images show OMN-Go v26.12.5 in Chromium at 360 × 804
+CSS pixels with a scale factor of 1.5 (540 × 1206 pixels). They exclude
+Android system controls. The Welcome pair also appears in the hero.
+
+Use a dark source and a light fallback in each `picture.omn-phone`.
+Check system theme changes and both manual overrides, including after reload.
+Keep the original JPEG URLs available for existing links.
 
 ## Add a page to the library
 
