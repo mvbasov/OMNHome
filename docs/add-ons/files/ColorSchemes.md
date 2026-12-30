@@ -5,7 +5,7 @@ Tags: OMN-Addon, CSS, Theme, OMN-Go user
 FileName: Tools/OMN-Go/add-ons/ColorSchemes
 
 <!--- DESCRIPTION:
-v26.12.1
+v26.12.2
 Make color schemes for OMN-Go. A scheme sets new values for the light palette and the dark palette of OMN-Go, and it can set the main font and the code font. A color picker of the page sets each color. It shows the contrast of each text and background pair of the color, and it can set the lightness to meet WCAG AA or AAA. Examine the scheme in the preview and in the two palettes, then apply it. The page writes the scheme as one marked block into css/omn-go-custom.css. The page keeps the schemes in user_json/omn-go-schemes.json. Git sync moves this file with your notes. You can export and import the schemes. Open How this page works to install the add-on.
 --->
 
@@ -15,7 +15,7 @@ Make color schemes for OMN-Go. A scheme sets new values for the light palette an
   "id": "color-schemes",
   "filename": "ColorSchemes",
   "name": "OMN-Go color schemes",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "description": "Apply light and dark colors and fonts across OMN-Go. Removing the CSS keeps your saved schemes.",
   "resources": {
     "css": {
@@ -27,46 +27,23 @@ Make color schemes for OMN-Go. A scheme sets new values for the light palette an
 -->
 
 <details class="cs-about">
-<summary><i class="material-icons">info</i> How this page works <span class="cs-version" title="Page version">v26.12.1</span></summary>
+<summary><i class="material-icons">info</i> How this page works <span class="cs-version" title="Page version">v26.12.2</span></summary>
 <div id="oa">
 <div class="oa-bar" role="group" aria-label="Add-on actions"></div>
-<div class="oa-state"><b>v26.12.1</b><span id="oa-page">Checking…</span><span id="oa-css"></span></div>
+<div class="oa-state"><b>v26.12.2</b><span id="oa-page">Checking…</span><span id="oa-css"></span></div>
 <div id="oa-message" role="status" class="oa-msg"></div>
 <a id="oa-installed" class="oa-action" hidden>Open installed page</a>
-<div class="oa-desc">Choose a scheme here, or use Apply on a scheme card below. Removing the CSS keeps your saved schemes.</div>
-<fieldset id="oa-settings">
-<legend>Generated CSS</legend><label>Scheme <select id="oa-scheme"></select></label>
-</fieldset>
-<details id="oa-status"><summary>Status details</summary>
-<div class="oa-report" id="oa-report"></div>
-<div class="oa-info" id="oa-next"></div>
-<div class="oa-actions">
 <button type="button" class="oa-action" data-do="compare" hidden>Show differences</button>
-</div>
 <pre id="oa-diff" hidden></pre>
-</details>
-<details id="oa-test"><summary>Test</summary>
-<p>Check this sample in both themes with the palette buttons below.</p>
-<p><strong>Sample note</strong> · <a href="/Welcome.html">Welcome</a> · <code>example</code></p>
-</details>
-<details id="oa-usage"><summary>Usage</summary>
-<div class="oa-info">Paste this Markdown in another note to see its text, link and code colors.</div>
-<pre><code class="nohighlight" id="oa-example">**Sample note** · [Welcome](/Welcome) · `example`</code></pre>
-<div class="oa-actions"><button type="button" class="oa-action" data-do="example"><i class="material-icons" aria-hidden="true">content_copy</i>Copy example</button></div>
-</details>
 <details><summary>Installation instructions</summary>
 <ol>
 <li>Open the received page in Incoming notes. Press Install to save a permanent copy.</li>
-<li>Open the installed copy. Press Apply on a scheme, or select a scheme in How this page works and press Install. Confirm the CSS change.</li>
-<li>Press Check and try the test.</li>
+<li>Open the installed copy. Press Apply on a scheme card and confirm the CSS change.</li>
+<li>Use Check to compare the active scheme with its CSS. Review any differences before updating.</li>
 </ol>
-<div class="oa-info">If a block already matches, skip that step. To change a block, review any differences and press Update. Remove deletes only the selected block. This affects all pages that use it.</div>
-</details>
-<details id="oa-source-css"><summary>Generated CSS source</summary>
-<div class="oa-actions"><button type="button" class="oa-action" id="oa-copy-css" data-do="copy-css"><i class="material-icons" aria-hidden="true">content_copy</i>Copy CSS</button><a class="oa-action" id="oa-edit-css" href="/css/omn-go-custom.css?edit=true" hidden>Edit CSS</a></div>
-<pre><code class="nohighlight" id="oa-generated"></code></pre>
 </details>
 <details><summary>Changelog</summary>
+<div class="oa-info"><b>26.12.2</b> · Choose and apply schemes only in the main editor.</div>
 <div class="oa-info"><b>26.12.1</b> · Install as a Format 2 add-on. Manage the generated CSS from How this page works.</div>
 </details>
 <details><summary>About</summary>
@@ -116,7 +93,7 @@ A scheme keeps only the values that differ from the default palette. The page wr
 <style>
 #oa {margin:0 auto;max-width:42em;padding:0 4px;line-height:1.45;overflow-wrap:anywhere;color:var(--omn-text)}
 #oa [hidden]{display:none!important}
-#oa .oa-bar,#oa .oa-state,#oa .oa-state span,#oa .oa-actions,#oa .oa-action,#oa .oa-example {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#oa .oa-bar,#oa .oa-state,#oa .oa-state span,#oa .oa-action {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #oa .oa-bar,#oa .oa-state {justify-content:center}
 #oa .oa-bar button {display:grid;place-items:center;min-height:42px;width:clamp(39px,14vw,51px);border:1px solid var(--omn-border-strong);color:var(--omn-text-strong);background:var(--omn-bg-surface);border-radius:5px;padding:0}
 #oa .oa-bar button.oa-main {background:var(--omn-accent);color:var(--omn-on-accent);border-color:var(--omn-accent)}
@@ -132,30 +109,18 @@ A scheme keeps only the values that differ from the default palette. The page wr
 #oa .oa-attention {color:var(--omn-accent)}
 #oa .oa-none {color:var(--omn-text-faint)}
 #oa .oa-alert {color:var(--omn-danger)}
-#oa .oa-desc {margin:13px 0}
 #oa details {border-top:1px solid var(--omn-border-soft)}
 #oa summary {font-weight:bold;color:var(--omn-text-heading);padding:10px 0;list-style:none}
 #oa summary::-webkit-details-marker {display:none}
 #oa summary::before {font:20px/1 'Material Icons';content:"chevron_right";vertical-align:middle;margin-right:6px;color:var(--omn-text-muted)}
 #oa details[open] summary::before {content:"expand_more"}
-#oa .oa-label,#oa .oa-report,#oa .oa-info {font-size:.9em;margin:0 0 10px}
-#oa .oa-label {color:var(--omn-text-muted)}
-#oa .oa-report div {display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-#oa .oa-report b {text-align:right}
+#oa .oa-info {font-size:.9em;margin:0 0 10px}
 #oa .oa-action {display:inline-flex;font:inherit;font-size:.92em;font-weight:bold;border:0;border-radius:4px;text-decoration:none;background:transparent;color:var(--omn-accent);padding:8px 3px;box-shadow:none}
-#oa .oa-actions {margin:0 0 8px;gap:4px 14px}
-#oa pre,#oa .oa-example,#oa pre code {font-family:var(--omn-code-font,monospace);font-size:var(--omn-code-size,.875rem);line-height:1.4;background:var(--omn-code-bg);color:var(--omn-code-text);white-space:pre-wrap;overflow-wrap:anywhere}
-#oa pre,#oa .oa-example,#oa input[type=text] {width:100%;margin:0 0 10px;padding:11px;border:0;box-sizing:border-box;border-radius:4px}
-#oa pre code,#oa .oa-example code {padding:0;background:transparent;color:inherit;font:inherit}
-#oa .oa-example {display:block;text-align:left}
-#oa input[type=text] {background:var(--omn-bg-surface);border:1px solid var(--omn-border-strong);font:inherit;color:var(--omn-text);caret-color:var(--omn-accent)}
-#oa input[type=text]::placeholder {color:var(--omn-text-muted);opacity:1}
+#oa pre {font-family:var(--omn-code-font,monospace);font-size:var(--omn-code-size,.875rem);line-height:1.4;background:var(--omn-code-bg);color:var(--omn-code-text);white-space:pre-wrap;overflow-wrap:anywhere}
+#oa pre {width:100%;margin:0 0 10px;padding:11px;border:0;box-sizing:border-box;border-radius:4px}
 #oa .oa-msg:not(:empty) {padding:5px 8px;margin:6px 0 10px;border-left:3px solid var(--omn-accent);background:var(--omn-bg-inset)}
 #oa ol {padding-left:1.5em;margin-top:0}
 #oa li {margin-bottom:5px}
-#oa .oa-row {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-#oa fieldset {min-width:0;border:1px solid var(--omn-border);border-radius:6px;}
-#oa select {max-width:100%;font:inherit;background:var(--omn-bg-inset);color:var(--omn-text);border:1px solid var(--omn-border);padding:.5rem;}
 </style>
 
 <style>.cs-root { max-width: 62em; }
@@ -1983,30 +1948,20 @@ async function processPage(p) {
     await saveNote(here,p.source,canonical(p.source,'tag'));
   }
   await saveNote(index,idx,next);
-  await check(false);
+  await check();
   message(p.repair ? 'The index link is correct.' : 'Page installed. Open the installed page to check the resources.');
 }
-let snapshot, busy = false, first = true;
+let snapshot, busy = false;
 function badge(where,symbol,cls,text) {
   const box = get(where);
   box.textContent = '';
   box.append(icon(symbol,cls),document.createTextNode(text));
-}
-function report(key,value) {
-  const row = document.createElement('div'), label = document.createElement('b');
-  label.textContent = value;
-  row.append(document.createTextNode(key), label);
-  get('report').append(row);
 }
 function controls(enabled,primary) {
   for (const b of bar.children) {
     b.disabled = !enabled.includes(b.dataset.do);
     b.classList.toggle('oa-main',b.dataset.do === primary && !b.disabled);
   }
-}
-async function copy(text) {
-  await window.omnGoCopyText(text);
-  window.omnNotice('Copied');
 }
 async function confirmAction(title,text,label,danger=false) {
   const choice = await window.omnDialog({title,text,buttons:[
@@ -2061,8 +2016,7 @@ async function cssChange(item,r,remove) {
   const sheet=document.querySelector('link[href*="omn-go-custom.css"]');
   if (sheet) sheet.href='/'+file+'?t='+Date.now();
   stopPreview();
-  previousCSS=undefined;
-  await check(false);
+  await check();
   let result=remove?'The scheme was removed.':'Applied '+r.scheme.name+'.';
   try { await persistSchemes(); } catch (e) { result+=' Could not save the active name. '+e.message; }
   draft=null;
@@ -2071,14 +2025,6 @@ async function cssChange(item,r,remove) {
   message(result);
 }
 const signatures={"css":"/* OMN-Go scheme:"};
-const picker=get('scheme');
-function options(name=picker.value || activeName) {
-  const names=new Set([...mySchemes,...EXAMPLES].map(s=>s.name));
-  if (applied) names.add(applied.name);
-  picker.replaceChildren(new Option('Choose a scheme',''));
-  for (const n of names) picker.add(new Option(n,n));
-  picker.value=names.has(name)?name:'';
-}
 function resource(scheme) {
   const marker=markerFor('css');
   const start='/* ===='+marker+'-BEGIN==== */', end='/* ===='+marker+'-END==== */';
@@ -2093,9 +2039,8 @@ async function apply(scheme) {
   r.info=inspect(r,await custom('css'));
   requireOk(r.info.tone!=='error',r.info.state+'. Check css/omn-go-custom.css.');
   if (scheme && r.info.state==='Installed') {
-    previousCSS=undefined;
     stopPreview();
-    await check(false);
+    await check();
     renderLibrary();
     say('This scheme is already applied.',true);
     return;
@@ -2103,86 +2048,56 @@ async function apply(scheme) {
   requireOk(scheme || r.info.actual,'No scheme is applied.');
   await cssChange({m:spec,path:here,text:page.source},r,!scheme);
 }
-let previousCSS;
-async function check(expand) {
+async function check() {
   snapshot=null;
-  get('test').inert=true;
   controls([],null);
   message('');
-  get('report').replaceChildren();
-  get('next').textContent='';
   get('diff').hidden=true;
+  get('diff').textContent='';
   action('compare').hidden=true;
   const page=await inspectPage();
   const ok=live || page.state==='Processed';
-  badge('page',ok?'check_circle':page.op?'download':'warning',ok?'oa-good':'oa-attention','Page');
-  report('Page',page.state);
+  badge('page',ok?'check_circle':page.op?'download':'warning',ok?'oa-good':'oa-attention','Page: '+page.state);
   openLink.hidden=!page.old;
+  const text=await custom('css');
+  const current=inspect(resource(null),text);
+  applied=current.actual ? parseBlock(current.actual) : null;
+  activeName=applied?.name || null;
+  const r=resource(activeName ? findScheme(activeName) || applied : null);
+  const info=r.info=inspect(r,text);
+  if (r.empty && info.actual) {
+    info.state='Unknown scheme';
+    info.tone='warn';
+    delete info.op;
+  }
+  const installed=info.state==='Installed';
+  const missing=info.state==='Missing';
+  badge('css',installed?'check_circle':missing?'radio_button_unchecked':'warning',
+    installed?'oa-good':missing?'oa-none':info.tone==='error'?'oa-alert':'oa-attention','CSS: '+info.state);
   const enabled=['check'];
   if (page.op) enabled.push(page.op);
-  if (live) enabled.push('share');
-  const list=[], diffs=[];
-  for (const [kind,v] of Object.entries(spec.resources)) {
-    const key='CSS';
-    const text=await custom(kind);
-    const current=inspect(resource(null),text);
-    applied=current.actual ? parseBlock(current.actual) : null;
-    activeName=applied?.name || null;
-    options(previousCSS===text ? picker.value : activeName);
-    previousCSS=text;
-    const r=resource(findScheme(picker.value) || (picker.value===activeName ? applied : null));
-    list.push(r);
-    get('generated').textContent=r.empty ? 'Choose a scheme to generate CSS.' : r.block;
-    const info=r.info=inspect(r,text);
-    if (r.empty && info.tone!=='error') {
-      delete info.op;
-      info.state=info.actual?'Choose a scheme to compare':'Missing';
-      info.tone=info.actual?'warn':'muted';
+  if (live) {
+    enabled.push('share');
+    if (info.actual) enabled.push('remove');
+    if (info.op==='Update') {
+      enabled.push('update');
+      get('diff').textContent='Current CSS\n'+info.actual+'\n\nScheme CSS\n'+r.block;
+      action('compare').textContent='Show differences';
+      action('compare').hidden=false;
     }
-    const installed=info.state==='Installed';
-    const missing=info.state==='Missing';
-    badge(kind,installed?'check_circle':missing?'radio_button_unchecked':info.op?'update':'warning',
-      installed?'oa-good':missing?'oa-none':info.op?'oa-attention':'oa-alert',key);
-    report(key,info.state);
-    get('edit-'+kind).hidden=!live;
-    get('copy-'+kind).disabled=!!r.empty;
-    if (!r.empty && info.op==='Update') diffs.push('Current '+key+'\n'+info.actual+'\n\nPage '+key+'\n'+r.block);
-    if (live && info.op) enabled.push(missing?'install':'update');
-    if (live && info.actual) enabled.push('remove');
   }
-  snapshot={page,list};
-  const ready=list.every(r=>r.info.state==='Installed');
-  const attention=list.some(r=>r.info.tone==='error'||r.info.tone==='warn');
-  const primary=enabled.includes('update')?'update':enabled.includes('install')?'install':'';
-  controls(enabled,primary);
-  get('diff').textContent=diffs.join('\n\n');
-  action('compare').hidden=!diffs.length;
-  action('compare').textContent='Show differences';
-  get('next').textContent=!live ? (page.op ? page.label+' to continue.' : page.old?'Open the installed page to manage its resources.':'Check the destination.') :
-    ready?'The installed blocks match this page.':
-    list.some(r=>r.info.tone==='error')?'Check the file in the editor. Resolve any code or marker conflicts first.':
-    list.some(r=>r.empty)?'Choose a scheme above or use Apply on a scheme card.':
-    diffs.length?'Review the differences before you replace local changes.':
-    'Press Install to add the missing resources.';
-  if (first || expand || attention || !ready) get('status').open=expand || attention || !ready || !ok;
-  get('test').open=ready;
-  get('usage').open=ready;
-  get('test').inert=!ready;
-  get('test').querySelectorAll('button').forEach(b=>b.disabled=!ready);
-  first=false;
-  get('test').dispatchEvent(new Event('checked'));
+  snapshot={page,r};
+  controls(enabled,page.op || 'update');
 }
 async function run(op) {
-  if (op==='start-check'||op==='check'||op==='settings') return check(op==='check');
+  if (op==='start-check'||op==='check') return check();
   if (op==='compare') {
     get('diff').hidden=!get('diff').hidden;
     action('compare').textContent=get('diff').hidden?'Show differences':'Hide differences';
     return;
   }
-  if (op.startsWith('example')) return copy(get(op).textContent);
   requireOk(snapshot,'Press Check and try again.');
-  const {page,list}=snapshot;
-  if (op.startsWith('copy-')) return copy(list.find(r=>r.kind===op.slice(5)).block);
+  const {page,r}=snapshot;
   if (!live) {
     requireOk(page.op===op,'Open the installed page.');
     return processPage(page);
@@ -2190,32 +2105,28 @@ async function run(op) {
   requireOk(await readNote(here)===page.source,'The page changed. Reload this page.');
   if (op==='share') return window.omnGoSendNote(dest);
   const remove=op==='remove';
-  const r=list[0];
-  requireOk(remove ? r.info.actual : !r.empty && r.info.op===(op==='install'?'Add':'Update'),'Press Check and try again.');
+  requireOk(remove ? r.info.actual : op==='update' && r.info.op==='Update','Press Check and try again.');
   return cssChange({m:spec,path:here,text:page.source},r,remove);
 }
 async function dispatch(op) {
   if (busy) return;
   busy=true;
   bar.setAttribute('aria-busy','true');
-  const settings=get('settings');
-  if (settings) settings.disabled=true;
   try {
     await run(op);
   } catch (e) {
     if (!snapshot) {
       controls(['check'],'check');
       badge('page','error','oa-alert','Check failed');
-      get('status').open=true;
+      get('css').textContent='';
     }
     if (op==='install'||op==='update'||op==='remove') {
-      try { await check(true); } catch (_) { controls(['check'],'check'); }
+      try { await check(); } catch (_) { controls(['check'],'check'); }
     }
     message(e.message || String(e));
     get('message').scrollIntoView({block:'nearest'});
   } finally {
     busy=false;
-    if (settings) settings.disabled=false;
     bar.removeAttribute('aria-busy');
   }
 }
@@ -2223,15 +2134,11 @@ root.addEventListener('click',e=>{
   const b=e.target.closest('button[data-do]');
   if (b && !b.disabled) dispatch(b.dataset.do);
 });
-get('settings')?.addEventListener('change',()=>dispatch('settings'));
 window.addEventListener('pageshow',e=>{ if (e.persisted) dispatch('check'); });
 function refresh() {
-  const prior=snapshot?.list[0];
-  options();
-  if (prior && !busy) {
-    const current=findScheme(picker.value) || (picker.value===activeName ? applied : null);
-    if (resource(current).block!==prior.block) dispatch('settings');
-  }
+  const prior=snapshot?.r;
+  if (prior && !busy && activeName && resource(findScheme(activeName) || applied).block!==prior.block)
+    dispatch('check');
 }
 return {start:()=>dispatch('start-check'),apply,refresh};
   })();
