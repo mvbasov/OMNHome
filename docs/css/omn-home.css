@@ -450,8 +450,6 @@ code {
 .omn-library-list article > :last-child { margin-bottom: 0; }
 .omn-library-list article > p { margin: .7rem 0; }
 .omn-home-addons { margin-top: 2rem; }
-.omn-home-addons p { margin: .5rem 0; }
-.omn-home-addons ul { display: flex; gap: .45rem 1.4rem; flex-wrap: wrap; list-style: none; padding: 0; }
 .omn-moved { margin-top: 1.8rem; }
 .omn-moved a { display: inline-block; margin: 0 1.25rem .4rem 0; }
 @media (max-width: 380px) {

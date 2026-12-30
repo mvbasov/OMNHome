@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page library — OMN-Go</title>
-<meta name="description" content="Download a color scheme editor, a monochrome theme generator and a color catalogue for OMN-Go.">
+<meta name="description" content="Download a monochrome theme generator and a color catalogue for OMN-Go.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2a2d2f">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
@@ -68,38 +68,12 @@
 
     <div class="omn-moved">
       <strong>Looking for an <a href="../add-ons/">add-on</a>?</strong>
+      <a id="color-schemes" href="../add-ons/#color-schemes">Color schemes</a>
       <a id="theme-button" href="../add-ons/#theme-button">Theme button</a>
       <a id="legacy-adapter" href="../add-ons/#legacy-adapter">Legacy page adapter</a>
       <a id="color-picker" href="../add-ons/#color-picker">Color picker</a>
+      <a id="pastel-amber-hercules" href="../themes/#pastel-amber-hercules">Pastel Amber theme</a>
     </div>
-
-    <!-- ===================== Color schemes ===================== -->
-    <article class="omn-card omn-item" id="color-schemes" style="margin-top:2rem">
-      <div class="omn-item-head">
-        <span class="omn-icon" aria-hidden="true">&#xe40a;</span>
-        <h2>Color schemes</h2>
-        <span class="omn-tag" title="Page version">v26.11.11</span>
-      </div>
-      <p>An editor for color schemes. A scheme sets new values for the light palette and the dark palette of OMN-Go.
-        It can also set the main font and the code font. A color picker sets each color and shows the contrast of
-        each text and background pair. It can set the lightness to meet WCAG AA or AAA.
-        Examine the scheme in the preview, then apply it. You can export and import the schemes.</p>
-      <dl class="omn-facts">
-        <dt>File</dt><dd><code>ColorSchemes.md</code>, 124 KB</dd>
-        <dt>Writes</dt><dd>One marked block in <code>css/omn-go-custom.css</code>. Your own rules in the file stay.</dd>
-        <dt>Keeps data in</dt><dd><code>user_json/omn-go-schemes.json</code>. Git sync moves it with your notes.</dd>
-      </dl>
-      <div class="omn-actions">
-        <a class="omn-btn omn-btn-primary" href="files/ColorSchemes.md" download="ColorSchemes.md"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download</a>
-        <button class="omn-btn" type="button" data-copy="files/ColorSchemes.md"><span class="omn-icon" aria-hidden="true">&#xe14d;</span>Copy text</button>
-        <a class="omn-btn" href="https://github.com/mvbasov/OMNHome/blob/master/docs/pages/files/ColorSchemes.md"><span class="omn-icon" aria-hidden="true">&#xe86f;</span>Read the source</a>
-        <span class="omn-copy-state" aria-live="polite"></span>
-      </div>
-
-      <p id="pastel-amber-hercules">Visit <a href="../themes/">Themes</a> for ready-made schemes,
-        including <a href="../themes/#pastel-amber-hercules">Pastel Amber Hercules</a>,
-        and <a href="../themes/#import">import instructions</a>.</p>
-    </article>
 
     <!-- ===================== Hercules Mono Generator ===================== -->
     <article class="omn-card omn-item" id="hercules-mono-generator">
@@ -124,7 +98,7 @@
       </div>
       <div class="omn-sub">
         <h3>Apply your scheme</h3>
-        <p>In the generator, press <strong>Copy JSON</strong>. Open <a href="#color-schemes">Color schemes</a>,
+        <p>In the generator, press <strong>Copy JSON</strong>. Open the <a href="../add-ons/#color-schemes">Color schemes add-on</a>,
           press <strong>Import schemes</strong> and paste the JSON. Press <span class="omn-icon" aria-hidden="true">&#xe03b;</span>
           <strong>Import the pasted JSON</strong> and confirm. Press <strong>Apply</strong> on the new scheme. Importing replaces any saved scheme with the same name.</p>
       </div>

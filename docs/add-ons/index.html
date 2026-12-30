@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Add-ons — OMN-Go</title>
-<meta name="description" content="Install and manage OMN-Go add-ons. Copy code, switch themes, choose colors and restore styles in older notes.">
+<meta name="description" content="Install and manage OMN-Go add-ons. Copy code, switch themes, edit color schemes, choose colors and restore styles in older notes.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2a2d2f">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" href="../img/icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OMN-Go add-ons">
-<meta property="og:description" content="Install and manage OMN-Go add-ons. Copy code, switch themes, choose colors and restore styles in older notes.">
+<meta property="og:description" content="Install and manage OMN-Go add-ons. Copy code, switch themes, edit color schemes, choose colors and restore styles in older notes.">
 <meta property="og:url" content="https://mvbasov.github.io/OMNHome/add-ons/">
 <meta property="og:image" content="https://mvbasov.github.io/OMNHome/img/og-image.png">
 <script>
@@ -55,6 +55,7 @@
       <a href="#addon-manager">Manager</a>
       <a href="#code-to-clipboard">Code to clipboard</a>
       <a href="#theme-button">Theme button</a>
+      <a href="#color-schemes">Color schemes</a>
       <a href="#color-picker">Color picker</a>
       <a href="#legacy-adapter">Legacy adapter</a>
       <a href="#create">Create an add-on</a>
@@ -63,7 +64,7 @@
       <summary>Install, update or remove</summary>
       <ol>
         <li>Download the Markdown file. On Android, open or share it with OMN-Go. On desktop, open <strong>Incoming notes</strong>, choose <strong>Receive a note</strong>, select the file and press <strong>Import</strong>.</li>
-        <li>Open the received note. Press <strong>Install manager</strong> for the manager or <strong>Install</strong> for an add-on. Confirm the permanent copy. You can also install a received add-on from the manager.</li>
+        <li>Open the received note. For Color schemes, expand <strong>How this page works</strong>. Press <strong>Install manager</strong> for the manager or <strong>Install</strong> for an add-on. Confirm the permanent copy. You can also install a received add-on from the manager.</li>
         <li>Open the installed add-on. Press <strong>Install</strong> for missing resources. Confirm CSS changes after review. For JavaScript, press <strong>Copy JS</strong> and <strong>Edit JS</strong>. Paste at the end on a new line and save.</li>
         <li>Press <strong>Check</strong>. Try the test and copy the example into a note.</li>
       </ol>
@@ -148,6 +149,37 @@
           <summary>How to use it</summary>
           <p>Paste the button from Usage on its own line. Press it to change the theme. Select Auto to follow the system setting.</p>
         </details>
+      </article>
+      <article id="color-schemes">
+        <div class="omn-item-head">
+          <span class="omn-icon" aria-hidden="true">&#xe40a;</span>
+          <h3>Color schemes</h3>
+          <span class="omn-tag" title="Page version">v26.12.1</span>
+        </div>
+        <p>An editor for color schemes. A scheme sets new values for the light palette and the dark palette of OMN-Go.
+          It can also set the main font and the code font. A color picker sets each color and shows the contrast of
+          each text and background pair. It can set the lightness to meet WCAG AA or AAA.
+          Examine the scheme in the preview, then apply it. You can export and import the schemes.</p>
+        <dl class="omn-facts">
+          <dt>File</dt><dd><code>ColorSchemes.md</code> · 148.1 KiB</dd>
+          <dt>Resource</dt><dd>Generated CSS</dd>
+          <dt>Writes</dt><dd>One marked block in <code>css/omn-go-custom.css</code>. Your own rules in the file stay.</dd>
+          <dt>Keeps data in</dt><dd><code>user_json/omn-go-schemes.json</code>. Git sync moves it with your notes.</dd>
+        </dl>
+        <div class="omn-actions" role="group" aria-label="Color schemes">
+          <a class="omn-btn omn-btn-primary" href="files/ColorSchemes.md" download="ColorSchemes.md"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download</a>
+          <button class="omn-btn" type="button" data-copy="files/ColorSchemes.md"><span class="omn-icon" aria-hidden="true">&#xe14d;</span>Copy text</button>
+          <a class="omn-btn" href="https://github.com/mvbasov/OMNHome/blob/master/docs/add-ons/files/ColorSchemes.md"><span class="omn-icon" aria-hidden="true">&#xe86f;</span>Read the source</a>
+          <span class="omn-copy-state" aria-live="polite"></span>
+        </div>
+
+        <p>Open <strong>How this page works</strong> and press <strong>Install</strong>.
+          Open the installed copy and press <strong>Apply</strong> on a scheme.
+          The manager shows <strong>Present</strong> for generated CSS. Use <strong>Check</strong>
+          inside the add-on to compare the applied rules with the selected scheme.</p>
+        <p id="pastel-amber-hercules">Visit <a href="../themes/">Themes</a> for ready-made schemes,
+          including <a href="../themes/#pastel-amber-hercules">Pastel Amber Hercules</a>,
+          and <a href="../themes/#import">import instructions</a>.</p>
       </article>
       <article id="color-picker">
         <div class="omn-item-head">

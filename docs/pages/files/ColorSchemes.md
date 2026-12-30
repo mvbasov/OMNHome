@@ -1,15 +1,80 @@
 Title: OMN-Go color schemes
 Date: 2026-08-23 21:45:00
-Category: Notes
-Tags: CSS, Theme, OMN-Go user
+Category: Tools
+Tags: OMN-Addon, CSS, Theme, OMN-Go user
+FileName: Tools/OMN-Go/add-ons/ColorSchemes
 
 <!--- DESCRIPTION:
-v26.11.11
-Make color schemes for OMN-Go. A scheme sets new values for the light palette and the dark palette of OMN-Go, and it can set the main font and the code font. A color picker of the page sets each color. It shows the contrast of each text and background pair of the color, and it can set the lightness to meet WCAG AA or AAA. Examine the scheme in the preview and in the two palettes, then apply it. The page writes the scheme as one marked block into css/omn-go-custom.css. The page keeps the schemes in user_json/omn-go-schemes.json. Git sync moves this file with your notes. You can export and import the schemes.
+v26.12.1
+Make color schemes for OMN-Go. A scheme sets new values for the light palette and the dark palette of OMN-Go, and it can set the main font and the code font. A color picker of the page sets each color. It shows the contrast of each text and background pair of the color, and it can set the lightness to meet WCAG AA or AAA. Examine the scheme in the preview and in the two palettes, then apply it. The page writes the scheme as one marked block into css/omn-go-custom.css. The page keeps the schemes in user_json/omn-go-schemes.json. Git sync moves this file with your notes. You can export and import the schemes. Open How this page works to install the add-on.
 --->
 
+<!-- OMN-ADDON
+{
+  "format": 2,
+  "id": "color-schemes",
+  "filename": "ColorSchemes",
+  "name": "OMN-Go color schemes",
+  "version": "26.12.1",
+  "description": "Apply light and dark colors and fonts across OMN-Go. Removing the CSS keeps your saved schemes.",
+  "resources": {
+    "css": {
+      "generated": true
+    }
+  },
+  "dependencies": []
+}
+-->
+
 <details class="cs-about">
-<summary><i class="material-icons">info</i> How this page works <span class="cs-version" title="Page version">v26.11.11</span></summary>
+<summary><i class="material-icons">info</i> How this page works <span class="cs-version" title="Page version">v26.12.1</span></summary>
+<div id="oa">
+<div class="oa-bar" role="group" aria-label="Add-on actions"></div>
+<div class="oa-state"><b>v26.12.1</b><span id="oa-page">Checking…</span><span id="oa-css"></span></div>
+<div id="oa-message" role="status" class="oa-msg"></div>
+<a id="oa-installed" class="oa-action" hidden>Open installed page</a>
+<div class="oa-desc">Choose a scheme here, or use Apply on a scheme card below. Removing the CSS keeps your saved schemes.</div>
+<fieldset id="oa-settings">
+<legend>Generated CSS</legend><label>Scheme <select id="oa-scheme"></select></label>
+</fieldset>
+<details id="oa-status"><summary>Status details</summary>
+<div class="oa-report" id="oa-report"></div>
+<div class="oa-info" id="oa-next"></div>
+<div class="oa-actions">
+<button type="button" class="oa-action" data-do="compare" hidden>Show differences</button>
+</div>
+<pre id="oa-diff" hidden></pre>
+</details>
+<details id="oa-test"><summary>Test</summary>
+<p>Check this sample in both themes with the palette buttons below.</p>
+<p><strong>Sample note</strong> · <a href="/Welcome.html">Welcome</a> · <code>example</code></p>
+</details>
+<details id="oa-usage"><summary>Usage</summary>
+<div class="oa-info">Paste this Markdown in another note to see its text, link and code colors.</div>
+<pre><code class="nohighlight" id="oa-example">**Sample note** · [Welcome](/Welcome) · `example`</code></pre>
+<div class="oa-actions"><button type="button" class="oa-action" data-do="example"><i class="material-icons" aria-hidden="true">content_copy</i>Copy example</button></div>
+</details>
+<details><summary>Installation instructions</summary>
+<ol>
+<li>Open the received page in Incoming notes. Press Install to save a permanent copy.</li>
+<li>Open the installed copy. Press Apply on a scheme, or select a scheme in How this page works and press Install. Confirm the CSS change.</li>
+<li>Press Check and try the test.</li>
+</ol>
+<div class="oa-info">If a block already matches, skip that step. To change a block, review any differences and press Update. Remove deletes only the selected block. This affects all pages that use it.</div>
+</details>
+<details id="oa-source-css"><summary>Generated CSS source</summary>
+<div class="oa-actions"><button type="button" class="oa-action" id="oa-copy-css" data-do="copy-css"><i class="material-icons" aria-hidden="true">content_copy</i>Copy CSS</button><a class="oa-action" id="oa-edit-css" href="/css/omn-go-custom.css?edit=true" hidden>Edit CSS</a></div>
+<pre><code class="nohighlight" id="oa-generated"></code></pre>
+</details>
+<details><summary>Changelog</summary>
+<div class="oa-info"><b>26.12.1</b> · Install as a Format 2 add-on. Manage the generated CSS from How this page works.</div>
+</details>
+<details><summary>About</summary>
+<div class="oa-info">OMN-Go color schemes · color-schemes · Format 2</div>
+<div class="oa-info">Tools/OMN-Go/add-ons/ColorSchemes.md<br>CSS · css/omn-go-custom.css</div>
+<div class="oa-info">The five buttons, from left to right, are Install, Check, Update, Remove and Share. Share sends the permanent page.</div>
+</details>
+</div>
 
 OMN-Go keeps each color in one palette at the top of `css/OMN-Go/omn-go-core.css`. Each token has a light value `--omn-light-<token>` and a dark value `--omn-dark-<token>`. The light theme, the dark theme and the auto theme read their colors from these values. This page reads the palette from the core stylesheet when it starts. Thus the editor shows each token of the installed OMN-Go version, with its default value and its comment.
 
@@ -47,6 +112,51 @@ A scheme keeps only the values that differ from the default palette. The page wr
 - <i class="material-icons">restart_alt</i> Set the OMN-Go default color or typography (in the editor)
 
 </details>
+
+<style>
+#oa {margin:0 auto;max-width:42em;padding:0 4px;line-height:1.45;overflow-wrap:anywhere;color:var(--omn-text)}
+#oa [hidden]{display:none!important}
+#oa .oa-bar,#oa .oa-state,#oa .oa-state span,#oa .oa-actions,#oa .oa-action,#oa .oa-example {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#oa .oa-bar,#oa .oa-state {justify-content:center}
+#oa .oa-bar button {display:grid;place-items:center;min-height:42px;width:clamp(39px,14vw,51px);border:1px solid var(--omn-border-strong);color:var(--omn-text-strong);background:var(--omn-bg-surface);border-radius:5px;padding:0}
+#oa .oa-bar button.oa-main {background:var(--omn-accent);color:var(--omn-on-accent);border-color:var(--omn-accent)}
+#oa .oa-bar button[data-do=remove]:enabled {color:var(--omn-danger)}
+#oa button:disabled {opacity:.34;cursor:default}
+#oa button:enabled,#oa summary {cursor:pointer}
+#oa button:enabled:hover {background:var(--omn-bg-hover);color:var(--omn-text-strong)}
+#oa :focus-visible {outline:2px solid var(--omn-accent);outline-offset:2px}
+#oa .oa-state {gap:12px;padding:11px 0;font-size:.875em;border-bottom:1px solid var(--omn-border)}
+#oa .oa-state span {gap:4px}
+#oa .oa-state i,#oa .oa-action i {font-size:19px}
+#oa .oa-good {color:var(--omn-success)}
+#oa .oa-attention {color:var(--omn-accent)}
+#oa .oa-none {color:var(--omn-text-faint)}
+#oa .oa-alert {color:var(--omn-danger)}
+#oa .oa-desc {margin:13px 0}
+#oa details {border-top:1px solid var(--omn-border-soft)}
+#oa summary {font-weight:bold;color:var(--omn-text-heading);padding:10px 0;list-style:none}
+#oa summary::-webkit-details-marker {display:none}
+#oa summary::before {font:20px/1 'Material Icons';content:"chevron_right";vertical-align:middle;margin-right:6px;color:var(--omn-text-muted)}
+#oa details[open] summary::before {content:"expand_more"}
+#oa .oa-label,#oa .oa-report,#oa .oa-info {font-size:.9em;margin:0 0 10px}
+#oa .oa-label {color:var(--omn-text-muted)}
+#oa .oa-report div {display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+#oa .oa-report b {text-align:right}
+#oa .oa-action {display:inline-flex;font:inherit;font-size:.92em;font-weight:bold;border:0;border-radius:4px;text-decoration:none;background:transparent;color:var(--omn-accent);padding:8px 3px;box-shadow:none}
+#oa .oa-actions {margin:0 0 8px;gap:4px 14px}
+#oa pre,#oa .oa-example,#oa pre code {font-family:var(--omn-code-font,monospace);font-size:var(--omn-code-size,.875rem);line-height:1.4;background:var(--omn-code-bg);color:var(--omn-code-text);white-space:pre-wrap;overflow-wrap:anywhere}
+#oa pre,#oa .oa-example,#oa input[type=text] {width:100%;margin:0 0 10px;padding:11px;border:0;box-sizing:border-box;border-radius:4px}
+#oa pre code,#oa .oa-example code {padding:0;background:transparent;color:inherit;font:inherit}
+#oa .oa-example {display:block;text-align:left}
+#oa input[type=text] {background:var(--omn-bg-surface);border:1px solid var(--omn-border-strong);font:inherit;color:var(--omn-text);caret-color:var(--omn-accent)}
+#oa input[type=text]::placeholder {color:var(--omn-text-muted);opacity:1}
+#oa .oa-msg:not(:empty) {padding:5px 8px;margin:6px 0 10px;border-left:3px solid var(--omn-accent);background:var(--omn-bg-inset)}
+#oa ol {padding-left:1.5em;margin-top:0}
+#oa li {margin-bottom:5px}
+#oa .oa-row {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+#oa fieldset {min-width:0;border:1px solid var(--omn-border);border-radius:6px;}
+#oa select {max-width:100%;font:inherit;background:var(--omn-bg-inset);color:var(--omn-text);border:1px solid var(--omn-border);padding:.5rem;}
+</style>
 
 <style>.cs-root { max-width: 62em; }
 .cs-root button:where(:not(.cs-pv-ctl)) { display:inline-flex; align-items:center; justify-content:center; gap:.3rem; box-sizing:border-box; padding:0; min-width:2.4rem; height:2.4rem; font-size:.92rem; line-height:1; border:1px solid var(--omn-border); border-radius:8px; background:var(--omn-bg-surface); color:var(--omn-text); cursor:pointer; transition:background .12s ease, border-color .12s ease, box-shadow .12s ease, transform .08s ease; }
@@ -104,9 +214,9 @@ A scheme keeps only the values that differ from the default palette. The page wr
 .cs-editor-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem; }
 .cs-hidden { display:none; }
 .cs-about { border:1px solid var(--omn-border-soft); border-radius:12px; margin:.4rem 0 1rem; background:var(--omn-bg-surface); box-shadow:0 1px 2px var(--omn-shadow-soft); }
-.cs-about summary, .cs-panel summary { cursor:pointer; padding:.55rem .8rem; color:var(--omn-text-strong); font-weight:600; display:flex; align-items:center; gap:.4rem; }
+.cs-about > summary, .cs-panel summary { cursor:pointer; padding:.55rem .8rem; color:var(--omn-text-strong); font-weight:600; display:flex; align-items:center; gap:.4rem; }
 .cs-version { font-weight:400; font-size:.78rem; color:var(--omn-text-muted); border:1px solid var(--omn-border-soft); border-radius:20px; padding:.04rem .55rem; white-space:nowrap; }
-.cs-about[open] summary { border-bottom:1px solid var(--omn-border-soft); }
+.cs-about[open] > summary { border-bottom:1px solid var(--omn-border-soft); }
 .cs-about[open] { padding-bottom:.2rem; }
 .cs-about > p, .cs-about ul { margin-left:.8rem; margin-right:.8rem; }
 .cs-panel { border:1px solid var(--omn-border-soft); border-radius:10px; margin:.5rem 0; background:var(--omn-bg-surface); box-shadow:0 1px 2px var(--omn-shadow-soft); }
@@ -278,10 +388,6 @@ A scheme keeps only the values that differ from the default palette. The page wr
   'use strict';
   const FILE = 'omn-go-schemes.json';
   const CORE_CSS = '/css/OMN-Go/omn-go-core.css';
-  const CUSTOM_CSS = '/css/omn-go-custom.css';
-  const BLOCK_START = '/* ====OMN-GO-SCHEME-BEGIN==== */';
-  const BLOCK_END = '/* ====OMN-GO-SCHEME-END==== */';
-  const BLOCK_RE = /\s*\/\* ====OMN-GO-SCHEME-BEGIN==== \*\/[\s\S]*?\/\* ====OMN-GO-SCHEME-END==== \*\//;
   const NAME_RE = /OMN-Go scheme:\s*([^*\n]+)/;
   const PALETTES = ['light', 'dark'];
   /* The groups of the editor. A token goes into the first group that matches
@@ -1075,19 +1181,18 @@ A scheme keeps only the values that differ from the default palette. The page wr
     return lines.join('\n');
   }
   function parseBlock(css) {
-    const block = css.match(BLOCK_RE);
-    if (!block) return null;
-    const m = block[0].match(NAME_RE);
+    const m = css.match(NAME_RE);
     if (!m) return null;
     const out = { name: m[1].trim(), light: {}, dark: {} };
     const re = /--omn-(light|dark)-([\w-]+)\s*:\s*([^;]+);/g;
     let t;
-    while ((t = re.exec(block[0])) !== null) out[t[1]][t[2]] = t[3];
-    const grab = (name) => (block[0].match(new RegExp('--' + name + '\\s*:\\s*([^;]+);')) || [])[1];
+    while ((t = re.exec(css)) !== null) out[t[1]][t[2]] = t[3];
+    const grab = (name) => (css.match(new RegExp('--' + name + '\\s*:\\s*([^;]+);')) || [])[1];
     out.font = { main: grab('omn-font'), mainSize: grab('omn-font-size'), code: grab('omn-code-font'), codeSize: grab('omn-code-size') };
     return normalizeScheme(out);
   }
   /* ---- Storage in user_json ---- */
+  let storageReadable = true;
   async function loadSchemes() {
     const res = await fetch('/user_json/' + FILE, { cache: 'no-store' });
     if (res.status === 404) return;
@@ -1098,6 +1203,7 @@ A scheme keeps only the values that differ from the default palette. The page wr
     if (data.active) activeName = data.active;
   }
   async function persistSchemes() {
+    if (!storageReadable) throw new Error('Reload the scheme library before saving.');
     const fd = new FormData();
     fd.append('file',
       new Blob([JSON.stringify({ active: activeName, schemes: mySchemes }, null, 2)],
@@ -1105,59 +1211,11 @@ A scheme keeps only the values that differ from the default palette. The page wr
     const res = await fetch('/api/upload_json', { method: 'POST', body: fd });
     if (!res.ok) throw new Error('the server answered ' + res.status);
   }
-  async function fetchCustomCss() {
-    const res = await fetch(CUSTOM_CSS + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error('the server answered ' + res.status);
-    return res.text();
-  }
-  async function detectApplied() {
-    try {
-      applied = parseBlock(await fetchCustomCss());
-      activeName = applied ? applied.name : null;
-    } catch (_) { /* No file or no connection: keep the stored name. */ }
-  }
-  /* ---- Apply: write css/omn-go-custom.css ---- */
-  async function saveCustomCss(content) {
-    const fd = new FormData();
-    fd.append('name', 'css/omn-go-custom.css');
-    fd.append('content', content);
-    const res = await fetch('/api/save', { method: 'POST', body: fd });
-    if (!res.ok) throw new Error('the server answered ' + res.status);
-  }
-  function bustCustomCss() {
-    const link = document.querySelector('link[href*="omn-go-custom.css"]');
-    if (link) link.href = CUSTOM_CSS + '?v=' + Date.now();
-  }
   async function applyScheme(scheme) {
-    let current = '';
-    try { current = await fetchCustomCss(); } catch (_) { /* The file does not exist yet. */ }
-    const kept = current.replace(BLOCK_RE, '').trim();
-    await saveCustomCss((kept ? kept + '\n\n' : '') + BLOCK_START + '\n' + cssFor(scheme) + '\n' + BLOCK_END + '\n');
-    activeName = scheme.name;
-    applied = deep(scheme);
-    stopPreview();
-    bustCustomCss();
-    try { await persistSchemes(); } catch (err) { console.error('The scheme file is not saved:', err); }
-    say('The scheme "' + scheme.name + '" is applied to all OMN-Go pages.', true);
-    renderLibrary();
+    await addon.apply(scheme);
   }
   async function removeApplied() {
-    let current;
-    try { current = await fetchCustomCss(); } catch (err) {
-      say('The page cannot read css/omn-go-custom.css: ' + err.message);
-      console.error(err);
-      return;
-    }
-    try { await saveCustomCss(current.replace(BLOCK_RE, '').trim() + '\n'); } catch (err) {
-      say('The page cannot remove the scheme: ' + err.message);
-      return;
-    }
-    activeName = null;
-    applied = null;
-    bustCustomCss();
-    try { await persistSchemes(); } catch (err) { console.error(err); }
-    say('The page removed the scheme. OMN-Go uses its default colors.', true);
-    renderLibrary();
+    await addon.apply(null);
   }
   /* ---- Component preview and contrast ---- */
   function pvPalButtons(pal) {
@@ -1486,6 +1544,7 @@ A scheme keeps only the values that differ from the default palette. The page wr
       '</details>';
   }
   function renderLibrary() {
+    addon.refresh();
     const appliedLine = activeName
       ? 'Applied: <strong>' + esc(activeName) + '</strong>'
       : 'No scheme is applied. OMN-Go uses its default colors.';
@@ -1754,6 +1813,428 @@ A scheme keeps only the values that differ from the default palette. The page wr
       say('The typography changed. Save or apply the scheme to keep it.', true);
     }
   });
+  // Share one checked CSS writer between the scheme editor and the add-on controls.
+  const addon = (() => {
+const root = document.getElementById('oa');
+const get = id => root.querySelector('#oa-' + id);
+const action = id => root.querySelector('[data-do="' + id + '"]');
+const files = {css:'css/omn-go-custom.css'};
+const here = window.omnGoCurrentNoteName();
+const index = 'incoming/incoming.md';
+const spec = {"id":"color-schemes","filename":"ColorSchemes","name":"OMN-Go color schemes","resources":{"css":{"generated":true}}};
+const markerFor = kind => 'OMN-' + spec.id.toUpperCase() + '-' + kind.toUpperCase();
+const dest = 'Tools/OMN-Go/add-ons/'+spec.filename+'.md';
+const live = here === dest;
+const incoming = here.startsWith('incoming/') && here !== index && here.endsWith('.md');
+const version = root.querySelector('.oa-state b').textContent.slice(1);
+const processed = 'OMN-Addon-Processed';
+const openLink = get('installed');
+openLink.href = '/' + dest.slice(0,-3) + '.html';
+const bar = root.querySelector('.oa-bar');
+function icon(name, cls = '') {
+  const i = document.createElement('i');
+  i.className = 'material-icons ' + cls;
+  i.setAttribute('aria-hidden','true');
+  i.textContent = name;
+  return i;
+}
+for (const [label, symbol] of [['Install','file_download'],['Check','fact_check'],['Update','update'],['Remove','delete'],['Share','share']]) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.title = label;
+  b.setAttribute('aria-label',label);
+  b.disabled = true;
+  b.dataset.do = label.toLowerCase();
+  b.append(icon(symbol));
+  bar.append(b);
+}
+const message = text => { get('message').textContent = text; };
+function requireOk(ok, reason) {
+  if (!ok) throw Error(reason);
+}
+function header(text) {
+  const pos = text.indexOf('\n\n');
+  requireOk(pos > 0, 'Check the note header block.');
+  return [text.slice(0,pos).split('\n'),text.slice(pos)];
+}
+function tagsOf(lines) {
+  const tags = lines.filter(l => /^Tags:/i.test(l));
+  requireOk(tags.length === 1,'Check the Tags line.');
+  return tags[0].slice(5).split(',').map(t => t.trim()).filter(Boolean);
+}
+function manifest(text) {
+  const found = Array.from(text.matchAll(/\x3c!-- OMN-ADDON\s+([\s\S]*?)-->/g));
+  requireOk(found.length===1,'The page must contain one add-on manifest.');
+  const m=JSON.parse(found[0][1]);
+  requireOk(m && m.format===2 && m.id===spec.id && m.filename===spec.filename &&
+    typeof m.version==='string' && /^\d{1,8}\.\d{1,8}\.\d{1,8}$/.test(m.version) &&
+    tagsOf(header(text)[0]).includes('OMN-Addon'),'Check the page ID, version and tags.');
+  return m;
+}
+function sourcesMatch(text) {
+  const m=manifest(text);
+  return m.version===version && Object.keys(m.resources).length===1 &&
+    m.resources.css?.generated===true;
+}
+function compare(a,b) {
+  const x = a.split('.').map(Number), y = b.split('.').map(Number);
+  return x[0]-y[0] || x[1]-y[1] || x[2]-y[2];
+}
+function canonical(text, mode) {
+  const [lines,body] = header(text);
+  const tags = tagsOf(lines).filter(t => t !== processed);
+  if (mode === 'tag') tags.push(processed);
+  const out = [];
+  for (const line of lines) {
+    if (mode !== 'tag' && /^(Imported|Modified|FileName):/i.test(line)) continue;
+    out.push(/^Tags:/i.test(line) ? 'Tags: ' + tags.join(', ') : line);
+  }
+  if (mode === 'install') out.push('FileName: ' + dest.slice(0,-3));
+  return out.join('\n') + body;
+}
+function withoutStamp(text) {
+  const [lines,body] = header(text);
+  return lines.filter(l => !/^Modified:/i.test(l)).join('\n') + body;
+}
+async function request(path, options = {}) {
+  const res = await fetch(path,{cache:'no-store', redirect:'error', ...options});
+  if (res.status === 403 || res.status === 401) throw Error('This operation needs admin access.');
+  return res;
+}
+async function readNote(name) {
+  const q = '?name=' + encodeURIComponent(name);
+  // A read through /api/note can create an empty note. Check that the note exists first.
+  const test = await request('/api/export/note' + q);
+  if (test.status === 404) return null;
+  requireOk(test.ok && /^text\/markdown/i.test(test.headers.get('content-type') || ''),'Cannot check ' + name);
+  await test.text();
+  const res = await request('/api/note' + q);
+  requireOk(res.ok && !/text\/html/i.test(res.headers.get('content-type') || ''),'Cannot read ' + name);
+  return (await res.text()).replace(/\r\n?/g,'\n');
+}
+async function saveNote(name,before,after) {
+  requireOk([dest,here,index].includes(name) && incoming, 'Invalid page location.');
+  requireOk(await readNote(name) === before, name + ' changed. Press Check and try again.');
+  if (before === after) return;
+  const res = await request('/api/save',{method:'POST',body:new URLSearchParams({name,content:after})});
+  requireOk(res.ok && (await res.text()).trim() === 'Saved','Cannot confirm the save of ' + name);
+  const saved = await readNote(name);
+  requireOk(saved && withoutStamp(saved) === withoutStamp(after),'Cannot verify ' + name + '. Press Check.');
+}
+function markIndex(text) {
+  requireOk(text,'Cannot find the Incoming notes page.');
+  const lines = text.split('\n');
+  const target = here.slice('incoming/'.length,-3);
+  const matches = [];
+  lines.forEach((line,i) => {
+    const m = line.match(/^\s*[*+-]\s+.*?\]\(([^)]+)\)/);
+    if (!m) return;
+    let name;
+    try { name = decodeURIComponent(m[1]); } catch (_) { return; }
+    if (name === target || name === target+'.html' || name === target+'.md') matches.push(i);
+  });
+  requireOk(matches.length === 1,'Check the link to this copy on the Incoming notes page. Then press Check and retry.');
+  const i = matches[0], suffix = ' · [✓ Installed ' + version + '](/' + dest.slice(0,-3) + '.html)';
+  if (!lines[i].includes(suffix)) {
+    requireOk(!lines[i].includes(' · [✓ '),'The incoming link already has a different mark. Review it first.');
+    lines[i] += suffix;
+  }
+  return lines.join('\n');
+}
+async function inspectPage() {
+  requireOk(live || incoming,'Receive this note through Incoming notes, or save it as ' + dest);
+  const source = await readNote(here);
+  requireOk(source && sourcesMatch(source),'The page changed. Reload it before you continue.');
+  if (live) return {state:'Installed',source};
+  const old = await readNote(dest);
+  const done = tagsOf(header(source)[0]).includes(processed);
+  if (old === null) return {state:'Incoming',source,old,op:'install',label:'Install page'};
+  const previous = manifest(old).version;
+  const order = compare(version,previous);
+  const same = canonical(source) === canonical(old);
+  const base = {source,old,previous};
+  if (done) {
+    const idx = await readNote(index);
+    const lineOk = idx && markIndex(idx) === idx;
+    if (lineOk) return {...base,state:'Processed'};
+    return {...base,state:'Index incomplete',op:'install',label:'Repair index',repair:true};
+  }
+  if (same) return {...base,state:'Already installed',op:'install',label:'Mark as processed',same};
+  if (order === 0) return {...base,state:'Version conflict'};
+  if (order < 0) return {...base,state:'Older copy'};
+  return {...base,state:'Update available',op:'update',label:'Update page'};
+}
+async function processPage(p) {
+  const explanation = p.repair ? 'Restore the installation mark on the Incoming notes page.' :
+    p.same ? 'The permanent page already matches this copy. Mark the received copy as processed.' :
+    (p.old ? 'Replace v' + p.previous + ' and its local edits with v' + version + '?' : 'Save a permanent copy in Tools/OMN-Go/add-ons/?') +
+    '\n\nThe received note stays in Incoming notes. This step leaves the custom files unchanged.';
+  const choice = await window.omnDialog({title:p.label,text:explanation,buttons:[
+    {label:p.label,value:'yes',danger:!!p.old && !p.same && !p.repair},{label:'Cancel',value:'no',cancel:true,default:true}]});
+  if (choice.value !== 'yes') return;
+  requireOk(await readNote(here) === p.source,'The incoming note changed. Reload this page.');
+  const idx = await readNote(index);
+  const next = markIndex(idx);
+  requireOk(await readNote(dest) === p.old,'The permanent page changed. Press Check.');
+  if (!p.repair) {
+    if (!p.same) await saveNote(dest,p.old,canonical(p.source,'install'));
+    const verified = await readNote(dest);
+    requireOk(verified && canonical(verified) === canonical(p.source),'The permanent page differs. Press Check.');
+    await saveNote(here,p.source,canonical(p.source,'tag'));
+  }
+  await saveNote(index,idx,next);
+  await check(false);
+  message(p.repair ? 'The index link is correct.' : 'Page installed. Open the installed page to check the resources.');
+}
+let snapshot, busy = false, first = true;
+function badge(where,symbol,cls,text) {
+  const box = get(where);
+  box.textContent = '';
+  box.append(icon(symbol,cls),document.createTextNode(text));
+}
+function report(key,value) {
+  const row = document.createElement('div'), label = document.createElement('b');
+  label.textContent = value;
+  row.append(document.createTextNode(key), label);
+  get('report').append(row);
+}
+function controls(enabled,primary) {
+  for (const b of bar.children) {
+    b.disabled = !enabled.includes(b.dataset.do);
+    b.classList.toggle('oa-main',b.dataset.do === primary && !b.disabled);
+  }
+}
+async function copy(text) {
+  await window.omnGoCopyText(text);
+  window.omnNotice('Copied');
+}
+async function confirmAction(title,text,label,danger=false) {
+  const choice = await window.omnDialog({title,text,buttons:[
+    {label,value:'yes',danger},{label:'Cancel',value:'no',cancel:true,default:true}]});
+  return choice.value === 'yes';
+}
+async function custom(k) {
+  const res = await request('/'+files[k]+'?t='+Date.now());
+  requireOk(res.ok && !/text\/html/i.test(res.headers.get('content-type')||''),'Cannot read '+files[k]);
+  const text = await res.text();
+  requireOk(!/^\s*</.test(text),'Unexpected content in '+files[k]);
+  return text;
+}
+function inspect(r,text) {
+  const {start,end,marker,block} = r;
+  const i=text.indexOf(start), j=text.indexOf(end);
+  const hits=text.split(marker+'-BEGIN').length+text.split(marker+'-END').length-2;
+  const issue = state=>({state,tone:'error'});
+  if (hits>2) return issue('Duplicate markers');
+  if (hits!==text.split(marker+'-').length-1) return issue('Damaged markers');
+  if (hits && (hits!==2 || i<0 || j<=i)) return issue('Damaged markers');
+  const stop = j+end.length;
+  if (i>=0 && (text.slice(text.lastIndexOf('\n',i-1)+1,i).trim() || text.slice(stop).split('\n',1)[0].trim())) return issue('Check marker lines');
+  const outside = i<0 ? text : text.slice(0,i)+text.slice(stop);
+  if (signatures[r.kind] && outside.includes(signatures[r.kind])) return issue('Unmarked code');
+  if (i>=0 && /[\w-]+-(?:BEGIN|END)\b/.test(text.slice(i+start.length,j))) return issue('Nested markers');
+  if (i<0) {
+    if (outside.includes(block.slice(start.length,-end.length).trim()) && block.slice(start.length,-end.length).trim()) return issue('Unmarked code');
+    return {state:'Missing',tone:'muted',op:'Add'};
+  }
+
+  const actual=text.slice(i,stop);
+  if (actual.replace(/\r\n?/g,'\n')!==block) return {state:'Different',tone:'warn',op:'Update',actual,i,stop};
+  return {state:'Installed',tone:'good',actual,i,stop};
+}
+async function cssChange(item,r,remove) {
+  requireOk(!document.querySelector('#csRoot [data-act="save"]') || !busy,'Finish editing the scheme before changing CSS here.');
+  const file=files.css;
+  const before=await custom('css');
+  const info=inspect(r,before);
+  requireOk(info.state===r.info.state && info.actual===r.info.actual && (remove ? info.actual : info.op),'The CSS changed.');
+  const label=remove?'Remove CSS':info.op+' CSS';
+  const eol=before.includes('\r\n')?'\r\n':'\n';
+  const replacement=r.block.replace(/\n/g,eol);
+  const after = info.actual ? before.slice(0,info.i)+(remove?'':replacement)+before.slice(info.stop) :
+    before+(before && !before.endsWith('\n')?eol:'')+replacement+eol;
+  const text=(remove?item.m.name:r.scheme.name)+'\n\n'+(remove?'Remove this marked block from all pages?':info.actual?'Replace this marked block and its local edits?':'Add this marked block to the custom CSS file?')+'\n\n'+r.marker;
+  if (!await confirmAction(label,text,label,!!info.actual)) return;
+  requireOk(await readNote(item.path)===item.text && await custom('css')===before,'The page or CSS changed.');
+  const res=await request('/api/save',{method:'POST',body:new URLSearchParams({name:file,content:after})});
+  requireOk(res.ok && (await res.text()).trim()==='Saved' && await custom('css')===after,'Cannot verify the CSS. Inspect the file in the editor.');
+  const sheet=document.querySelector('link[href*="omn-go-custom.css"]');
+  if (sheet) sheet.href='/'+file+'?t='+Date.now();
+  stopPreview();
+  previousCSS=undefined;
+  await check(false);
+  let result=remove?'The scheme was removed.':'Applied '+r.scheme.name+'.';
+  try { await persistSchemes(); } catch (e) { result+=' Could not save the active name. '+e.message; }
+  draft=null;
+  renderLibrary();
+  say(result,true);
+  message(result);
+}
+const signatures={"css":"/* OMN-Go scheme:"};
+const picker=get('scheme');
+function options(name=picker.value || activeName) {
+  const names=new Set([...mySchemes,...EXAMPLES].map(s=>s.name));
+  if (applied) names.add(applied.name);
+  picker.replaceChildren(new Option('Choose a scheme',''));
+  for (const n of names) picker.add(new Option(n,n));
+  picker.value=names.has(name)?name:'';
+}
+function resource(scheme) {
+  const marker=markerFor('css');
+  const start='/* ===='+marker+'-BEGIN==== */', end='/* ===='+marker+'-END==== */';
+  const body=scheme ? cssFor(scheme) : '';
+  requireOk(!/[\w-]+-(?:BEGIN|END)\b/.test(body),'Check the scheme name and fonts for nested markers.');
+  return {kind:'css',marker,start,end,block:[start,body,end].join('\n'),empty:!scheme,scheme};
+}
+async function apply(scheme) {
+  requireOk(live,'Open How this page works and install the page first. Then open the installed copy.');
+  const page=await inspectPage();
+  const r=resource(scheme);
+  r.info=inspect(r,await custom('css'));
+  requireOk(r.info.tone!=='error',r.info.state+'. Check css/omn-go-custom.css.');
+  if (scheme && r.info.state==='Installed') {
+    previousCSS=undefined;
+    stopPreview();
+    await check(false);
+    renderLibrary();
+    say('This scheme is already applied.',true);
+    return;
+  }
+  requireOk(scheme || r.info.actual,'No scheme is applied.');
+  await cssChange({m:spec,path:here,text:page.source},r,!scheme);
+}
+let previousCSS;
+async function check(expand) {
+  snapshot=null;
+  get('test').inert=true;
+  controls([],null);
+  message('');
+  get('report').replaceChildren();
+  get('next').textContent='';
+  get('diff').hidden=true;
+  action('compare').hidden=true;
+  const page=await inspectPage();
+  const ok=live || page.state==='Processed';
+  badge('page',ok?'check_circle':page.op?'download':'warning',ok?'oa-good':'oa-attention','Page');
+  report('Page',page.state);
+  openLink.hidden=!page.old;
+  const enabled=['check'];
+  if (page.op) enabled.push(page.op);
+  if (live) enabled.push('share');
+  const list=[], diffs=[];
+  for (const [kind,v] of Object.entries(spec.resources)) {
+    const key='CSS';
+    const text=await custom(kind);
+    const current=inspect(resource(null),text);
+    applied=current.actual ? parseBlock(current.actual) : null;
+    activeName=applied?.name || null;
+    options(previousCSS===text ? picker.value : activeName);
+    previousCSS=text;
+    const r=resource(findScheme(picker.value) || (picker.value===activeName ? applied : null));
+    list.push(r);
+    get('generated').textContent=r.empty ? 'Choose a scheme to generate CSS.' : r.block;
+    const info=r.info=inspect(r,text);
+    if (r.empty && info.tone!=='error') {
+      delete info.op;
+      info.state=info.actual?'Choose a scheme to compare':'Missing';
+      info.tone=info.actual?'warn':'muted';
+    }
+    const installed=info.state==='Installed';
+    const missing=info.state==='Missing';
+    badge(kind,installed?'check_circle':missing?'radio_button_unchecked':info.op?'update':'warning',
+      installed?'oa-good':missing?'oa-none':info.op?'oa-attention':'oa-alert',key);
+    report(key,info.state);
+    get('edit-'+kind).hidden=!live;
+    get('copy-'+kind).disabled=!!r.empty;
+    if (!r.empty && info.op==='Update') diffs.push('Current '+key+'\n'+info.actual+'\n\nPage '+key+'\n'+r.block);
+    if (live && info.op) enabled.push(missing?'install':'update');
+    if (live && info.actual) enabled.push('remove');
+  }
+  snapshot={page,list};
+  const ready=list.every(r=>r.info.state==='Installed');
+  const attention=list.some(r=>r.info.tone==='error'||r.info.tone==='warn');
+  const primary=enabled.includes('update')?'update':enabled.includes('install')?'install':'';
+  controls(enabled,primary);
+  get('diff').textContent=diffs.join('\n\n');
+  action('compare').hidden=!diffs.length;
+  action('compare').textContent='Show differences';
+  get('next').textContent=!live ? (page.op ? page.label+' to continue.' : page.old?'Open the installed page to manage its resources.':'Check the destination.') :
+    ready?'The installed blocks match this page.':
+    list.some(r=>r.info.tone==='error')?'Check the file in the editor. Resolve any code or marker conflicts first.':
+    list.some(r=>r.empty)?'Choose a scheme above or use Apply on a scheme card.':
+    diffs.length?'Review the differences before you replace local changes.':
+    'Press Install to add the missing resources.';
+  if (first || expand || attention || !ready) get('status').open=expand || attention || !ready || !ok;
+  get('test').open=ready;
+  get('usage').open=ready;
+  get('test').inert=!ready;
+  get('test').querySelectorAll('button').forEach(b=>b.disabled=!ready);
+  first=false;
+  get('test').dispatchEvent(new Event('checked'));
+}
+async function run(op) {
+  if (op==='start-check'||op==='check'||op==='settings') return check(op==='check');
+  if (op==='compare') {
+    get('diff').hidden=!get('diff').hidden;
+    action('compare').textContent=get('diff').hidden?'Show differences':'Hide differences';
+    return;
+  }
+  if (op.startsWith('example')) return copy(get(op).textContent);
+  requireOk(snapshot,'Press Check and try again.');
+  const {page,list}=snapshot;
+  if (op.startsWith('copy-')) return copy(list.find(r=>r.kind===op.slice(5)).block);
+  if (!live) {
+    requireOk(page.op===op,'Open the installed page.');
+    return processPage(page);
+  }
+  requireOk(await readNote(here)===page.source,'The page changed. Reload this page.');
+  if (op==='share') return window.omnGoSendNote(dest);
+  const remove=op==='remove';
+  const r=list[0];
+  requireOk(remove ? r.info.actual : !r.empty && r.info.op===(op==='install'?'Add':'Update'),'Press Check and try again.');
+  return cssChange({m:spec,path:here,text:page.source},r,remove);
+}
+async function dispatch(op) {
+  if (busy) return;
+  busy=true;
+  bar.setAttribute('aria-busy','true');
+  const settings=get('settings');
+  if (settings) settings.disabled=true;
+  try {
+    await run(op);
+  } catch (e) {
+    if (!snapshot) {
+      controls(['check'],'check');
+      badge('page','error','oa-alert','Check failed');
+      get('status').open=true;
+    }
+    if (op==='install'||op==='update'||op==='remove') {
+      try { await check(true); } catch (_) { controls(['check'],'check'); }
+    }
+    message(e.message || String(e));
+    get('message').scrollIntoView({block:'nearest'});
+  } finally {
+    busy=false;
+    if (settings) settings.disabled=false;
+    bar.removeAttribute('aria-busy');
+  }
+}
+root.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-do]');
+  if (b && !b.disabled) dispatch(b.dataset.do);
+});
+get('settings')?.addEventListener('change',()=>dispatch('settings'));
+window.addEventListener('pageshow',e=>{ if (e.persisted) dispatch('check'); });
+function refresh() {
+  const prior=snapshot?.list[0];
+  options();
+  if (prior && !busy) {
+    const current=findScheme(picker.value) || (picker.value===activeName ? applied : null);
+    if (resource(current).block!==prior.block) dispatch('settings');
+  }
+}
+return {start:()=>dispatch('start-check'),apply,refresh};
+  })();
   (async () => {
     await loadPalette();
     for (let i = 0; i < EXAMPLES.length; i++) {
@@ -1772,9 +2253,10 @@ A scheme keeps only the values that differ from the default palette. The page wr
     try {
       await loadSchemes();
     } catch (err) {
+      storageReadable = false;
       say('The page cannot read user_json/' + FILE + ': ' + err.message);
     }
-    await detectApplied();
+    await addon.start();
     renderLibrary();
   })().catch((err) => {
     root.innerHTML = '<p class="cs-empty">The page cannot start: ' + esc(err.message) + '. Look in the JS console.</p>';

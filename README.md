@@ -70,15 +70,15 @@ Keep the original JPEG URLs available for existing links.
 
 Keep the distribution name stable in `docs/add-ons/files/`. Update the version,
 size, resource description and source links in `docs/add-ons/index.html`.
-Use the same article ID for links from the home page. Keep the three original
-download URLs working by copying ThemeButton.md, ColorPicker.md and
+Use the same article ID for links from the home page. Keep the four original
+download URLs working by copying ColorSchemes.md, ThemeButton.md, ColorPicker.md and
 LegacyPageAdapter.md to `docs/pages/files/` after each change. These copies
 must match the canonical files byte for byte. The old page anchors forward
 to the corresponding add-ons and also work as links without JavaScript.
 
 ## Add a theme
 
-1. On the Color schemes page in OMN-Go, export the schemes, and keep only the
+1. In the Color schemes add-on in OMN-Go, export the schemes, and keep only the
    scheme that you want in the `schemes` list. Remove `"active"`.
 2. Save it as `docs/pages/files/schemes/<name>.json`.
 3. Copy a theme article in `docs/themes/index.html`. Update the id, title,
