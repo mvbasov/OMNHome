@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create an OMN-Go add-on</title>
-<meta name="description" content="Make a tool that works across notes. Build a Format 2 add-on with CSS, JavaScript or generated styles and test it with Add-on Manager.">
+<meta name="description" content="Make a tool that works across notes. Build a Format 3 add-on with CSS, JavaScript or generated styles and test it with Add-on Manager.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2a2d2f">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" href="../img/icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Create an OMN-Go add-on">
-<meta property="og:description" content="Make a tool that works across notes. Build a Format 2 add-on with CSS, JavaScript or generated styles and test it with Add-on Manager.">
+<meta property="og:description" content="Make a tool that works across notes. Build a Format 3 add-on with CSS, JavaScript or generated styles and test it with Add-on Manager.">
 <meta property="og:url" content="https://mvbasov.github.io/OMNHome/add-ons/create.html">
 <meta property="og:image" content="https://mvbasov.github.io/OMNHome/img/og-image.png">
 <script>
@@ -46,7 +46,7 @@
   <div class="omn-wrap">
     <div class="omn-crumbs"><a href="../">Home</a> / <a href="./">Add-ons</a> / Create</div>
     <h1>Create an OMN-Go add-on</h1>
-    <p>Make a tool that works across notes. Build a Format 2 add-on with CSS, JavaScript or generated styles and test it with Add-on Manager.</p>
+    <p>Make a tool that works across notes. Build a Format 3 add-on with CSS, JavaScript or generated styles and test it with Add-on Manager.</p>
   </div>
 </section>
 <section class="omn-section omn-author-guide" aria-label="Authoring guide">
@@ -62,75 +62,35 @@
         <details open>
           <summary>On this page</summary>
           <ol>
-          <li><a href="#understand-format-2">Understand Format 2</a></li>
+          <li><a href="#understand-format-3">Understand Format 3</a></li>
           <li><a href="#prepare-the-files">Prepare the files</a></li>
-          <li><a href="#build-the-note">Build the note</a></li>
-          <li><a href="#preserve-the-installation-workflow">Preserve the installation workflow</a></li>
-          <li><a href="#variants-and-optional-files">Variants and optional files</a></li>
-          <li><a href="#generated-css-example">Generated CSS example</a></li>
-          <li><a href="#verify-a-distribution">Verify a distribution</a></li>
+          <li><a href="#generated-css">Generated CSS</a></li>
+          <li><a href="#build-and-verify">Build and verify</a></li>
           <li><a href="#use-these-instructions-as-a-skill">Use these instructions as a skill</a></li>
           </ol>
         </details>
       </nav>
       <article class="omn-doc">
-<p>An add-on makes a feature available to other notes. Its own Markdown page installs the feature, checks the installed code and provides a working example. For a tool used only inside one note, follow the <a href="../pages/create.html">page guide</a>.</p>
-<p>Build a <strong>Detail switch</strong> that opens or closes every disclosure in a section. You will need Python 3 and the <a href="files/create-omn-go-addon.zip">add-on skill package</a> for the automated builder. Node.js enables additional syntax checks. The resulting note runs without those tools.</p>
-<h2 id="understand-format-2">Understand Format 2</h2>
-<p>Choose a unique, stable ID, an ASCII filename stem and a three-part numeric version. For this example the builder creates a distribution called <code>DetailSwitch-1.0.0.md</code>. A received copy opens under <code>incoming/</code>. The installed page is <code>md/Tools/OMN-Go/add-ons/DetailSwitch.md</code>.</p>
-<p>The first blank line ends the note header. Keep the description and manifest inside literal HTML comments. Here is the beginning of the generated page.</p>
-<pre><code class="language-markdown">Title: Detail switch
-Category: Tools
-Tags: OMN-Addon, Tools
-FileName: Tools/OMN-Go/add-ons/DetailSwitch
-
-&lt;!--- DESCRIPTION:
-v1.0.0
-Open or close all details in one section of a note.
----&gt;
-
-&lt;!-- OMN-ADDON
-{
-  &quot;format&quot;: 2,
-  &quot;id&quot;: &quot;detail-switch&quot;,
-  &quot;name&quot;: &quot;Detail switch&quot;,
-  &quot;filename&quot;: &quot;DetailSwitch&quot;,
-  &quot;version&quot;: &quot;1.0.0&quot;,
-  &quot;description&quot;: &quot;Open or close all details in one section of a note.&quot;,
-  &quot;resources&quot;: { &quot;css&quot;: {}, &quot;js&quot;: {} },
-  &quot;dependencies&quot;: []
-}
---&gt;
-</code></pre>
-<p>Keep the manager independent of individual add-ons. It discovers pages by the <code>OMN-Addon</code> tag and derives block names from the ID and resource type. Keep function names, checks and marker definitions out of the manifest. Declare only resources you supply. Leave dependencies empty.</p>
-<ul>
-<li><strong>Static CSS or JS.</strong> Use <code>{}</code> for each resource. Keep each complete source block in the page once. The manager reports <strong>Installed</strong> when the marked source matches.</li>
-<li><strong>Generated CSS.</strong> Use <code>&quot;css&quot;: {&quot;generated&quot;:true}</code>. The manager reports <strong>Present</strong> when it finds the block. The add-on itself regenerates the rules, verifies their contents and handles changes.</li>
-<li><strong>Unknown types.</strong> Manager 2 reports <strong>Unsupported</strong> and continues to manage recognized types. The included generator supports CSS and JavaScript.</li>
-</ul>
+<p>A Format 3 add-on is one Markdown note. Install <a href="../add-ons/#addon-manager">Add-on Manager</a> first on OMN-Go v26.12.7 or later. For a tool used in one note only, see the <a href="../pages/create.html">page guide</a>.</p>
+<h2 id="understand-format-3">Understand Format 3</h2>
+<p>Use the <a href="files/create-omn-go-addon.zip">authoring package</a> with Python 3 and Node.js. The manager reads the OMN-Addon tag and the JSON comment in each note. Keep the ID and filename stable across releases. Increase the version for every published change. The core field specifies the minimum compatible library version. Never add your ID to Manager.</p>
+<p>Manager installs Core in <code>js/omn-go-addons.js</code> and a small shared loader in <code>js/omn-go-custom.js</code>. A call to <code>await omnAddon(&#39;color-picker&#39;, &#39;#FF0000&#39;, options)</code> loads <code>js/add-ons/color-picker.js</code> once per page and returns the default function&#39;s result. The loader shares concurrent imports. A missing module opens a dialog and returns null. Use <code>data-omn-addon=&quot;theme-button&quot;</code> to load on page startup and run an optional exported <code>init()</code> once. Ordinary notes do not load Core.</p>
+<p>Core supplies Check, Share, Install, Update and Remove. It verifies the complete module file and the matching block in <code>css/omn-go-custom.css</code>. Leave these operations to Core. Use OMN-Go theme tokens and keep functional sample colors intact. Preserve other files, settings and unrelated CSS. Never request deletion permission in a note script.</p>
 <h2 id="prepare-the-files">Prepare the files</h2>
-<p>Extract the ZIP. Keep the template and scripts together. Create a separate working directory and put the following five files in a folder named <code>recipe</code> inside it. The generator provides the user interface, marker lines, installation logic and editor controls.</p>
-<p>Use one folder per add-on. These files are local inputs to <code>scripts/addon.py build</code>. Only the resulting Markdown goes into OMN-Go. Treat the inputs as code. Review any supplied script before using it. Do not put credentials, remote dependencies or automatic changes on page load into the note.</p>
-<h3>Example with CSS and JS</h3>
-<p><code>addon.json</code> is a build recipe. The builder creates the smaller Format 2 manifest itself.</p>
+<p>Create a folder named <code>DetailSwitch</code>. Put the following files inside. These files are local inputs to <code>scripts/addon.py build</code>. Only the resulting Markdown goes into OMN-Go. Treat the inputs as code. Review any supplied script before using it. Do not put credentials, remote dependencies or automatic changes on page load into the note.</p>
+<h3>Detail switch</h3>
+<p><code>addon.json</code> is a build recipe. The builder creates the smaller Format 3 manifest itself.</p>
 <pre><code class="language-json">{
   &quot;id&quot;: &quot;detail-switch&quot;,
   &quot;filename&quot;: &quot;DetailSwitch&quot;,
   &quot;name&quot;: &quot;Detail switch&quot;,
   &quot;version&quot;: &quot;1.0.0&quot;,
   &quot;description&quot;: &quot;Open or close all details in one section of a note.&quot;,
-  &quot;tags&quot;: [&quot;Tools&quot;],
-  &quot;usage&quot;: &quot;Paste this section in a note. Replace its headings and contents.&quot;,
-  &quot;ready&quot;: &quot;typeof window.omnDetailSwitch === &#39;function&#39;&quot;,
-  &quot;signatures&quot;: {
-    &quot;css&quot;: &quot;.ds-switch &gt; button&quot;,
-    &quot;js&quot;: &quot;window.omnDetailSwitch =&quot;
-  },
-  &quot;change&quot;: &quot;Control the details in one section.&quot;
+  &quot;tags&quot;: [&quot;Tools&quot;]
 }
 </code></pre>
 <p><code>custom.css</code> contains bare rules. Scope them to the feature, including media queries. Use <code>--omn-*</code> variables for interface colors. Preserve meaningful color data such as a selected swatch.</p>
-<pre><code class="language-css">.ds-switch &gt; button {
+<pre><code class="language-css">.omn-detail-switch &gt; button {
   background: var(--omn-bg-surface);
   color: var(--omn-text);
   border: 1px solid var(--omn-border-strong);
@@ -139,71 +99,51 @@ Open or close all details in one section of a note.
   padding: 6px 12px;
 }
 </code></pre>
-<p><code>custom.js</code> contains classic JavaScript. Isolate helpers with a closure or block. Make the entry point unique. Avoid module imports and global lexical declarations.</p>
-<pre><code class="language-js">window.omnDetailSwitch = function (button) {
-  const section = button.closest(&#39;.ds-switch&#39;);
+<p><code>custom.js</code> exports one default function. Keep helpers private to the module. Avoid global side effects.</p>
+<pre><code class="language-js">export default function toggle(button) {
+  const section = button.closest(&#39;.omn-detail-switch&#39;);
   if (!section) return;
   const items = Array.from(section.querySelectorAll(&#39;details&#39;));
   const open = items.some(item =&gt; !item.open);
   items.forEach(item =&gt; { item.open = open; });
 };
 </code></pre>
-<p>Save the next snippet in both <code>test.html</code> and <code>usage.txt</code>. The first is a working test. The second is the example a reader copies. Do not add a redundant copy icon in the test. The usage section already provides Copy example.</p>
-<pre><code class="language-html">&lt;div class=&quot;ds-switch&quot;&gt;
-&lt;button type=&quot;button&quot; onclick=&quot;window.omnDetailSwitch(this)&quot;&gt;Toggle all&lt;/button&gt;
+<p><code>test.html</code> contains working HTML. For this example use the same content in <code>usage.txt</code>, which contains literal Markdown or HTML copied into a user&#39;s note. Do not add a redundant copy icon in the test. The usage section already provides Copy example.</p>
+<pre><code class="language-html">&lt;div class=&quot;omn-detail-switch&quot;&gt;
+&lt;button type=&quot;button&quot; onclick=&quot;omnAddon(&#39;detail-switch&#39;,this)&quot;&gt;Toggle all&lt;/button&gt;
 &lt;details&gt;&lt;summary&gt;First&lt;/summary&gt;One&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Second&lt;/summary&gt;Two&lt;/details&gt;
 &lt;/div&gt;
 </code></pre>
-<h2 id="build-the-note">Build the note</h2>
-<p>Set <code>SKILL</code> to the extracted folder containing <code>SKILL.md</code> and <code>WORK</code> to the parent of <code>recipe</code>. Run these commands in a shell.</p>
-<pre><code class="language-sh">python3 &quot;$SKILL/scripts/addon.py&quot; build &quot;$WORK/recipe&quot; --out &quot;$WORK/out&quot;
-python3 &quot;$SKILL/scripts/addon.py&quot; check &quot;$WORK/out/DetailSwitch-1.0.0.md&quot;
+<h2 id="generated-css">Generated CSS</h2>
+<p>For configurable CSS replace <code>custom.css</code> with <code>generate.js</code>. Keep <code>custom.js</code> only if the feature needs it. The builder also accepts <code>settings.html</code>. Avoid blank lines inside raw HTML and use unique IDs. For example, put <code>&lt;input id=&quot;oa-size&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;6&quot; value=&quot;2&quot;&gt;</code> in a label in settings.html and supply this generator.</p>
+<pre><code class="language-js">function generate(r, text, reset) {
+  const input = get(&#39;size&#39;);
+  const begin = text.indexOf(r.start), end = text.indexOf(r.end);
+  if (reset &amp;&amp; begin &gt;= 0 &amp;&amp; end &gt; begin) {
+    const saved = text.slice(begin, end).match(/border-width: ([1-6])px/);
+    if (saved) input.value = saved[1];
+  }
+  if (!/^[1-6]$/.test(input.value)) throw Error(&#39;Choose a width from 1 to 6.&#39;);
+  const rule = &#39;.omn-detail-switch &gt; button { border-width: &#39; + input.value + &#39;px; }&#39;;
+  r.block = [r.start, rule, r.end].join(&#39;\n&#39;);
+}
 </code></pre>
-<p>The builder refuses to overwrite a file. Use a fresh output folder for a new build. Only distribute the resulting Markdown note. To try the example, import it in OMN-Go, press Install and open the installed copy. Add CSS, then copy and paste the JavaScript into the internal editor. Save, press Check and use Toggle all in Test. Both details should open together and close on the next press.</p>
-<h2 id="preserve-the-installation-workflow">Preserve the installation workflow</h2>
-<p>Use the packaged template as the reference if you adapt an existing page. Keep <strong>Install</strong>, <strong>Check</strong>, <strong>Update</strong>, <strong>Remove</strong> and <strong>Share</strong> in that order. Show the version and the status of the page and its declared resources. Use the active theme, accessible labels and OMN-Go dialogs. Run a read-only check on open. Show a realistic test and an example that readers can copy into another note.</p>
-<ol>
-<li>Make each add-on work independently of the manager. Verify the installed copy before tagging the received note <code>OMN-Addon-Processed</code> and marking its row in <code>incoming/incoming.md</code>. Share the permanent note.</li>
-<li>Keep CSS changes inside the marked block in <code>css/omn-go-custom.css</code>. Ask for confirmation, reread the file before writing, preserve unrelated content and verify the result.</li>
-<li>Keep JavaScript edits manual. Offer Copy JS and Edit JS. For installation place the cursor at the end of <code>js/omn-go-custom.js</code>. For updates or removal select the complete block including both marker lines. Ask the user to check the selection and save. In external editors explain manual selection. Never directly save custom JS.</li>
-<li>Detect damaged, duplicate and nested markers. Refuse ambiguous replacements. Keep functional tests and detection of unmarked code on the add-on page. Removing a resource leaves the page available.</li>
-<li>For updates preserve the ID, filename, data and settings. Increment the version in the manifest, description and visible text. Explain what changed. Compare the marked resources and tell users which ones need updating.</li>
-</ol>
-<h2 id="variants-and-optional-files">Variants and optional files</h2>
-<ul>
-<li>Keep <code>id</code>, <code>filename</code>, <code>name</code>, <code>version</code> and <code>description</code> in every recipe. Use one-line strings. Prefer <code>lower-kebab-case</code> and a stable ASCII <code>PascalCase</code> stem. Use <code>history</code> for previous entries, for example <code>{&quot;1.0.0&quot;:&quot;Initial release.&quot;}</code>. Supply a current <code>change</code> for an update. Omit unused optional keys.</li>
-<li>Include at least one of <code>custom.css</code>, <code>custom.js</code> or <code>generate.js</code>. Include <code>ready</code> only when supplying JS. Make it a synchronous, side-effect-free JS expression. For a registered action use <code>typeof window.OMN?.action?.(&#39;my-action&#39;) === &#39;function&#39;</code>. Avoid executing custom JS during inspection. Bind example actions on click because OMN-Go can load custom JS after note content.</li>
-<li>Give <code>signatures</code> a distinctive literal substring per resource, preferably a definition or scoped selector. The page checks for these outside its block. Omit keys for absent resources. For pattern-based checks, adapt the generated page&#39;s <code>inspect</code> locally and test for false positives.</li>
-<li>Omit marker lines, code fences and wrapping tags in bare sources. The builder adds both marker lines. For <code>detail-switch</code>, the CSS starts with <code>/* ====OMN-DETAIL-SWITCH-CSS-BEGIN==== */</code> and ends with <code>/* ====OMN-DETAIL-SWITCH-CSS-END==== */</code>. JS uses <code>-JS-</code>. Keep each pair unique. Avoid embedding strings that resemble markers or literal pre, script, or style tags inside a resource. Preserve raw payloads between the lines. The manager compares the actual bytes after newline normalization.</li>
-<li>Keep <code>test.html</code> and optional <code>settings.html</code> free of blank lines so Markdown parsing does not split raw HTML. The latter goes inside a fieldset that rechecks settings on change. Use unique IDs. Avoid <code>data-do</code> and <code>oa-</code> IDs reserved by the installer, except to deliberately use its <code>get</code> helper.</li>
-<li>Put page-only styles in <code>page.css</code>, scoped to <code>#oa</code>. Put local test wiring in <code>page.js</code>. It shares the page module scope, so wrap it in a block. Use <code>get(&#39;test&#39;)</code> and its <code>checked</code> event, <code>get(&#39;settings&#39;)</code>, <code>root</code>, <code>window.omnGoCopyText</code> and <code>window.omnDialog</code> as needed. Keep this code read-only on open. Avoid script tags, embedded untrusted HTML and literal HTML link attributes in scripts that OMN-Go could rewrite.</li>
-<li>Replace <code>custom.css</code> with <code>generate.js</code> for generated styles. Write the body of <code>async function generateCSS(current, reset)</code>. Return nonempty, deterministic CSS text without markers. <code>current</code> is the installed CSS body or an empty string. <code>reset</code> is true on first check and after the custom stylesheet changes. Recover settings from the installed body only on reset. Use the checked values when the user changes them. Do not write files here. Review local edits before using Update.</li>
-</ul>
-<h2 id="generated-css-example">Generated CSS example</h2>
-<p>Use <code>settings.html</code> with <code>&lt;legend&gt;Spacing&lt;/legend&gt;&lt;label&gt;&lt;input id=&quot;oa-compact&quot; type=&quot;checkbox&quot;&gt; Compact&lt;/label&gt;</code>. Use a scoped element such as <code>&lt;p class=&quot;omn-note-spacing&quot;&gt;Sample text&lt;/p&gt;</code> in both the demo and usage. Set the CSS signature to <code>.omn-note-spacing {</code>. Supply this <code>generate.js</code>.</p>
-<pre><code class="language-js">const option = get(&#39;compact&#39;);
-if (reset &amp;&amp; current) option.checked = current.includes(&#39;line-height: 1.25&#39;);
-return &#39;.omn-note-spacing { line-height: &#39; + (option.checked ? &#39;1.25&#39; : &#39;1.6&#39;) + &#39;; }&#39;;
+<p>Keep the generator free of writes. Core passes the current CSS and the marker pair. It refreshes the comparison when settings change. For an embedded interface use the Color schemes note as a working example of <code>api.apply(value)</code> and <code>api.apply(null)</code>. Never duplicate installation code.</p>
+<h2 id="build-and-verify">Build and verify</h2>
+<p>From the extracted package folder run the following commands. Use a fresh output folder.</p>
+<pre><code class="language-sh">python3 scripts/addon.py build DetailSwitch --out out
+python3 scripts/addon.py check out/DetailSwitch-1.0.0.md
 </code></pre>
-<p>The manager checks presence. The page regenerates and compares the rules, so it can also identify different CSS. Test both views.</p>
-<h2 id="verify-a-distribution">Verify a distribution</h2>
-<p>Run <code>python3 &quot;$SKILL/scripts/addon.py&quot; check path/to/Note.md</code>. Supply multiple files for a collection. This checks the standard distribution layout, version, manifest, static markers and selected UI/API requirements. With Node installed it also syntax-checks the page module and static JS without running them. It does not evaluate arbitrary notes or prove runtime behavior.</p>
-<p>Inspect any check failure in context. The validator targets the standard standalone layout, so a custom layout may require manual verification. Check that the actual controls are accessible and operate correctly. Make sure copied examples use the public API without relying on the page module.</p>
-<h3>Disposable OMN-Go test</h3>
-<p>Use an isolated desktop data directory and a trusted build when available. Start with clean custom files containing unrelated comments. Do not edit the user&#39;s installation to run tests. Use the actual Markdown renderer and a browser. Static HTML preview alone misses note imports, custom resources and editor behavior.</p>
+<p>Review the complete source before importing. The validator checks structure and JavaScript syntax without running the note. Use a disposable installation for functional tests.</p>
 <ol>
-<li>Import the file into Incoming notes. In desktop builds that support it, POST raw Markdown as <code>text/markdown</code> to <code>/api/import/note?name=Filename.md</code>. Open the returned note in the app. A name without its suffix maps to <code>/&lt;name&gt;.html</code>.</li>
-<li>Install via the received page. Verify its permanent location, processed tag and the single installation link in <code>incoming/incoming.md</code>. Repeat in a clean instance via Add-on Manager 2 when available. Confirm that installing the page alone leaves custom files untouched.</li>
-<li>Add the CSS and use Copy JS, Edit JS, paste and Save for JS, as applicable. Check the source text, active state and a real action in Test. Paste the copied example into another note. Check light, dark and narrow screen layouts. Check a fresh page load after changes to custom JS.</li>
-<li>Make a higher patch version with a visible resource change. Review differences and cancel once. Confirm that cancellation preserves both files. Update the page, then the affected resource. Check the selection including both marker lines and surrounding content. For generated CSS change one option, save, reopen and check that the choice persists.</li>
-<li>Check duplicate, broken, reversed and nested markers. Refuse changes to ambiguous blocks. Check unmarked code and missing functions on the add-on page. For generated resources verify <strong>Present</strong> in the manager and the more specific result on the page.</li>
-<li>Remove resources. Check unrelated bytes before and after the block, the permanent note, received copy and index mark. Reinstall and check that markers occur only once. Report which runs were actually performed, including whether Android was tested.</li>
+<li>With Manager missing, check that the note links to Manager. Install Manager. Receive the note, check the review screen and cancel once. Confirm installation and check the processed tag and incoming link.</li>
+<li>Open the permanent note in Tools/OMN-Go/add-ons. Try Test and copy Usage into an ordinary note. Check a narrow screen, both themes, offline use and reload.</li>
+<li>Receive a newer version and test Update. Verify that edited modules and duplicate CSS markers stop automatic replacement. Check generated CSS on its own page. Manager reports Present when it finds the block.</li>
+<li>Test removal with permission off. Then allow temporary deletion for <code>html/js/add-ons</code> locally in Config. Remove and check Trash. Disable permission. Verify unrelated bytes, settings and the installed note survive. Reinstall and reload.</li>
 </ol>
 <h2 id="use-these-instructions-as-a-skill">Use these instructions as a skill</h2>
-<p>Copy this guide into an assistant and describe what you want to make. For a reusable skill, <a href="files/create-omn-go-addon.zip">download the complete ZIP</a>. The ZIP includes SKILL.md, the authoring recipe, test checklist, Python builder and page template.</p>
-<p>Import the ZIP in an assistant that supports skill packages, or extract it and select the folder that contains <code>SKILL.md</code>. Keep the files together. For a custom version, edit a copy of the instructions and keep the name and description in the header of <code>SKILL.md</code>. Review the included code before running it.</p>
-<p>Only open the finished note in OMN-Go. The ZIP is for the authoring tools.</p>
+<p>Download the <a href="files/create-omn-go-addon.zip">complete package</a> for the template, builder and checks. For an assistant that accepts instructions only, copy this guide and supply the package files when requesting a build. Follow the <a href="https://github.com/mvbasov/OMNHome/blob/master/AGENTS.md">repository rules</a> if a snapshot differs.</p>
         <p class="omn-doc-pager"><a href="./">Back to Add-ons</a><a href="../pages/create.html">Create a standalone page</a></p>
       </article>
     </div>

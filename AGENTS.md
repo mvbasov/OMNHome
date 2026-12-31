@@ -28,7 +28,7 @@ installed authoring skill.
 | --- | --- |
 | Text, reference material or an answer saved as a note | [Plain Markdown page](#ordinary-pages) |
 | A tool that runs inside one note | [Interactive page](#interactive-pages) |
-| CSS or JavaScript installed for use across notes | [Format 2 add-on](#format-2-add-ons) |
+| CSS or JavaScript installed for use across notes | [Format 3 add-on](#format-3-add-ons) |
 | A catalogue, tutorial or other website change | [Static site files](#website) |
 
 Deliver the finished UTF-8 `.md` directly. Use a ZIP for a note only on
@@ -101,13 +101,46 @@ Check a note before sharing it.
   destructive changes, reread before writing, stop on a conflicting edit,
   preserve unrelated records and verify the saved result.
 
-## Format 2 add-ons
+## Format 3 add-ons
 
-Use the following distribution header and exactly one JSON manifest in a
-literal `OMN-ADDON` comment. This format has its own metadata rules.
-Here is the start of `DetailSwitch.md`.
+Distribute one Markdown note per add-on. Require OMN-Go v26.12.7 and the
+installed Add-on Manager. Use only Format 3. Do not migrate old notes.
 
-```markdown
+- Keep Title, Category (Tools), Tags (include OMN-Addon) and FileName
+  (Tools/OMN-Go/add-ons/Stem), then a DESCRIPTION with vX.Y.Z and summary.
+  Use one literal `<!-- OMN-ADDON` JSON comment closed by `-->`.
+- Include format 3, unique lower-case hyphenated id (start with a letter,
+  up to 63 ASCII letters, digits and hyphens), name, UpperCamelCase filename
+  stem, version, description, minimum core version and resources.
+- Use `"js": {}` for a native module with one default function, optional
+  init() for early loading. No markers. Use `"css": {}` for static CSS.
+  Precede each matching fenced source with `<!-- OMN-RESOURCE js -->`
+  or its css equivalent and a blank line. Use exact paired CSS markers
+  `/* ====OMN-DETAIL-SWITCH-CSS-BEGIN==== */` and matching END derived
+  from the ID. Use `"css": {"generated":true}` with a page generator
+  instead of a static fence for configurable CSS.
+- Use the shared mount and themed controls from the published example.
+  Keep a visible Manager link when Core is missing. Keep Color schemes
+  controls inside How this page works. Keep test and usage examples usable
+  offline. Ordinary notes call `await omnAddon(id, ...args)`. Add
+  `data-omn-addon="theme-button"` for early initialization when needed.
+- The standalone Manager at Tools/OMN-Go/AddonManager embeds and repairs
+  js/omn-go-addons.js (same version) and a separately versioned marked
+  loader in js/omn-go-custom.js. Ordinary notes load only the loader and
+  requested js/add-ons/<id>.js files. Keep discovery tag-based. Do not
+  add a catalog to the manager or run received scripts during discovery.
+- Confirm page and static assets together. Recheck ownership and content,
+  verify saves, then tag the incoming copy OMN-Addon-Processed and link
+  the installed version on the incoming index. Keep history and settings.
+  Report generated CSS as Present in Manager. Check rules on the page.
+  Preserve unrelated bytes. Use local temporary delete permission and
+  digest-bound prepare/confirm to move matching JS to Trash. Never grant
+  permission automatically. Leave changed files for review.
+
+
+### Example distribution
+
+```text
 Title: Detail switch
 Category: Tools
 Tags: OMN-Addon, Tools
@@ -115,70 +148,33 @@ FileName: Tools/OMN-Go/add-ons/DetailSwitch
 
 <!--- DESCRIPTION:
 v1.0.0
-Open or close all details in one section of a note.
+Toggle all disclosures in a section.
 --->
 
 <!-- OMN-ADDON
 {
-  "format": 2,
+  "format": 3,
   "id": "detail-switch",
   "name": "Detail switch",
   "filename": "DetailSwitch",
   "version": "1.0.0",
-  "description": "Open or close all details in one section of a note.",
-  "resources": { "css": {}, "js": {} },
-  "dependencies": []
+  "description": "Toggle all disclosures in a section.",
+  "core": "3.0.0",
+  "resources": { "css": {}, "js": {} }
 }
 -->
 ```
 
-- Choose a unique lower-kebab-case ID and an ASCII UpperCamelCase filename
-  stem. Keep both stable. Use three numeric version parts. Increment the
-  version for updates and keep the manifest, description, visible version
-  and release notes consistent. Preserve settings and data.
-- Declare only resources supplied. Use `{}` for static CSS or JS and
-  `{"generated":true}` for generated CSS. Leave dependencies empty.
-  Keep marker names, functions and checks out of the manifest. Do not add
-  new resource kinds, old marker checks or migration code to an add-on.
-- Derive each marker from the uppercase ID and resource type. Place each
-  marker on its own line. Include each static block exactly once in the
-  distribution. For example, the JavaScript pair is
-  `/* ====OMN-DETAIL-SWITCH-JS-BEGIN==== */` and
-  `/* ====OMN-DETAIL-SWITCH-JS-END==== */`. Substitute `CSS` for `JS` for
-  styles. The builder adds these lines to bare inputs.
-- Keep shared CSS specific to its feature. Isolate shared classic JS and
-  expose only its public API. Scope the installer UI as for interactive
-  pages. Detect unmarked implementations and refuse ambiguous edits to
-  duplicate, damaged, reversed or nested blocks.
-
-### Installation and management
-
-1. Make every add-on usable without the manager. Put **Install**, **Check**,
-   **Update**, **Remove**, **Share** at the top in that order. Show page and
-   resource status, version, instructions, a realistic test and a copyable
-   usage example. Avoid extra copy controls in the test. Check on open.
-2. Install the received page from `incoming/` to
-   `md/Tools/OMN-Go/add-ons/<Stem>.md`. Verify that copy first. Then tag
-   the received note `OMN-Addon-Processed` and mark its row once in
-   `incoming/incoming.md` with the installed link. Keep the received copy.
-   Share the permanent note. Installing a page leaves custom files untouched.
-3. For `css/omn-go-custom.css`, confirm the operation, reread, change only
-   the owned block and verify the result. For generated CSS, recover saved
-   settings and compare the regenerated rules on the add-on page.
-4. For `js/omn-go-custom.js`, let the user edit and save. Offer Copy JS
-   and Edit JS as applicable. Place the cursor at the end for installation.
-   For update or removal select the complete block including both markers.
-   Tell external editor users how to select it manually. Never save custom
-   JS directly. Recheck after save and reload.
-5. Keep page updates separate from resource updates. Show differences before
-   replacing local edits. Removing resources leaves the installed note.
-6. Keep `md/Tools/OMN-Go/AddonManager.md` separate. It uses the
-   `OMN-Addon-Manager` tag and `OMN-ADDON-MANAGER` manifest. Discover add-ons
-   by tag and manifest. Never add a list of known add-ons to the manager.
-   Derive history from processed incoming notes. For static resources,
-   **Installed** means the marked text matches after newline normalization.
-   For generated CSS, **Present** means the block exists. The add-on checks
-   the actual rules. Report unknown resource kinds as **Unsupported**.
+Keep the ID and filename stable. Increment the three-part version for
+updates. Preserve each page’s version scheme and changelog. For calendar
+versions use YY.MM.release, starting at 1 each month. The format number
+and minimum Core version are independent of the page version.
+Preserve the permanent page and its settings on removal. Use
+`OMN-Addon-Manager` and `OMN-ADDON-MANAGER` for Manager itself. Keep
+the distribution free of processed tags. Only share permanent pages.
+Reject conflicting IDs, unexpected paths and malformed marker pairs.
+Keep incoming history in the notes and the index. Do not copy it to a
+registry. Check the real feature from another note before release.
 
 ## Website
 
@@ -192,7 +188,8 @@ Open or close all details in one section of a note.
   Update the corresponding `index.html` entry, jump link, version, size in
   KiB, description, download, copy and source links. Keep Add-on Manager
   first. Check affected home page links and preserve existing anchors.
-- After editing `ThemeButton.md`, `ColorPicker.md` or `LegacyPageAdapter.md`,
+- After editing `ThemeButton.md`, `ColorPicker.md`, `ColorSchemes.md` or
+  `LegacyPageAdapter.md`,
   copy the canonical add-on bytes to `docs/pages/files/`. Keep old page
   fragment redirects and their plain links working.
 - Keep scheme JSON in `docs/pages/files/schemes/`. Use
@@ -226,13 +223,13 @@ you could not test. Use disposable data for runtime tests.
 - **Packages.** Extract into fresh directories. From the respective package
   roots run `python3 scripts/check.py ReviewChecklist.md` for a new page
   (use `--existing` for old pages) and `python3 scripts/addon.py check File.md`
-  for a Format 2 add-on. Supply actual note paths. Run with Node.js available
+  for a Format 3 add-on. Supply actual note paths. Run with Node.js available
   for script syntax checks. Check the packaged examples and guide recipes.
 - **Notes.** Review scripts before opening. Import into real OMN-Go and
   check rendering, narrow screens, themes, inputs, clipboard failure, offline
   use, reload and repeat import. Check data survival and cancellation.
-- **Add-ons.** Test standalone and manager installation, resource status,
-  a working example in another note, update, cancellation, marker selection,
+- **Add-ons.** Test manager and add-on installation, resource status,
+  a working example in another note, update, cancellation, marker validation,
   malformed blocks, removal and reinstall. Verify unrelated bytes survive.
   Distinguish desktop browser tests from Android WebView tests.
 - **Delivery.** Check the diff and run `git diff --check`. For manual

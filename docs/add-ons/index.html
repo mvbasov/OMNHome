@@ -46,7 +46,7 @@
   <div class="omn-wrap omn-directory">
     <div class="omn-crumbs"><a href="../">Home</a> / Add-ons</div>
     <h1>Add-ons</h1>
-    <p>Install a tool once and use it in multiple notes. Each add-on is a Markdown page with its own controls, test and example.</p>
+    <p>Install a tool once and use it in multiple notes. Start with Add-on Manager 3 on OMN-Go v26.12.7 or later.</p>
   </div>
 </section>
 <section class="omn-section" aria-label="Add-on library">
@@ -63,21 +63,20 @@
     <details id="install">
       <summary>Install, update or remove</summary>
       <ol>
-        <li>Download the Markdown file. On Android, open or share it with OMN-Go. On desktop, open <strong>Incoming notes</strong>, choose <strong>Receive a note</strong>, select the file and press <strong>Import</strong>.</li>
-        <li>Open the received note. For Color schemes, expand <strong>How this page works</strong>. Press <strong>Install manager</strong> for the manager or <strong>Install</strong> for an add-on. Confirm the permanent copy. You can also install a received add-on from the manager.</li>
-        <li>Open the installed add-on. Press <strong>Install</strong> for missing resources. Confirm CSS changes after review. For JavaScript, press <strong>Copy JS</strong> and <strong>Edit JS</strong>. Paste at the end on a new line and save.</li>
-        <li>Press <strong>Check</strong>. Try the test and copy the example into a note.</li>
+        <li>Use OMN-Go v26.12.7 or later. Download Add-on Manager first. On Android, open or share the file with OMN-Go. On desktop, select Incoming notes, Receive a note, then Import.</li>
+        <li>Open the received manager. Press <strong>Install manager</strong> to install the permanent note, Add-on Core and the loader. Use <strong>Repair</strong> if either file needs attention.</li>
+        <li>Receive an add-on the same way. In the installed manager, press <strong>Check all</strong>, expand Incoming and review the source. Confirm <strong>Install</strong> to save the note and its static resources together.</li>
+        <li>Open the installed page to test it or configure generated CSS. Reload other open notes after changes.</li>
       </ol>
-      <p><strong>Update.</strong> Receive the newer page and choose Update. Review any differences before updating the resources. Save a copy of local edits first.</p>
-      <p><strong>Remove.</strong> Choose Remove on the installed page. Other notes that use the removed block will lose that feature. The add-on page stays available.</p>
-      <p>The internal editor selects the existing JavaScript block for an update or removal. Check both marker lines before you paste or delete. In an external editor, select the block yourself. Save and return to the add-on.</p>
-      <p>Tested with OMN-Go 26.12.5. The manager is optional. Installed add-on pages are in <code>md/Tools/OMN-Go/add-ons/</code>. The manager is in <code>md/Tools/OMN-Go/AddonManager.md</code>.</p>
+      <p><strong>Update.</strong> Back up local edits. Receive a newer version and review the changes before confirming Update.</p>
+      <p><strong>Remove.</strong> For JavaScript, use Config on the local device to temporarily allow <strong>Add-on scripts</strong> in <code>html/js/add-ons</code>. Only trusted pages should be open during this time. Choose Remove, then disable permission. The module moves to local Trash. Git sync can propagate the deletion. The installed page and its data stay available.</p>
+      <p>Removing Core requires separate permission for <code>html/js</code>. Removing the loader disables add-ons on other notes after reload. Open the installed manager to restore both.</p>
     </details>
     <div class="omn-callout omn-callout-warn">
       <span class="omn-icon" aria-hidden="true">&#xe002;</span>
       <div>
         <p><strong>Open only files you trust.</strong> A note script can change your files. Review the source before opening it.</p>
-        <p><strong>Upgrading?</strong> Back up custom CSS and JavaScript. Remove obsolete blocks for this tool by hand. Keep matching blocks. Replace Format 1 pages manually.</p>
+        <p><strong>Upgrading?</strong> Format 3 has no automatic migration. Back up your files. Move older manager and add-on notes out of their installation paths and remove their custom blocks manually. Update calls in your notes using the new examples.</p>
       </div>
     </div>
 
@@ -85,12 +84,12 @@
       <div class="omn-item-head">
         <span class="omn-icon" aria-hidden="true">&#xe86f;</span>
         <h2>Add-on Manager</h2>
-        <span class="omn-tag" title="Page version">v2.0.0</span>
+        <span class="omn-tag" title="Page version">v3.0.0</span>
       </div>
       <p>Check all add-ons in one place. Review received pages, install updates and see which copies you have processed in History.</p>
       <dl class="omn-facts">
-        <dt>File</dt><dd><code>AddonManager.md</code> · 37.0 KiB</dd>
-        <dt>Changes</dt><dd>Installs pages and marks their entries in Incoming notes. It can change custom CSS after confirmation. You edit and save JavaScript yourself.</dd>
+        <dt>File</dt><dd><code>AddonManager.md</code> · 39.2 KiB</dd>
+        <dt>Changes</dt><dd>Installs pages and marks their entries in Incoming notes. Installs <code>js/omn-go-addons.js</code> and a small loader in <code>js/omn-go-custom.js</code>.</dd>
       </dl>
       <div class="omn-actions" role="group" aria-label="Add-on Manager">
         <a class="omn-btn omn-btn-primary" href="files/AddonManager.md" download="AddonManager.md"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download</a>
@@ -100,22 +99,22 @@
       </div>
       <details>
         <summary>How to use it</summary>
-        <p>Press <strong>Check all</strong> and open a result. <strong>Installed</strong> means the marked source matches. <strong>Present</strong> means the manager found generated CSS. Open the add-on to verify its rules or test its functions. An unsupported resource does not block the other controls.</p>
+        <p>Press <strong>Check all</strong> and open a result. <strong>Installed</strong> means the installed source matches. <strong>Present</strong> means the manager found generated CSS. Open the add-on to verify its rules or test its functions.</p>
       </details>
     </article>
     <section class="omn-library-list">
       <h2>Available add-ons</h2>
-      <p>CSS rules go in <code>css/omn-go-custom.css</code>. JavaScript goes in <code>js/omn-go-custom.js</code>.</p>
+      <p>CSS rules go in <code>css/omn-go-custom.css</code>. Each JavaScript module loads on demand from <code>js/add-ons/</code>.</p>
       <article id="code-to-clipboard">
         <div class="omn-item-head">
           <span class="omn-icon" aria-hidden="true">&#xe14d;</span>
           <h3>Code to clipboard</h3>
-          <span class="omn-tag" title="Page version">v2.0.0</span>
+          <span class="omn-tag" title="Page version">v3.0.0</span>
         </div>
         <p>Tap a code block to copy its contents without selecting individual lines.</p>
         <dl class="omn-facts">
-          <dt>File</dt><dd><code>CodeToClipboard.md</code> · 33.1 KiB</dd>
-          <dt>Changes</dt><dd>JavaScript in <code>js/omn-go-custom.js</code>. Copies text on demand.</dd>
+          <dt>File</dt><dd><code>CodeToClipboard.md</code> · 2.7 KiB</dd>
+          <dt>Changes</dt><dd>JavaScript in <code>js/add-ons/code-to-clipboard.js</code>. Copies text on demand.</dd>
         </dl>
         <div class="omn-actions" role="group" aria-label="Code to clipboard">
           <a class="omn-btn omn-btn-primary" href="files/CodeToClipboard.md" download="CodeToClipboard.md"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download</a>
@@ -132,12 +131,12 @@
         <div class="omn-item-head">
           <span class="omn-icon" aria-hidden="true">&#xe1ab;</span>
           <h3>Theme button</h3>
-          <span class="omn-tag" title="Page version">v26.12.2</span>
+          <span class="omn-tag" title="Page version">v26.12.3</span>
         </div>
         <p>Switch a note between automatic, dark and light mode. Each note remembers its own choice in the browser.</p>
         <dl class="omn-facts">
-          <dt>File</dt><dd><code>ThemeButton.md</code> · 37.1 KiB</dd>
-          <dt>Changes</dt><dd>CSS and JavaScript in the custom files. Saves a theme preference per page.</dd>
+          <dt>File</dt><dd><code>ThemeButton.md</code> · 3.9 KiB</dd>
+          <dt>Changes</dt><dd>A CSS block and a separate JavaScript module. Saves a theme preference per page.</dd>
         </dl>
         <div class="omn-actions" role="group" aria-label="Theme button">
           <a class="omn-btn omn-btn-primary" href="files/ThemeButton.md" download="ThemeButton.md"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download</a>
@@ -154,14 +153,14 @@
         <div class="omn-item-head">
           <span class="omn-icon" aria-hidden="true">&#xe40a;</span>
           <h3>Color schemes</h3>
-          <span class="omn-tag" title="Page version">v26.12.2</span>
+          <span class="omn-tag" title="Page version">v26.12.3</span>
         </div>
         <p>An editor for color schemes. A scheme sets new values for the light palette and the dark palette of OMN-Go.
           It can also set the main font and the code font. A color picker sets each color and shows the contrast of
           each text and background pair. It can set the lightness to meet WCAG AA or AAA.
           Examine the scheme in the preview, then apply it. You can export and import the schemes.</p>
         <dl class="omn-facts">
-          <dt>File</dt><dd><code>ColorSchemes.md</code> · 142.5 KiB</dd>
+          <dt>File</dt><dd><code>ColorSchemes.md</code> · 123.9 KiB</dd>
           <dt>Resource</dt><dd>Generated CSS</dd>
           <dt>Writes</dt><dd>One marked block in <code>css/omn-go-custom.css</code>. Your own rules in the file stay.</dd>
           <dt>Keeps data in</dt><dd><code>user_json/omn-go-schemes.json</code>. Git sync moves it with your notes.</dd>
@@ -185,12 +184,12 @@
         <div class="omn-item-head">
           <span class="omn-icon" aria-hidden="true">&#xe40a;</span>
           <h3>Color picker</h3>
-          <span class="omn-tag" title="Page version">v2.0.0</span>
+          <span class="omn-tag" title="Page version">v3.0.0</span>
         </div>
         <p>Choose a color in HSL or RGB. Compare two colors or switch between a camera measurement and its white balance correction.</p>
         <dl class="omn-facts">
-          <dt>File</dt><dd><code>ColorPicker.md</code> · 56.9 KiB</dd>
-          <dt>Changes</dt><dd>CSS and JavaScript in the custom files. The calling note decides whether to save a color.</dd>
+          <dt>File</dt><dd><code>ColorPicker.md</code> · 24.4 KiB</dd>
+          <dt>Changes</dt><dd>A CSS block and a separate JavaScript module. The calling note decides whether to save a color.</dd>
         </dl>
         <div class="omn-actions" role="group" aria-label="Color picker">
           <a class="omn-btn omn-btn-primary" href="files/ColorPicker.md" download="ColorPicker.md"><span class="omn-icon" aria-hidden="true">&#xf090;</span>Download</a>
@@ -200,18 +199,18 @@
         </div>
         <details>
           <summary>How to use it</summary>
-          <p>Paste the button example into your note. The function <code>await window.omnGoPickColor("#B4875A")</code> returns a HEX string on Apply or <code>null</code> on cancellation.</p>
+          <p>Paste the button example into your note. The function <code>await omnAddon("color-picker", "#B4875A")</code> returns a HEX string on Apply or <code>null</code> on cancellation.</p>
         </details>
       </article>
       <article id="legacy-adapter">
         <div class="omn-item-head">
           <span class="omn-icon" aria-hidden="true">&#xe889;</span>
           <h3>Legacy page adapter</h3>
-          <span class="omn-tag" title="Page version">v26.12.2</span>
+          <span class="omn-tag" title="Page version">v26.12.3</span>
         </div>
         <p>Restore colors, highlights and panel styles in notes that use older OMN-Go variable and class names.</p>
         <dl class="omn-facts">
-          <dt>File</dt><dd><code>LegacyPageAdapter.md</code> · 33.7 KiB</dd>
+          <dt>File</dt><dd><code>LegacyPageAdapter.md</code> · 10.7 KiB</dd>
           <dt>Changes</dt><dd>Generated CSS in <code>css/omn-go-custom.css</code>. The original notes stay unchanged.</dd>
         </dl>
         <div class="omn-actions" role="group" aria-label="Legacy page adapter">
@@ -228,7 +227,7 @@
     </section>
     <section class="omn-author" id="create">
       <h2>Create an OMN-Go add-on</h2>
-      <p>Make a tool that works across notes. Build a Format 2 add-on with CSS, JavaScript or generated styles and test it with Add-on Manager.</p>
+      <p>Make a tool that works across notes. Build a Format 3 add-on with CSS, JavaScript or generated styles and test it with Add-on Manager.</p>
     <div class="omn-actions">
       <a class="omn-btn omn-btn-primary" href="create.html">Read instructions</a>
       <button class="omn-btn" type="button" data-copy="files/create-omn-go-addon.md" data-copied="Instructions copied."><span class="omn-icon" aria-hidden="true">&#xe14d;</span>Copy instructions</button>

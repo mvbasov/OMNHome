@@ -29,7 +29,7 @@ custom domain.
 | --- | --- |
 | `index.html` | The home page. |
 | `pages/index.html` | The page library: ready-made OMN-Go pages to download. |
-| `add-ons/index.html` | Add-on Manager, the Format 2 catalogue and shared installation steps. |
+| `add-ons/index.html` | Add-on Manager, the Format 3 catalogue and shared installation steps. |
 | `add-ons/files/` | Canonical add-on downloads, including the manager. |
 | `themes/index.html` | Light and dark previews, JSON downloads and import instructions for OMN-Go themes. |
 | `pages/install.html` | How to add a page to OMN-Go on Android and on the desktop. |
