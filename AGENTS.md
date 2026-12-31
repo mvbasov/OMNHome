@@ -165,9 +165,10 @@ Toggle all disclosures in a section.
 -->
 ```
 
-Keep the ID and filename stable. Increment the three-part version for
-updates. Preserve each page’s version scheme and changelog. For calendar
-versions use YY.MM.release, starting at 1 each month. The format number
+Keep the ID, filename and changelog. Use vYY.MM.release for Manager and
+add-on releases, starting at 1 each month. Omit the v in JSON. Switch
+existing add-ons on their next functional or content change. Do not
+release an add-on solely to renumber it. The format number
 and minimum Core version are independent of the page version.
 Preserve the permanent page and its settings on removal. Use
 `OMN-Addon-Manager` and `OMN-ADDON-MANAGER` for Manager itself. Keep
