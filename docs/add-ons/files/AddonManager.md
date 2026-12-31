@@ -4,7 +4,7 @@ Tags: OMN-Addon-Manager, Tools
 FileName: Tools/OMN-Go/AddonManager
 
 <!--- DESCRIPTION:
-v26.12.4
+v26.12.5
 Check add-ons, install received pages and manage their CSS and JavaScript. Open the received manager and press Install manager.
 --->
 
@@ -13,13 +13,13 @@ Check add-ons, install received pages and manage their CSS and JavaScript. Open 
   "format": 3,
   "id": "addon-manager",
   "name": "Add-on Manager",
-  "version": "26.12.4",
+  "version": "26.12.5",
   "filename": "AddonManager"
 }
 -->
 
 <div id="oam">
-<div class="mast"><div class="actions"><button type="button" class="primary icon" title="Check all" aria-label="Check all" id="oam-check"><i class="material-icons" aria-hidden="true">fact_check</i></button><a class="btn icon" href="/incoming/incoming.html" aria-label="Incoming notes" title="Incoming notes"><i class="material-icons" aria-hidden="true">inbox</i></a><button type="button" class="icon" title="Share manager" aria-label="Share manager" id="oam-share" hidden><i class="material-icons" aria-hidden="true">share</i></button></div><span class="state">v26.12.4</span></div>
+<div class="mast"><div class="actions"><button type="button" class="primary icon" title="Check all" aria-label="Check all" id="oam-check"><i class="material-icons" aria-hidden="true">rule</i></button><a class="btn icon" href="/incoming/incoming.html" aria-label="Incoming notes" title="Incoming notes"><i class="material-icons" aria-hidden="true">inbox</i></a><button type="button" class="icon" title="Share manager" aria-label="Share manager" id="oam-share" hidden><i class="material-icons" aria-hidden="true">share</i></button></div><span class="state">v26.12.5</span></div>
 <div class="notice" role="status" id="oam-notice">Checking pages…</div>
 <div id="oam-infra"></div>
 <div id="oam-body"></div>
@@ -74,8 +74,8 @@ function installLoader() {
   else preload();
 }
 function makeCore() {
-  const version='26.12.4';
-  const styles="#oam {max-width:48rem;margin:0 auto;padding:0 4px;line-height:1.45;color:var(--omn-text);overflow-wrap:anywhere}\n#oam [hidden] {display:none!important}\n#oam .row,#oam .actions,#oam .state,#oam button:not(.omn-theme-cycle),#oam a.btn,#oam .mast {display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n#oam .mast {justify-content:space-between;margin:2px 0 12px}\n#oam .row {justify-content:space-between;align-items:baseline}\n#oam .state {font-size:.875em;gap:4px}\n#oam .actions {flex-wrap:nowrap;gap:6px;max-width:100%;margin:4px 0 8px}\n#oam .material-icons {font-size:20px;vertical-align:middle}\n#oam button:not(.omn-theme-cycle),#oam a.btn {font:inherit;font-size:.92em;cursor:pointer;min-height:40px;padding:5px 10px;box-sizing:border-box;color:var(--omn-text-strong);background:var(--omn-bg-surface);border:1px solid var(--omn-border-strong);border-radius:5px;text-decoration:none}\n#oam .primary {color:var(--omn-on-accent);background:var(--omn-accent);border-color:var(--omn-accent)}\n#oam .actions .icon,#oam a.btn.icon {flex:0 1 44px;min-width:0;width:44px;height:44px;padding:0;justify-content:center;flex-wrap:nowrap}\n#oam .actions .primary {background:var(--omn-accent);color:var(--omn-on-accent);border-color:var(--omn-accent)}\n#oam .actions .danger {color:var(--omn-danger)}\n#oam .actions .icon:focus-visible {outline:2px solid var(--omn-accent);outline-offset:1px}\n#oam .icon i {font-size:23px}\n#oam button:not(.omn-theme-cycle):enabled:hover,#oam a.btn:hover {background:var(--omn-bg-hover);color:var(--omn-text-strong)}\n#oam button:not(.omn-theme-cycle):disabled {opacity:.45;cursor:default}\n#oam .danger {color:var(--omn-danger)}\n#oam :focus-visible {outline:2px solid var(--omn-accent);outline-offset:2px}\n#oam summary {cursor:pointer;list-style:none;padding:11px 0;display:flex;gap:6px;align-items:center;color:var(--omn-text-strong)}\n#oam summary::-webkit-details-marker {display:none}\n#oam summary::before {font:20px/1 'Material Icons';content:\"chevron_right\";color:var(--omn-text-muted)}\n#oam details[open]>summary::before {content:\"expand_more\"}\n#oam details {border-top:1px solid var(--omn-border-soft)}\n#oam .group>summary {font-weight:bold}\n#oam .count {margin-left:auto;color:var(--omn-text-muted);font-size:.9em}\n#oam .item>summary {padding:9px 0 9px 6px}\n#oam .item>summary>span {min-width:0;flex:1}\n#oam .item>summary strong {font-weight:600}\n#oam .item>summary small {font-size:.82em;color:var(--omn-text-muted)}\n#oam .body {padding:0 2px 12px 32px}\n#oam .text,#oam .sub {font-size:.9em;margin:0 0 9px}\n#oam .sub {color:var(--omn-text-muted)}\n#oam .block {margin:12px 0 0}\n#oam .block .state {margin:0 0 6px}\n#oam .good {color:var(--omn-success)}\n#oam .warn {color:var(--omn-accent)}\n#oam .muted {color:var(--omn-text-faint)}\n#oam .error {color:var(--omn-danger)}\n#oam .notice:not(:empty) {padding:9px 12px;border-left:3px solid var(--omn-accent);background:var(--omn-bg-inset);margin:0 0 12px}\n#oam pre {background:var(--omn-code-bg);color:var(--omn-code-text);font-family:var(--omn-code-font,monospace);white-space:pre-wrap;overflow-wrap:anywhere;max-height:46vh;overflow:auto;padding:10px;font-size:.85em}\n#oam .body>details {margin-top:8px;font-size:.94em}\n#oam .resource {display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px}\n#oam .resource .state {font-size:.82em}\n#oam .solo {margin:14px 0}\n#oam .body .actions>* {font-size:.87em}\n#oam input[type=text],#oam input:not([type]){color:var(--omn-text);background:var(--omn-bg-inset);border:1px solid var(--omn-border);padding:8px;max-width:100%;box-sizing:border-box}\n";
+  const version='26.12.5';
+  const styles="#oam {max-width:48rem;margin:0 auto;padding:0 4px;line-height:1.45;color:var(--omn-text);overflow-wrap:anywhere}\n#oam [hidden] {display:none!important}\n#oam .row,#oam .actions,#oam .state,#oam button:not(.omn-theme-cycle),#oam a.btn,#oam .mast {display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n#oam .mast {justify-content:space-between;margin:2px 0 12px}\n#oam .row {justify-content:space-between;align-items:baseline}\n#oam .state {font-size:.875em;gap:4px}\n#oam .actions {flex-wrap:nowrap;gap:6px;max-width:100%;margin:4px 0 8px}\n#oam .material-icons {font-size:20px;vertical-align:middle}\n#oam button:not(.omn-theme-cycle),#oam a.btn {font:inherit;font-size:.92em;cursor:pointer;min-height:40px;padding:5px 10px;box-sizing:border-box;color:var(--omn-text-strong);background:var(--omn-bg-surface);border:1px solid var(--omn-border-strong);border-radius:5px;text-decoration:none}\n#oam .actions .icon,#oam a.btn.icon {flex:0 1 42px;min-width:0;width:42px;min-height:34px;height:34px;padding:0;border-radius:4px;background:transparent;color:var(--omn-text);justify-content:center;flex-wrap:nowrap}\n#oam .actions .icon.danger,#oam .actions .icon.danger:hover {color:var(--omn-danger)}\n#oam .actions .icon:focus-visible {outline:2px solid var(--omn-accent);outline-offset:1px}\n#oam .icon i {font-size:24px}\n#oam button:not(.omn-theme-cycle):enabled:hover,#oam a.btn:hover {background:var(--omn-bg-hover);color:var(--omn-text-strong)}\n#oam button:not(.omn-theme-cycle):disabled {opacity:.45;cursor:default}\n#oam .danger {color:var(--omn-danger)}\n#oam :focus-visible {outline:2px solid var(--omn-accent);outline-offset:2px}\n#oam summary {cursor:pointer;list-style:none;padding:11px 0;display:flex;gap:6px;align-items:center;color:var(--omn-text-strong)}\n#oam summary::-webkit-details-marker {display:none}\n#oam summary::before {font:20px/1 'Material Icons';content:\"chevron_right\";color:var(--omn-text-muted)}\n#oam details[open]>summary::before {content:\"expand_more\"}\n#oam details {border-top:1px solid var(--omn-border-soft)}\n#oam .group>summary {font-weight:bold}\n#oam .count {margin-left:auto;color:var(--omn-text-muted);font-size:.9em}\n#oam .item>summary {padding:9px 0 9px 6px}\n#oam .item>summary>span {min-width:0;flex:1}\n#oam .item>summary strong {font-weight:600}\n#oam .item>summary small {font-size:.82em;color:var(--omn-text-muted)}\n#oam .body {padding:0 2px 12px 32px}\n#oam .text,#oam .sub {font-size:.9em;margin:0 0 9px}\n#oam .sub {color:var(--omn-text-muted)}\n#oam .block {margin:12px 0 0}\n#oam .block .state {margin:0 0 6px}\n#oam .good {color:var(--omn-success)}\n#oam .warn {color:var(--omn-accent)}\n#oam .muted {color:var(--omn-text-faint)}\n#oam .error {color:var(--omn-danger)}\n#oam .notice:not(:empty) {padding:9px 12px;border-left:3px solid var(--omn-accent);background:var(--omn-bg-inset);margin:0 0 12px}\n#oam pre {background:var(--omn-code-bg);color:var(--omn-code-text);font-family:var(--omn-code-font,monospace);white-space:pre-wrap;overflow-wrap:anywhere;max-height:46vh;overflow:auto;padding:10px;font-size:.85em}\n#oam .body>details {margin-top:8px;font-size:.94em}\n#oam .resource {display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px}\n#oam .resource .state {font-size:.82em}\n#oam .solo {margin:14px 0}\n#oam .body .actions>* {font-size:.87em}\n#oam input[type=text],#oam input:not([type]){color:var(--omn-text);background:var(--omn-bg-inset);border:1px solid var(--omn-border);padding:8px;max-width:100%;box-sizing:border-box}\n";
   const root = document.getElementById('oam');
   const ui = key => document.getElementById('oam-' + key);
   const here = window.omnGoCurrentNoteName();
@@ -100,11 +100,11 @@ function makeCore() {
   }
   function notice(text) { ui('notice').textContent = text; }
   const glyphs={
-    'Open page':'open_in_new','Open installed page':'open_in_new','Open installed manager':'open_in_new',
-    'Open editor':'edit','Add-on Manager':'extension',Check:'fact_check',Share:'share',
-    Install:'file_download','Install manager':'file_download',Update:'system_update_alt',
-    'Update manager':'system_update_alt',Repair:'build','Repair index':'build',
-    'Mark as processed':'done_all',Remove:'delete','Remove Core and loader':'delete'
+    'Open page':'description','Open installed page':'description','Open installed manager':'open_in_new',
+    'Open editor':'edit','Add-on Manager':'extension',Check:'rule',Share:'share',
+    Install:'add_circle_outline','Install manager':'add_circle_outline',Update:'system_update',
+    'Update manager':'system_update',Repair:'build','Repair index':'build',
+    'Mark as processed':'done_all',Remove:'delete_outline','Remove Core and loader':'delete_outline'
   };
   function actionIcon(el,label) {
     const glyph=glyphs[label];
@@ -112,7 +112,7 @@ function makeCore() {
     el.title=label;
     el.setAttribute('aria-label',label);
     el.classList.add('icon');
-    if (glyph==='delete') el.classList.add('danger');
+    if (glyph==='delete_outline') el.classList.add('danger');
     el.replaceChildren(icon(glyph));
     return el;
   }
