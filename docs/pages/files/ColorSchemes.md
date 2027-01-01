@@ -5,7 +5,7 @@ Tags: OMN-Addon, CSS, Theme, OMN-Go user
 FileName: Tools/OMN-Go/add-ons/ColorSchemes
 
 <!--- DESCRIPTION:
-v26.12.3
+v27.01.1
 Make color schemes for OMN-Go. A scheme sets new values for the light palette and the dark palette of OMN-Go, and it can set the main font and the code font. A color picker of the page sets each color. It shows the contrast of each text and background pair of the color, and it can set the lightness to meet WCAG AA or AAA. Examine the scheme in the preview and in the two palettes, then apply it. The page writes the scheme as one marked block into css/omn-go-custom.css. The page keeps the schemes in user_json/omn-go-schemes.json. Git sync moves this file with your notes. You can export and import the schemes. Open How this page works to install the add-on.
 --->
 
@@ -15,7 +15,7 @@ Make color schemes for OMN-Go. A scheme sets new values for the light palette an
   "id": "color-schemes",
   "filename": "ColorSchemes",
   "name": "OMN-Go color schemes",
-  "version": "26.12.3",
+  "version": "27.01.1",
   "description": "Apply light and dark colors and fonts across OMN-Go. Removing the CSS keeps your saved schemes.",
   "resources": {
     "css": {
@@ -27,12 +27,13 @@ Make color schemes for OMN-Go. A scheme sets new values for the light palette an
 -->
 
 <details class="cs-about">
-<summary><i class="material-icons">info</i> How this page works <span class="cs-version" title="Page version">v26.12.3</span></summary>
+<summary><i class="material-icons">info</i> How this page works <span class="cs-version" title="Page version">v27.01.1</span></summary>
 <div id="oam">
 <div class="actions"><button type="button" id="oam-check">Check</button><button type="button" id="oam-share" hidden>Share</button><a href="/Tools/OMN-Go/AddonManager.html">Add-on Manager</a></div>
-<div class="notice" role="status" id="oam-notice">Install or repair Add-on Manager first.</div>
+<div class="notice" role="status" id="oam-notice">Loading add-on controls…</div>
 <div id="oam-body"></div>
 <details><summary>Changelog</summary>
+<div><b>27.01.1</b> · Open the scheme editor without waiting for add-on checks.</div>
 <div><b>26.12.3</b> · Use Add-on Core to manage CSS while keeping scheme selection in the editor.</div>
 <div><b>26.12.2</b> · Choose and apply schemes only in the main editor.</div>
 <div><b>26.12.1</b> · Install as a Format 2 add-on. Manage the generated CSS from How this page works.</div>
@@ -407,6 +408,7 @@ A scheme keeps only the values that differ from the default palette. The page wr
   const HINT = {};
   let mySchemes = [];
   let activeName = null;
+  let cssReadable = true;
   let draft = null;
   let previewOn = false;
   let applied = null;
@@ -1111,14 +1113,25 @@ A scheme keeps only the values that differ from the default palette. The page wr
   }
   /* ---- Storage in user_json ---- */
   let storageReadable = true;
-  async function loadSchemes() {
+  async function readSchemes() {
     const res = await fetch('/user_json/' + FILE, { cache: 'no-store' });
-    if (res.status === 404) return;
+    if (res.status === 404) return [];
     if (!res.ok) throw new Error('the server answered ' + res.status);
     const data = await res.json();
     if (!data || !Array.isArray(data.schemes)) throw new Error('the file has no schemes list');
-    mySchemes = data.schemes.filter(validScheme).map(normalizeScheme);
-    if (data.active) activeName = data.active;
+    return data.schemes;
+  }
+  async function readAppliedCSS() {
+    const res = await fetch('/css/omn-go-custom.css', { cache: 'no-store' });
+    if (!res.ok) throw new Error('the server answered ' + res.status);
+    return res.text();
+  }
+  // The marked CSS can differ from the last name saved in the library.
+  function readAppliedScheme(text, start, end) {
+    cssReadable = true;
+    const a = text.indexOf(start), b = text.indexOf(end);
+    applied = a >= 0 && b > a ? parseBlock(text.slice(a, b)) : null;
+    activeName = applied?.name || null;
   }
   async function persistSchemes() {
     if (!storageReadable) throw new Error('Reload the scheme library before saving.');
@@ -1128,12 +1141,6 @@ A scheme keeps only the values that differ from the default palette. The page wr
         { type: 'application/json' }), FILE);
     const res = await fetch('/api/upload_json', { method: 'POST', body: fd });
     if (!res.ok) throw new Error('the server answered ' + res.status);
-  }
-  async function applyScheme(scheme) {
-    await addon.apply(scheme);
-  }
-  async function removeApplied() {
-    await addon.apply(null);
   }
   /* ---- Component preview and contrast ---- */
   function pvPalButtons(pal) {
@@ -1462,10 +1469,10 @@ A scheme keeps only the values that differ from the default palette. The page wr
       '</details>';
   }
   function renderLibrary() {
-    addon.refresh();
+    if (about.open && management) management.refresh();
     const appliedLine = activeName
       ? 'Applied: <strong>' + esc(activeName) + '</strong>'
-      : 'No scheme is applied. OMN-Go uses its default colors.';
+      : cssReadable ? 'No scheme is applied. OMN-Go uses its default colors.' : 'Cannot check the applied scheme.';
     const myCards = mySchemes.map((s) => cardHtml(s, true)).join('');
     const exCards = EXAMPLES.map((s) => cardHtml(s, false)).join('');
     const removeBtn = activeName
@@ -1617,7 +1624,7 @@ A scheme keeps only the values that differ from the default palette. The page wr
   }
   root.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-act]');
-    if (!btn) return;
+    if (!btn || applying) return;
     const act = btn.dataset.act;
     const name = btn.dataset.name;
     try {
@@ -1651,7 +1658,7 @@ A scheme keeps only the values that differ from the default palette. The page wr
         const fi = document.getElementById('csImport');
         if (fi) fi.click();
       } else if (act === 'remove-applied') {
-        await removeApplied();
+        await applyScheme(null);
       } else if (act === 'pick') {
         if (draft) openTokenPicker(btn.dataset.palette, btn.dataset.token);
       } else if (act === 'reset') {
@@ -1731,40 +1738,75 @@ A scheme keeps only the values that differ from the default palette. The page wr
       say('The typography changed. Save or apply the scheme to keep it.', true);
     }
   });
-  let management;
-  const addon={
-    async start() {
-      try {
-        const mod=await import('/js/omn-go-addons.js?v='+Date.now());
-        management=await mod.default().mount({
-          generate(r,text,reset,choice) {
-            const start=text.indexOf(r.start), end=text.indexOf(r.end);
-            applied=start>=0 && end>start ? parseBlock(text.slice(start,end)) : null;
-            activeName=applied?.name || null;
-            const scheme=choice || (activeName && findScheme(activeName)) || applied;
-            r.empty=!scheme;
-            r.block=[r.start,scheme?cssFor(scheme):'',r.end].join('\n');
-          },
-          async changed() {
-            stopPreview();
-            draft=null;
-            renderLibrary();
-            await persistSchemes();
-            say(activeName?'Applied '+activeName:'Default colors restored.',true);
-          }
-        });
-      } catch (error) { console.warn(error); }
+  const about = document.querySelector('.cs-about');
+  const notice = document.getElementById('oam-notice');
+  let management, mounting;
+  const hooks = {
+    generate(r, text, reset, choice) {
+      readAppliedScheme(text, r.start, r.end);
+      const scheme = choice || (activeName && findScheme(activeName)) || applied;
+      r.empty = !scheme;
+      r.block = [r.start, scheme ? cssFor(scheme) : '', r.end].join('\n');
     },
-    async apply(scheme) {
-      if (!management) return say('Install Add-on Manager first.');
-      await management.apply(scheme);
-      const message=document.getElementById('oam-notice').textContent;
-      if (message) say(message,true);
-    },
-    refresh() { if (activeName) management?.refresh(); }
+    async changed() {
+      stopPreview();
+      draft = null;
+      renderLibrary();
+      await persistSchemes();
+      say(activeName ? 'Applied ' + activeName : 'Default colors restored.', true);
+    }
   };
+  // A panel opening and a first Apply can share one pending Core import.
+  function loadControls() {
+    if (!mounting) {
+      notice.textContent = 'Loading add-on controls…';
+      mounting = import('/js/omn-go-addons.js?v=' + Date.now())
+        .then(mod => mod.default().mount(hooks))
+        .then(api => management = api)
+        .catch(error => {
+          mounting = null;
+          notice.textContent = 'Install or repair Add-on Manager, then reopen this panel.';
+          console.warn(error);
+          return null;
+        });
+    }
+    return mounting;
+  }
+  let applying = false;
+  async function applyScheme(scheme) {
+    if (applying) return;
+    applying = true;
+    try {
+      if (!management) say('Checking the installed page…', true);
+      const api = await loadControls();
+      if (!api) return say(notice.textContent);
+      say('');
+      await api.apply(scheme);
+      if (notice.textContent && !document.getElementById('csStatus').textContent) {
+        say(notice.textContent, notice.textContent === 'No changes needed.');
+      }
+    } finally {
+      applying = false;
+    }
+  }
   (async () => {
-    await loadPalette();
+    const [, saved, custom] = await Promise.all([
+      loadPalette(),
+      readSchemes().catch(err => {
+        storageReadable = false;
+        say('The page cannot read user_json/' + FILE + ': ' + err.message);
+        return [];
+      }),
+      readAppliedCSS().catch(err => {
+        cssReadable = false;
+        say('Cannot read the applied scheme: ' + err.message);
+        return null;
+      })
+    ]);
+    // Normalize only after the default palette is ready.
+    mySchemes = saved.filter(validScheme).map(normalizeScheme);
+    if (custom !== null) readAppliedScheme(custom,
+      '/* ====OMN-COLOR-SCHEMES-CSS-BEGIN==== */', '/* ====OMN-COLOR-SCHEMES-CSS-END==== */');
     for (let i = 0; i < EXAMPLES.length; i++) {
       const ex = EXAMPLES[i];
       /* The page of the Bookmarks note follows the page color of the example,
@@ -1778,14 +1820,13 @@ A scheme keeps only the values that differ from the default palette. The page wr
       }
       EXAMPLES[i] = normalizeScheme(ex);
     }
-    try {
-      await loadSchemes();
-    } catch (err) {
-      storageReadable = false;
-      say('The page cannot read user_json/' + FILE + ': ' + err.message);
-    }
-    await addon.start();
     renderLibrary();
+    about.addEventListener('toggle', () => {
+      if (!about.open) return;
+      if (management) management.refresh();
+      else loadControls();
+    });
+    if (about.open) loadControls();
   })().catch((err) => {
     root.innerHTML = '<p class="cs-empty">The page cannot start: ' + esc(err.message) + '. Look in the JS console.</p>';
     console.error(err);
