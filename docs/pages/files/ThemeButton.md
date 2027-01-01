@@ -4,7 +4,7 @@ Tags: OMN-Addon, Theme
 FileName: Tools/OMN-Go/add-ons/ThemeButton
 
 <!--- DESCRIPTION:
-v26.12.3
+v27.01.1
 Switch the color scheme of one page. OMN-Go remembers the choice for that page.
 --->
 
@@ -13,7 +13,7 @@ Switch the color scheme of one page. OMN-Go remembers the choice for that page.
   "format": 3,
   "id": "theme-button",
   "name": "Theme button",
-  "version": "26.12.3",
+  "version": "27.01.1",
   "filename": "ThemeButton",
   "description": "Switch the color scheme of one page. OMN-Go remembers the choice for that page.",
   "resources": {
@@ -32,10 +32,12 @@ Switch the color scheme of one page. OMN-Go remembers the choice for that page.
 <button type="button" class="omn-theme-cycle" data-demo="theme-button" onclick="omnAddon('theme-button',this)" aria-label="Change theme"><i class="material-icons">brightness_auto</i></button>
 </details>
 <details><summary>Usage</summary>
+<p>Keep the data-omn-addon attribute so the button restores the setting when you open the note. Pages with this button start in Auto and follow the system theme until you choose Light or Dark.</p>
 <pre><code id="oa-example">&lt;button type="button" class="omn-theme-cycle" data-omn-addon="theme-button" onclick="omnAddon('theme-button',this)" aria-label="Change theme"&gt;&lt;i class="material-icons"&gt;brightness_auto&lt;/i&gt;&lt;/button&gt;</code></pre>
 <button data-do="example">Copy example</button>
 </details>
 <details><summary>Changelog</summary>
+<div><b>27.01.1</b> · Start in Auto when no choice is saved. Remember Auto, Light and Dark independently for each page.</div>
 <div><b>26.12.3</b> · Load the theme module on demand and restore the saved theme with data-omn-addon.</div>
 <div><b>26.12.2</b> · Format 2 derives the block names from the add-on ID and resource type.</div>
 <div><b>26.12.1</b> · This page now works as an OMN-Go add-on. The CSS and JavaScript blocks use standard add-on markers.</div>
@@ -85,14 +87,13 @@ function paint() {
 }
 export function init() {
   const saved=localStorage.getItem(key);
-  if (saved==='light' || saved==='dark') root.dataset.theme=saved;
+  root.dataset.theme=saved==='light' || saved==='dark' ? saved : 'auto';
   paint();
 }
 export default function cycle() {
   const next=({auto:'dark',dark:'light',light:'auto'})[root.dataset.theme] || 'dark';
   root.dataset.theme=next;
-  if (next==='auto') localStorage.removeItem(key);
-  else localStorage.setItem(key,next);
+  localStorage.setItem(key,next);
   paint();
   return next;
 }
@@ -103,6 +104,11 @@ export default function cycle() {
 
 <script type="module">
 const root=document.getElementById('oam');
+// The test can appear before installation. Avoid preloading a missing module.
+const demo=root.querySelector('[data-demo="theme-button"] .material-icons');
+const saved=localStorage.getItem('omn-theme:'+location.pathname);
+document.documentElement.dataset.theme=saved==='light' || saved==='dark' ? saved : 'auto';
+demo.textContent=({light:'light_mode',dark:'dark_mode'})[document.documentElement.dataset.theme] || 'brightness_auto';
 const get=id=>document.getElementById('oa-'+id);
 root.querySelectorAll('[data-do]').forEach(b=>b.onclick=async()=>{
   try { await window.omnGoCopyText(get(b.dataset.do).textContent); window.omnNotice('Copied'); }
