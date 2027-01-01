@@ -4,7 +4,7 @@ Tags: OMN-Addon, Theme
 FileName: Tools/OMN-Go/add-ons/ThemeButton
 
 <!--- DESCRIPTION:
-v27.01.1
+v27.01.2
 Switch the color scheme of one page. OMN-Go remembers the choice for that page.
 --->
 
@@ -13,7 +13,7 @@ Switch the color scheme of one page. OMN-Go remembers the choice for that page.
   "format": 3,
   "id": "theme-button",
   "name": "Theme button",
-  "version": "27.01.1",
+  "version": "27.01.2",
   "filename": "ThemeButton",
   "description": "Switch the color scheme of one page. OMN-Go remembers the choice for that page.",
   "resources": {
@@ -37,6 +37,7 @@ Switch the color scheme of one page. OMN-Go remembers the choice for that page.
 <button data-do="example">Copy example</button>
 </details>
 <details><summary>Changelog</summary>
+<div><b>27.01.2</b> · Selecting Auto clears the saved theme for this page. Only Light and Dark are saved.</div>
 <div><b>27.01.1</b> · Start in Auto when no choice is saved. Remember Auto, Light and Dark independently for each page.</div>
 <div><b>26.12.3</b> · Load the theme module on demand and restore the saved theme with data-omn-addon.</div>
 <div><b>26.12.2</b> · Format 2 derives the block names from the add-on ID and resource type.</div>
@@ -93,7 +94,8 @@ export function init() {
 export default function cycle() {
   const next=({auto:'dark',dark:'light',light:'auto'})[root.dataset.theme] || 'dark';
   root.dataset.theme=next;
-  localStorage.setItem(key,next);
+  if (next==='auto') localStorage.removeItem(key);
+  else localStorage.setItem(key,next);
   paint();
   return next;
 }
